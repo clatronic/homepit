@@ -13,7 +13,7 @@ HomePit does two things:
 
 > **Private project.** HomePit is a hobby project made in spare time. There is no company behind it and nothing is sold. There is no entitlement to support or updates, and you use it at your own risk.
 
-> **Test version, please help.** Not everything has been tested on every setup yet. Give HomePit a try and [tell me](../../issues) what works and what does not.
+> **Test version, please help.** Not everything has been tested in the real simulator yet. Give HomePit a try and [tell me](../../issues) what works and what does not.
 
 ## Your monitors become cockpit windows
 
