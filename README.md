@@ -1,4 +1,4 @@
-# HomePit 0.40 (Testversion)
+# HomePit 0.40
 
 **[homepit-setup-0.40.exe herunterladen / download](https://github.com/clatronic/homepit/raw/download/homepit-setup-0.40.exe)**
 
