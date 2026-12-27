@@ -2,15 +2,45 @@
 
 # HomePit
 
-**The Swiss Army knife for your home cockpit.** Free, for Microsoft Flight Simulator 2020 and the FlyByWire A32NX.
+**The Swiss Army knife for your home cockpit.** Turn your monitors into cockpit windows and control the aircraft from your tablet. Free, for Microsoft Flight Simulator 2020 and the FlyByWire A32NX.
 
 **English** · [Deutsch](README.de.md) · [Download](../../releases/latest) · [Report a problem](../../issues)
 
-HomePit runs on your simulator PC. Your tablet, phone or a second PC opens it in the browser, with nothing to install there. If you like, your monitors show only the view outside, framed by the windows of your aircraft.
+HomePit does two things:
+
+- **It fits the simulator to your monitors.** You say how big they are and where they stand. HomePit works out the angles and the zoom, and every monitor becomes a window of your cockpit.
+- **It brings the cockpit to your tablet, phone or a second PC.** They open HomePit in the browser, with nothing to install there.
+
+> **Private project.** HomePit is a hobby project made in spare time. There is no company behind it and nothing is sold. There is no entitlement to support or updates, and you use it at your own risk.
 
 > **Test version.** Much of it has been checked in the real simulator, some of it only with simulated data so far. See [What has been tested?](#what-has-been-tested)
 
-## What it looks like
+## Your monitors become cockpit windows
+
+![Three monitors showing only the scenery](bilder/monitore.jpg)
+
+<sub>Three monitors side by side in the real simulator, set to “Scenery only”. Brightness adjusted.</sub>
+
+The simulator does not know how your monitors stand, so the pictures often do not fit together. HomePit sets this up for your desk:
+
+- **Different sizes:** every monitor can have its own size and resolution, for example 34 inches in the middle and two smaller ones at the sides.
+- **Correct angles:** from size, distance and gap, HomePit works out how far the sides are turned towards you and what they have to show.
+- **Your picture:** only the scenery for a cockpit with real window frames, the scenery with the frames of your aircraft, or the whole cockpit with instruments.
+- **Your seat:** captain, middle or copilot.
+- **Each monitor on its own:** frames, rain, wipers and ice can be set separately.
+- **Nothing bought yet?** The planner works out how many monitors fit in your room and how big they should be. There is an assistant for projectors too.
+
+### How to set them up
+
+<img src="bilder/einrichten-en.png" alt="Assistant: assign the monitors, measure and enter the values" width="560">
+
+1. Close the simulator. Open “Outside”, then “View”, or press Ctrl+Alt+E on the PC.
+2. Tap “Monitors” and “Set up monitors”. Tell the assistant which monitor is where and enter what you measured. A picture shows you what to measure.
+3. Start the simulator and choose under “View” what the monitors show and which seat you are in.
+
+The first time, HomePit calculates the window frames from the aircraft you have installed. This takes one to two minutes. If you do not like the result, “Undo the setup” brings back your old settings.
+
+## The cockpit on your tablet
 
 ![Short film: overview, displays, overhead panel, map, weather and copilot opened one after another](bilder/film-en.gif)
 
@@ -21,7 +51,7 @@ HomePit runs on your simulator PC. Your tablet, phone or a second PC opens it in
 | | |
 |---|---|
 | ![Four cockpit displays](bilder/all-en.png) **Displays on your tablet:** PFD, ND, E/WD, SD, ISIS and FCU, plus a working flyPad and MCDU | ![Overhead panel](bilder/ovh-en.png) **Touch overhead panel:** zooms in by itself when a button is too small for your finger |
-| ![Choosing the view outside](bilder/blick-en.jpg) **View outside:** one to three monitors, with window frames, raindrops, wipers and ice | ![Copilot with checklist](bilder/cop-en.png) **Copilot:** calls out the next step, explains it and reads the checklists |
+| ![Choosing the view outside](bilder/blick-en.jpg) **View outside:** change it for all monitors from the tablet too, with window frames, raindrops, wipers and ice | ![Copilot with checklist](bilder/cop-en.png) **Copilot:** calls out the next step, explains it and reads the checklists |
 | ![Live map](bilder/map-en.png) **Live map:** route from the flight computer, airports, frequencies and taxi charts | ![Choosing the weather](bilder/wx-en.png) **Weather:** ten kinds of weather at a tap, with wind to match the runway |
 
 Also included: practising failures, landing analysis, a flight instructor for questions, flying real flights, callouts such as “V one” and “Rotate” from the PC, and voice control through Wingman AI. HomePit comes in nine languages. The copilot and the instructor speak English and German.
@@ -43,20 +73,6 @@ Also included: practising failures, landing analysis, a flight instructor for qu
 6. Start the simulator and load a flight with the A32NX.
 
 At the top of the overview, “Is everything ready?” shows in green, yellow and red whether something is missing, and what to do about it.
-
-## Set up your monitors
-
-![Three monitors showing only the scenery](bilder/monitore.jpg)
-
-<sub>Three monitors side by side in the real simulator, set to “Scenery only”. Brightness adjusted.</sub>
-
-Open “Outside”, then “View”, or press Ctrl+Alt+E on the PC.
-
-1. Under “Monitors”, the assistant asks which monitor stands where. HomePit works out the angles and the zoom.
-2. Under “View”, choose what they show: the cockpit, only the scenery, or the scenery with window frames.
-3. Choose your seat: captain, middle or copilot.
-
-The first time, HomePit calculates the frames from the aircraft you have installed. This takes one to two minutes.
 
 ## If something does not work
 
