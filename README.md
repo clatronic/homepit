@@ -46,10 +46,9 @@ At the top of the overview, “Is everything ready?” shows in green, yellow an
 
 ## Set up your monitors
 
-![Three monitors with window frames on the runway](bilder/sim-trocken.jpg)
-![The same spot in the rain, with drops on the windows](bilder/sim-regen.jpg)
+![Three monitors showing only the scenery](bilder/monitore.jpg)
 
-<sub>Three monitors side by side in the real simulator, dry and in the rain. Taken with an earlier test version.</sub>
+<sub>Three monitors side by side in the real simulator, set to “Scenery only”. Brightness of the middle one adjusted.</sub>
 
 Open “Outside”, then “View”, or press Ctrl+Alt+E on the PC.
 

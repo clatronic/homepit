@@ -46,10 +46,9 @@ Oben in der Übersicht zeigt „Ist alles bereit?“ in Grün, Gelb und Rot, ob 
 
 ## Monitore einrichten
 
-![Drei Monitore mit Fensterrahmen auf der Startbahn](bilder/sim-trocken.jpg)
-![Dieselbe Stelle bei Regen, mit Tropfen auf den Scheiben](bilder/sim-regen.jpg)
+![Drei Monitore, die nur die Landschaft zeigen](bilder/monitore.jpg)
 
-<sub>Drei Monitore nebeneinander im echten Simulator, trocken und bei Regen. Aufgenommen mit einer früheren Testversion.</sub>
+<sub>Drei Monitore nebeneinander im echten Simulator, eingestellt auf „Nur die Landschaft“. Helligkeit in der Mitte angeglichen.</sub>
 
 Öffne „Draußen“, dann „Blick“, oder drück am PC Strg+Alt+E.
 
