@@ -167,7 +167,7 @@ const env = { ...process.env, XDG_CONFIG_HOME: path.join(dir, 'cfg') };
     sets();
     await page.tap('[data-id=cockpit]');
     await hint('Gerade: Cockpit');
-    assert.deepEqual(sets(), [['CAMERA STATE', 2], ['VIEW:1', 1], ['VIEW:0', 1], ['VIEW:1', 0]]);
+    assert.deepEqual(sets(), [['CAMERA STATE', 2], ['VIEW:1', 28], ['VIEW:0', 1], ['VIEW:1', 0]]);
 
     // the pilot changes the camera at the PC, or taps twice quickly
     put('CAMERA STATE', 3);

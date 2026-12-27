@@ -583,9 +583,10 @@
     function attempt(again) {
       SimVar.SetSimVarValue('CAMERA STATE', 'Enum', 2);
       step(150, function () {
-        // From the first instrument view (Ctrl+1) the simulator jumps back at once. From any other one it lets go.
-        if (type === 1 && SimVar.GetSimVarValue(TYPE, 'Enum') === 2 && SimVar.GetSimVarValue(INDEX, 'Number') === 0) {
-          SimVar.SetSimVarValue(INDEX, 'Number', 1);
+        // The simulator does not leave an instrument view for the cockpit if the pilot's view last had the same number, it jumps
+        // back at once. Our last camera has a number that no view of the pilot has.
+        if (type === 1 && CAMERA_FIRST >= 0 && SimVar.GetSimVarValue(TYPE, 'Enum') === 2 && SimVar.GetSimVarValue(INDEX, 'Number') < CAMERA_FIRST) {
+          SimVar.SetSimVarValue(INDEX, 'Number', CAMERA_FIRST + CAMERA_IDS.length - 1);
           step(200, turn);
         } else turn();
       });

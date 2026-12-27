@@ -1,4 +1,4 @@
-# HomePit (Testversion 0.39)
+# HomePit (Testversion 0.40)
 
 Das Schweizer Taschenmesser für dein Heimcockpit. HomePit hieß bis Version 0.35 „flyPad Remote“. PIN, Einstellungen, Autostart und Fenster bleiben beim Update erhalten. Die Ordner auf dem PC heißen deshalb weiter `FlyPadRemote` und `flyPad Remote`.
 
@@ -9,7 +9,7 @@ Die Anzeigen sind mit der A32NX-Version 2020.15.0 (Stable für MSFS 2020) geprü
 ## Installieren
 
 1. Simulator beenden.
-2. `homepit-setup-0.39.exe` auf dem Simulator-PC starten. Administratorrechte braucht es nicht.
+2. `homepit-setup-0.40.exe` auf dem Simulator-PC starten. Administratorrechte braucht es nicht.
    Das Programm ist nicht signiert, deshalb warnt Windows. „Weitere Informationen“ und „Trotzdem ausführen“ wählen.
    Eine ältere Version wird dabei beendet und ersetzt. PIN und angemeldete Geräte bleiben erhalten. Den alten entpackten Ordner kannst du löschen.
 3. Fragt die Windows-Firewall, private Netzwerke erlauben.
@@ -97,7 +97,7 @@ Die Rahmen berechnet das Programm auf deinem PC aus dem Flugzeug, das du install
 
 Bei „Funktionen“, „Kopfbewegung“ kann auch die Kamera eines Laptops im selben WLAN deinen Kopf verfolgen. Öffne HomePit dafür auf dem Laptop und lade dort das kleine Programm herunter.
 
-Steht „Der Blick ist gerade ausgeschaltet“ auf der Seite, tippe auf „Jetzt starten“. Ob dieser Teil mit HomePit startet, stellst du in den Einstellungen unter „Mehr Einstellungen“ mit „Fensterrahmen mitstarten“ ein. Er heißt als Programm Cockpitfenster und steht unter GPL-3.0, der Quellcode liegt in „quellcode-0.39.zip“ im Ordner „quellcode/cockpitfenster“. Die Gesichtserkennung YuNet hat ihre eigene Lizenz, sie liegt als „LICENSE-YuNet.txt“ neben dem Programm.
+Steht „Der Blick ist gerade ausgeschaltet“ auf der Seite, tippe auf „Jetzt starten“. Ob dieser Teil mit HomePit startet, stellst du in den Einstellungen unter „Mehr Einstellungen“ mit „Fensterrahmen mitstarten“ ein. Er heißt als Programm Cockpitfenster und steht unter GPL-3.0, der Quellcode liegt in „quellcode-0.40.zip“ im Ordner „quellcode/cockpitfenster“. Die Gesichtserkennung YuNet hat ihre eigene Lizenz, sie liegt als „LICENSE-YuNet.txt“ neben dem Programm.
 
 ## Blick vom Pilotensitz
 
@@ -248,7 +248,7 @@ Die Beschriftung des Overheads (`quellcode/web/overhead-*.svg`) ist aus dem Cock
 
 Die Bilder `web/view-*.webp` sind aus dem Cockpit des FlyByWire A32NX gerechnet: CC BY-NC 4.0, github.com/flybywiresim/aircraft. Nicht kommerziell nutzen.
 
-Kartendaten: Natural Earth (gemeinfrei). Flughäfen, Frequenzen und Funkfeuer: OurAirports (gemeinfrei). Die Abfrage der Rollkarten ist selbst geschrieben, Vorbild waren node-simconnect (LGPL-3.0) und Little Navmap/atools (GPL-3.0). Flugzeugtypen: Datenbank von Mictronics. Lizenz des Programms: GPL-3.0. Kein offizielles Produkt von FlyByWire Simulations. Der Quellcode liegt als `quellcode-0.39.zip` neben der Installationsdatei. Das Symbol neben der Uhr nutzt fyne.io/systray (Apache-2.0). Damit das Display anbleibt, nutzt HomePit NoSleep.js, Copyright (c) Rich Tibbett (MIT-Lizenz).
+Kartendaten: Natural Earth (gemeinfrei). Flughäfen, Frequenzen und Funkfeuer: OurAirports (gemeinfrei). Die Abfrage der Rollkarten ist selbst geschrieben, Vorbild waren node-simconnect (LGPL-3.0) und Little Navmap/atools (GPL-3.0). Flugzeugtypen: Datenbank von Mictronics. Lizenz des Programms: GPL-3.0. Kein offizielles Produkt von FlyByWire Simulations. Der Quellcode liegt als `quellcode-0.40.zip` neben der Installationsdatei. Das Symbol neben der Uhr nutzt fyne.io/systray (Apache-2.0). Damit das Display anbleibt, nutzt HomePit NoSleep.js, Copyright (c) Rich Tibbett (MIT-Lizenz).
 
 Das Vorschaubild der Landschaft stammt aus dem Simulator: Microsoft Flight Simulator © Microsoft Corporation. HomePit ist nach Microsofts „Game Content Usage Rules“ entstanden und wird von Microsoft weder unterstützt noch ist es mit Microsoft verbunden.
 

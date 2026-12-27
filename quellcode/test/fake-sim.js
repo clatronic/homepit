@@ -18,6 +18,7 @@ if (flight) {
   setInterval(() => handlers['generic:EB_EVENTS']?.forEach((cb) => cb({ packagedId: Math.random(), data: Object.entries(flight.generic).map(([topic, data]) => ({ topic, data })) })), 500);
 }
 const store = { A32NX_EFB_UI_THEME: '"blue"', A32NX_EFB_LANGUAGE: 'de', A32NX_NAVIGRAPH_REFRESH_TOKEN: 'geheim', A32NX_CONFIG_USING_METRIC_UNIT: 'true' };
+let pilot = 0; // the number of the pilot's last view
 const log = (...a) => console.log(JSON.stringify(a));
 const handlers = {};
 const on = (e, cb) => ((handlers[e] ||= []).push(cb), { clear() {} });
@@ -28,8 +29,9 @@ const ctx = {
     SetSimVarValue: (n, u, v) => {
       log('set', n, u, v);
       if (n.startsWith('CAMERA') && vars['CAMERA LOCKED']) return Promise.resolve();
-      // measured in the simulator: it does not leave the first instrument view for the pilot's
-      if (n === 'CAMERA VIEW TYPE AND INDEX:0' && v === 1 && vars[n] === 2 && vars['CAMERA VIEW TYPE AND INDEX:1'] === 0) return Promise.resolve();
+      // measured in the simulator: it does not leave an instrument view for the pilot's with the number that one had last
+      if (n === 'CAMERA VIEW TYPE AND INDEX:0' && v === 1 && vars[n] === 2 && vars['CAMERA VIEW TYPE AND INDEX:1'] === pilot) return Promise.resolve();
+      if (n === 'CAMERA VIEW TYPE AND INDEX:0' && v === 2 && vars[n] === 1) pilot = vars['CAMERA VIEW TYPE AND INDEX:1'];
       vars[n] = v;
       if (n === 'CAMERA VIEW TYPE AND INDEX:0') vars['CAMERA VIEW TYPE AND INDEX:1'] = 0;
       if (n.startsWith('CAMERA VIEW')) vars['COCKPIT CAMERA ZOOM'] = 50;

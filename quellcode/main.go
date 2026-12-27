@@ -39,7 +39,7 @@ import (
 // goodNews stands in the place of a problem once the aircraft is ready.
 const goodNews = "Der A32NX ist jetzt erweitert. Du kannst den Simulator starten."
 
-const version = "0.39"
+const version = "0.40"
 const versionLine = "flypad-remote " + version
 
 //go:embed web
