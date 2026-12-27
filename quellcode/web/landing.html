@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Landung</title>
+<link rel="stylesheet" href="/_app/landing.css">
+</head>
+<body>
+<main>
+<header><div><h1>Landung</h1><p id="where"></p></div><button type="button" id="example" hidden></button></header>
+<p id="hint" role="status"></p>
+<div id="report" hidden>
+<div class="top">
+<section class="card" id="hero" aria-label="Aufsetzen"></section>
+<section class="card" id="runway"><h2>Auf der Bahn</h2><div class="plot"></div><p class="sub"></p></section>
+</div>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle">Das sagt der Fluglehrer</h2><div id="tips"></div></section>
+<section aria-label="Werte"><dl id="values"></dl></section>
+<section aria-labelledby="curves">
+<h2 id="curves">Dein Anflug</h2>
+<div class="charts" id="charts"></div>
+</section>
+</div>
+<section id="past" hidden>
+<h2>Deine letzten Landungen</h2>
+<div class="card"><p class="sub">Aufsetzen in Fuß pro Minute. Tippe auf einen Balken.</p><div class="plot" id="bars"></div></div>
+<details><summary>Als Tabelle</summary><div class="scroll"><table><thead><tr><th>Wann</th><th>Bahn</th><th>Fuß/min</th><th>g</th><th>Neben der Mitte</th><th>Hinter der Schwelle</th></tr></thead><tbody id="table"></tbody></table></div></details>
+<button type="button" id="remove">Diese Landung löschen</button>
+</section>
+</main>
+<script src="/_app/sprache.js"></script>
+<script src="/_app/landing-data.js"></script>
+<script src="/_app/landing.js"></script>
+</body>
+</html>

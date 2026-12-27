@@ -1,0 +1,5 @@
+/*.exe
+/homepit-setup-*
+__pycache__/
+node_modules/
+*.key

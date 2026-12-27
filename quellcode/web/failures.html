@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ausfälle</title>
+<link rel="stylesheet" href="/_app/failures.css">
+</head>
+<body>
+<main>
+<section id="now" aria-live="polite" hidden>
+<div class="head"><h2>Gerade aktiv</h2><button id="reset" type="button">Alles beheben</button></div>
+<ul id="active"></ul>
+<ul id="armed"></ul>
+</section>
+<p id="hint" role="status"></p>
+<section>
+<h2>Übungen</h2>
+<p class="note">Antippen zum Vormerken. Die Übung startet im passenden Moment von selbst.</p>
+<div id="drills" class="grid"></div>
+</section>
+<section>
+<h2>Szenarien</h2>
+<div id="scenarios" class="grid"></div>
+</section>
+<section>
+<div class="head"><h2>Einzelne Systeme</h2><input id="search" type="search" placeholder="Suchen, z. B. ELAC" aria-label="Systeme durchsuchen" autocomplete="off"></div>
+<div id="systems"></div>
+</section>
+</main>
+<form id="fire">
+<output id="count">Nichts ausgewählt</output>
+<label for="when">Wann</label>
+<select id="when">
+<option value="now">Sofort</option>
+<option value="time">Nach Zeit</option>
+<option value="random">Überraschend</option>
+<option value="speed">Beim Beschleunigen über</option>
+<option value="up">Im Steigflug über</option>
+<option value="down">Im Sinkflug unter</option>
+</select>
+<span id="amount" hidden><input id="value" type="number" inputmode="numeric" aria-label="Wert"> <span id="unit"></span></span>
+<button id="go" type="submit" disabled>Auslösen</button>
+</form>
+<script src="/_app/sprache.js"></script>
+<script src="/_app/failures.js"></script>
+</body>
+</html>

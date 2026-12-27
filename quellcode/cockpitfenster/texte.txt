@@ -1,0 +1,175 @@
+Alle Effekte
+Ansicht
+Aus dem Flugzeug
+Ausrichten
+Beende den Simulator einmal ganz und starte ihn neu, dann gilt die neue Ansicht.
+Beende zuerst den Simulator.
+Beenden
+Bei Turbulenzen und beim Aufsetzen.
+Beim ersten Mal dauert das bis zu einer Minute.
+Bewegst du die Maus, treten die Rahmen auf diesem Monitor zurück, damit du die Menüs des Simulators siehst. Danach kommen sie von selbst wieder. Auch über anderen Programmen erscheinen sie nicht.
+Bildbreite und Abstand passen nicht zusammen.
+Blick
+Blick nach draußen für dieses Flugzeug einrichten
+Blitze und Blinklichter
+Captain
+Cockpitlicht bei Nacht
+Copilot
+Dafür legt der Knopf ein kleines Paket in den Community-Ordner.
+Das Bild muss zwischen einem halben Meter und 15 Metern groß sein, von Ecke zu Ecke.
+Das Cockpit in voller Breite, von Monitor zu Monitor ohne Sprung. Nur im A320.
+Das Eintragen hat nicht geklappt: {0}
+Das Hauptfenster vom Simulator liegt noch auf einem anderen Monitor.
+Dein Kopf wird erkannt.
+Den Blick nach draußen gibt es, sobald du den Simulator neu gestartet hast.
+Der Abstand muss zwischen 30 und {0} cm liegen.
+Der Blick nach draußen ließ sich nicht einrichten: {0}
+Der Hauptschalter für alles, was HomePit über das Bild vom Simulator legt.
+Der Mittelpfosten steht in der Mitte, die beiden Frontscheiben links und rechts davon.
+Der Rahmen leuchtet mit jedem Blitz auf, in Wolken und Nebel auch mit den Blinklichtern des Flugzeugs (Strobes).
+Die Einstellungen des Simulators sehen anders aus als erwartet.
+Die Einstellungen des Simulators wurden nicht gefunden.
+Die Feinabstimmung geht bis 120 Grad.
+Die Fenster sind wieder wie vorher.
+Die Frontscheibe füllt den mittleren Monitor, das Seitenfenster den linken.
+Die Größe muss zwischen 10 und 100 Zoll liegen.
+Die Kamera antwortet nicht ({0}).
+Die Kamera liefert ein Bild, das nicht passt.
+Die Kamera liefert ein halbes Bild.
+Die Kamera liefert kein Bild mehr.
+Die Kamera startet.
+Die Kamera wird schon von einem anderen Programm benutzt.
+Die Kamera wurde abgezogen.
+Die Kopfkamera im WLAN ist weg.
+Die Kopfkamera kann nicht starten: {0}
+Die Kopfkamera läuft schon. Du findest sie unten rechts neben der Uhr.
+Die Lücke muss zwischen 0 und {0} cm liegen.
+Die Monitore sind eingerichtet.
+Die Monitore sind noch nicht eingerichtet.
+Die Rahmen kommen von dem Flugzeug, das du gerade fliegst.
+Die Rahmen leuchten so hell, wie die Lichter an Panel, Decke und Anzeigen eingestellt sind.
+Die Rahmen verschieben sich, wenn du dich bewegst. Eine Webcam sieht, wo dein Kopf ist, an diesem PC oder an einem Laptop.
+Die Winkel stehen nicht in den Einstellungen des Simulators.
+Diese Fassung von HomePit kennt mehrere Monitore noch nicht.
+Diese Fassung von HomePit kennt nur drei Monitore.
+Diesen Aufbau kennt das Programm nicht.
+Diesen Monitor kennt das Programm nicht.
+Drehst du am Rad, siehst du mehr oder weniger von der Landschaft. Nur im normalen Zoom gehen die Bilder von Monitor zu Monitor nahtlos weiter.
+Drei Fenster
+Dämmerung
+Ein Monitor ist doppelt ausgewählt.
+Ein Regler steht außerhalb seines Bereichs.
+Ein eingerichteter Monitor fehlt.
+Eingetragen.
+Eis und Beschlag
+Es muss 0.24 oder neuer sein.
+Strg+Alt+J: fertig
+Fallen auf die Scheibe, wenn es im Simulator regnet.
+Fenster
+Fensterrahmen
+Fertig, die Fenster sind angelegt.
+Fluglage, Navigation und Systemanzeige (PFD, ND, ECAM) spiegeln sich nachts schwach in der Scheibe.
+Für den Blick nach draußen braucht es noch eine Kamera.
+Ganz außen geht erst ein Monitor, wenn daneben schon einer steht.
+Großes Fenster
+Hol dir zuerst eine neuere.
+Hol es mit Umschalt+Windows+Pfeiltaste auf den mittleren Monitor und beende den Simulator danach einmal.
+Hol es mit Umschalt+Windows+Pfeiltaste auf den Monitor, den du hier eingerichtet hast, und beende den Simulator danach einmal.
+HomePit läuft nicht.
+HomePit läuft schon. Du findest es unten rechts neben der Uhr.
+Immer
+In HomePit sind schon zwölf Aufbauten gespeichert.
+In jedem Flugzeug dieselben schlichten Rahmen.
+Jeder Monitor hat seine eigene Scheibe und seinen eigenen Blickpunkt.
+Kamera {0}: kein Gesicht zu sehen.
+Kamerabild und Einstellungen
+Keine Effekte
+Keine Webcam gefunden.
+Kopfbewegung
+Landschaft mit Fensterrahmen
+Langsam
+Laptop im WLAN
+Laufen mit den beiden Schaltern im Deckenpanel und wischen die Tropfen weg.
+Licht im Cockpit
+Lief der Simulator noch, starte ihn einmal neu.
+Lädst du ein anderes Flugzeug, wechseln sie.
+Lösche dort einen.
+Mausrad: näher heran oder weiter weg
+Mehr als zwölf Aufbauten gehen nicht.
+Menü öffnen (Strg+Alt+E)
+Menüs freihalten
+Mitte
+Mitte setzen
+Monitore einrichten
+Nacht
+Neutral
+Noch nicht eingetragen.
+Normaler Zoom
+Normales Cockpit
+Nur Fenster und Wände des Cockpits, mit den Regentropfen vom Simulator. Nur im A320.
+Nur bei Mausbewegung
+Nur die Landschaft
+Nur über der Landschaft
+Ohne Instrumente
+Ohne Rahmen
+Ohne: {0}
+Platz: {0}
+Prüfe, ob beides in Zentimetern eingetragen ist.
+Rahmen ausrichten (Strg+Alt+J)
+Rahmen und Effekte zeigen
+Rahmen und Effekte zeigen (Strg+Alt+F)
+Rechtsklick: diesen Monitor zurücksetzen
+Regen, Wischer, Eis und Schmutz laufen auf der ganzen Scheibe weiter, jeweils mit eigenem Schalter.
+Regentropfen
+Regentropfen (Strg+Alt+R)
+Richte den Aufbau zuerst neu ein.
+Schalte ihn ein oder richte neu ein.
+Schalte sie ein unter Einstellungen, Datenschutz, Kamera.
+Schau geradeaus auf den mittleren Monitor.
+Scheibenwischer
+Schlieren, Ränder von Tropfen und Insekten auf der Scheibe.
+Schmutz und Insekten
+Schnell
+Solange ein Menü offen ist
+Solange er läuft, überschreibt er diese Einstellungen.
+Spiegelung der Instrumente
+Starte es, dann trägt der Assistent alles ein.
+Starte ihn einmal, beende ihn wieder und tippe dann noch einmal auf „Eintragen“.
+Stimmung
+Strg+Alt+{0}
+Stärke
+Suche im WLAN nach der Kopfkamera.
+Tag
+Versuch es noch einmal.
+Vom Sitz
+Von welchem Platz?
+Vorgemerkt.
+Wackeln
+Webcam an diesem PC
+Wetter
+Wie draußen
+Wie hell die Rahmen sind.
+Wie im Flugzeug. Wechselst du ins normale Cockpit, bleibt alles an seinem Platz.
+Wie im Simulator
+Windows fehlt das Media Feature Pack.
+Windows gibt die Kamera nicht frei.
+Wächst vom Rand, wenn es kalt ist und die Scheibenheizung aus ist. Mit ihr taut es.
+Wähle aus, welcher Monitor in der Mitte steht.
+Wähle für „{0}“ aus, welcher angeschlossene Monitor das ist.
+Ziehen: Rahmen verschieben
+Zoom mit dem Mausrad
+Zum normalen Cockpit und zurück (Strg+Alt+A)
+Zwischen den Sitzen
+kein Community-Ordner gefunden
+kein freier Blick nach draußen gefunden
+nicht gefunden
+verschlüsselt
+{0}: Das 3D-Modell ist verschlüsselt, deshalb siehst du neutrale Rahmen.
+{0}: Die Rahmen entstehen gerade aus dem 3D-Modell.
+{0}: Die Rahmen kommen aus dem 3D-Modell, gesehen vom Platz des Piloten.
+{0}: Die Rahmen kommen aus dem 3D-Modell.
+{0}: Die Rahmen ließen sich nicht erzeugen, deshalb siehst du neutrale.
+{0}: Dieses Flugzeug hat kein Cockpit, deshalb siehst du neutrale Rahmen.
+{0}: Seine Rahmen sind bereit.
+Über alle Monitore
+Die Datei UserCfg.opt ist schreibgeschützt. Entferne in ihren Eigenschaften den Haken bei „Schreibgeschützt“ und versuche es noch einmal.

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- HomePit: the preview on one monitor, full screen. monitors.go opens it and says what this monitor shows. SPDX-License-Identifier: GPL-3.0 -->
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorschau, HomePit</title>
+<link rel="stylesheet" href="/_app/camera.css">
+<link rel="stylesheet" href="/_app/monitors.css">
+<style>
+html, body { height: 100%; overflow: hidden; background: #000; }
+canvas { display: block; width: 100vw; height: 100vh; }
+#bar { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; width: max-content; max-width: calc(100vw - 32px); padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #202a3cf0; transition: opacity .3s; }
+.idle { cursor: none; }
+.idle #bar { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="bar"><b id="place"></b><div class="seg" id="view" role="group" aria-label="Sicht"></div><button type="button" class="plain" id="end">Vorschau beenden</button></div>
+<script src="/_app/sprache.js"></script>
+<script src="/_app/camera-data.js"></script>
+<script src="/_app/preview.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const on = new URLSearchParams(location.search).get('on');
+const draw = flypadPreview($('canvas'));
+const TITLE = { Left: 'Links', Middle: 'Mitte', Right: 'Rechts' };
+let state = null, shown = '', failed = 0, timer;
+const post = (body) => fetch('/monitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(ask, () => {});
+const end = () => post({ Do: 'hide' });
+function awake() {
+  document.body.classList.remove('idle');
+  clearTimeout(timer);
+  timer = setTimeout(() => document.body.classList.add('idle'), 5000);
+}
+function paint() {
+  const k = devicePixelRatio, w = Math.round(innerWidth * k), h = Math.round(innerHeight * k);
+  const next = JSON.stringify([state, w, h]);
+  if (!draw || next === shown) return;
+  shown = next;
+  $('canvas').width = w;
+  $('canvas').height = h;
+  draw(state.View, [{ x: 0, y: 0, w, h, turn: state.Turn, height: state.Height }]);
+  $('place').textContent = draw ? TITLE[state.Place] : 'Dieser Browser kann die Vorschau nicht zeichnen.';
+  [...$('view').children].forEach((b) => b.setAttribute('aria-pressed', b.value === flypadCameras.parse(state.View).card));
+}
+async function ask() {
+  try {
+    const r = await fetch(`/preview?on=${encodeURIComponent(on)}`);
+    if (!r.ok) { close(); return; }
+    state = await r.json();
+    failed = 0;
+  } catch {
+    if (++failed > 5) close(); // HomePit is gone
+    return;
+  }
+  if (state.Place) paint(); else close();
+}
+for (const c of flypadCameras.AHEAD) {
+  $('view').append(Object.assign(document.createElement('button'), { type: 'button', value: c.id, textContent: c.name, onclick: () => post({ Do: 'show', View: c.id + (flypadCameras.parse(state.View).seat === 'mid' ? 'mid' : '') }) }));
+}
+$('end').onclick = end;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') end(); else awake(); });
+addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) awake(); });
+addEventListener('pointerdown', awake);
+addEventListener('resize', () => { if (state && state.Place) paint(); });
+awake();
+ask();
+setInterval(ask, 1000);
+</script>
+</body>
+</html>

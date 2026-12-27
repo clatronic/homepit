@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Live-Karte</title>
+<link rel="stylesheet" href="/_app/map.css">
+</head>
+<body>
+<header id="info">
+  <strong id="title">Karte</strong>
+  <span id="facts"></span>
+</header>
+<main id="map">
+  <canvas id="canvas" role="img" aria-label="Karte mit Flugzeug und Route"></canvas>
+  <div id="tools">
+    <button id="follow" type="button" aria-pressed="true">Flugzeug</button>
+    <button id="whole" type="button" aria-pressed="false">Restroute</button>
+    <button id="plus" type="button" aria-label="Näher">+</button>
+    <button id="minus" type="button" aria-label="Weiter weg">−</button>
+  </div>
+  <p id="hint" role="status"></p>
+  <p id="chart-note" role="status"></p>
+  <section id="card" aria-label="Flughafen" hidden>
+    <header><strong id="card-title"></strong><button id="card-close" type="button" aria-label="Schließen">✕</button></header>
+    <p id="card-name"></p>
+    <p id="card-place"></p>
+    <button id="card-chart" type="button">Rollkarte zeigen</button>
+    <h2 id="card-runways-title">Pisten</h2>
+    <ul id="card-runways"></ul>
+    <h2 id="card-freqs-title">Frequenzen in MHz</h2>
+    <ul id="card-freqs"></ul>
+  </section>
+</main>
+<aside id="list" aria-label="Nächste Wegpunkte">
+  <button id="toggle" type="button" aria-expanded="false" aria-controls="rows">Wegpunkte</button>
+  <ol id="rows"></ol>
+</aside>
+<script src="/_app/sprache.js"></script>
+<script src="/_app/map.js"></script>
+</body>
+</html>

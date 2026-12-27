@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="de" translate="no">
+<meta charset="utf-8">
+<script>/* sprache */</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomePit Menu</title>
+<style>
+:root { --bg: #171e2b; --panel: #202a3c; --line: #3b4a66; --text: #fff; --soft: #a9b6cc; --pick: #7fd5ff; --bad: #ff6b5e; --good: #7ee0a1; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 20px; margin: 0 0 12px; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+section { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px; margin: 0 0 12px; }
+p { margin: 0 0 12px; color: var(--soft); font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+label { display: block; font-weight: 600; }
+label b { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%; background: var(--pick); color: #06202e; font-size: 14px; }
+select, input[type=number] { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; }
+label small { display: block; margin-top: 4px; color: var(--soft); font-weight: 400; font-size: 14px; }
+input:invalid { border-color: var(--bad) !important; }
+input[type=range] { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--pick); }
+label > span { display: flex; justify-content: space-between; }
+output { color: var(--pick); font-variant-numeric: tabular-nums; }
+button, a.plain { font: inherit; font-weight: 600; color: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: #2a3750; cursor: pointer; text-decoration: none; display: inline-block; }
+button.main { background: var(--pick); border-color: var(--pick); color: #06202e; }
+button:disabled { opacity: .5; cursor: default; }
+:is(button, a, input, select):focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+svg { display: block; width: 100%; height: auto; margin: 0 0 12px; border-radius: 8px; background: var(--bg); }
+svg text { fill: var(--soft); font: 15px system-ui, sans-serif; text-anchor: middle; }
+.screen { fill: #2f5f8f; stroke: #0b0f17; stroke-width: 6; }
+.size { stroke: var(--pick); stroke-width: 2.5; fill: none; marker-start: url(#tip); marker-end: url(#tip); }
+.dot { fill: var(--pick); }
+svg .letter { fill: #06202e; font-weight: 700; font-size: 16px; }
+g[data-for] { transition: opacity .15s; }
+svg.pick g[data-for]:not(.on) { opacity: .25; }
+.note { border-radius: 8px; padding: 12px 16px; margin: 0 0 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.note.bad { border-color: var(--bad); background: #4a2229; }
+.note.good { border-color: var(--good); }
+main { counter-reset: step; }
+h2.n { counter-increment: step; }
+h2.n::before { content: counter(step) '. '; }
+.seg { display: flex; }
+.seg button { flex: 1 1 auto; min-width: 0; border-radius: 0; background: var(--bg); font-weight: 400; }
+.seg button:first-child { border-radius: 8px 0 0 8px; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button + button { margin-left: -1px; }
+[aria-pressed=true] { background: var(--pick) !important; border-color: var(--pick) !important; color: #06202e !important; font-weight: 600 !important; }
+.top { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.top div { flex: 1; }
+.top input { appearance: none; flex: none; width: 52px; height: 32px; margin: 0; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); position: relative; cursor: pointer; transition: background .15s; }
+.top input::after { content: ''; position: absolute; left: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); transition: transform .15s; }
+.top input:checked { background: var(--pick); border-color: var(--pick); }
+.top input:checked::after { transform: translateX(20px); background: #06202e; }
+ol { margin: 0 0 12px; padding-left: 22px; color: var(--soft); font-size: 15px; }
+ol li { margin: 0 0 6px; }
+summary { cursor: pointer; font-weight: 600; min-height: 44px; padding: 10px 0; }
+summary:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+h3 { font-size: 15px; margin: 8px 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+table { border-collapse: collapse; width: 100%; }
+td { padding: 6px 0; border-top: 1px solid var(--line); }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; padding-left: 12px; }
+[hidden] { display: none !important; }
+</style>
+<main>
+<h1 id="head">Monitore einrichten</h1>
+<p id="gone" class="note bad" role="alert" hidden>Das Programm antwortet nicht. Starte HomePit neu.</p>
+<p id="missing" class="note bad" role="alert" hidden>Es sind andere Monitore angeschlossen als beim letzten Einrichten. Prüfe die Angaben und trag sie neu ein.</p>
+<section>
+<div class="row" style="margin:0;align-items:center"><div style="flex:1 1 240px"><b id="kind"></b><p id="kindText" style="margin:2px 0 0"></p></div><a class="plain" id="other"></a><button type="button" id="noBeam">Doch Monitore</button></div>
+</section>
+<section>
+<h2 class="n" id="whoHead"></h2>
+<p id="whoText"></p>
+<p id="join" class="note bad" hidden>Windows sieht deine Beamer noch einzeln. Fasse sie zuerst im Treiber der Grafikkarte zu einem Monitor zusammen: bei NVIDIA mit „Surround“, bei AMD mit „Eyefinity“.</p>
+<div class="grid" id="who"></div>
+<div class="row"><button id="numbers">Nummern zeigen</button></div>
+</section>
+<section>
+<h2 class="n">Was musst du messen?</h2>
+<p id="measure"></p>
+<div class="seg" id="lean" role="group" aria-label="Wie steht die Leinwand schräg?" style="margin:0 0 12px"><button type="button" value="">Zur Seite gedreht</button><button type="button" value="1">Nach vorn oder hinten geneigt</button></div>
+<svg id="pic" role="img" aria-label="Erklärbild: Bildgrößen, Lücke und Abstand zum Auge"></svg>
+<div class="grid" id="sizes"></div>
+<table id="plan" style="margin-top:12px"></table>
+</section>
+<section>
+<label class="top"><div>Sitzt ihr zu zweit?<small>Zum Beispiel Captain und Copilot nebeneinander.</small></div><input type="checkbox" role="switch" id="two"></label>
+<div id="twoBox"><label style="margin-top:12px">Abstand zwischen euren Köpfen in cm<input type="number" id="apart" min="30" max="300" step="any" required inputmode="decimal"></label>
+<p id="twoText" class="note" style="margin-top:12px"></p>
+<div class="row"><button type="button" id="between">Von der Mitte aus schauen</button></div></div>
+</section>
+<section id="place">
+<h2 class="n">So stellst du alles auf</h2>
+<p id="placeText"></p>
+<table id="placing"></table>
+<label style="margin-top:12px">Projektionsverhältnis<input type="number" id="throw" min="0.1" max="10" step="any" inputmode="decimal" placeholder="zum Beispiel 1,2"><small>Steht im Datenblatt des Beamers, oft als „Throw Ratio“. Damit rechnet das Programm aus, wie weit er von der Leinwand weg muss.</small></label>
+</section>
+<section id="align">
+<h2 class="n">Bild ausrichten</h2>
+<p>Das Testbild erscheint auf allen ausgewählten Monitoren, über dem Simulator.</p>
+<ol id="alignSteps"></ol>
+<div class="row"><button type="button" id="test" aria-pressed="false">Testbild zeigen</button></div>
+<details><summary>Ränder schwarz abdecken</summary>
+<p>Leuchtet der Beamer über die Leinwand hinaus oder auf die Leinwand daneben, bleibt der Rand hier schwarz. Miss die Größe oben trotzdem am ganzen Bild. Es gilt, sobald du es eingetragen hast.</p>
+<div id="covers"></div></details>
+</section>
+<section>
+<h2 class="n">Wie nah soll es wirken?</h2>
+<label><span>Zoom<output id="closerOut"></output></span><input type="range" id="closer" min="-60" max="50" step="1"><small id="closerText"></small></label>
+<div class="row"><button class="plain" id="likeCockpit" type="button">So groß wie in der Cockpitsicht</button></div>
+</section>
+<section>
+<h2 class="n">Eintragen</h2>
+<p id="step" class="note" role="status"></p>
+<p>HomePit trägt Zoom und Winkel ein, sobald der Simulator beendet ist, und merkt sich die alten Einstellungen.</p>
+<div class="row"><button class="main" id="save">Eintragen</button><a class="plain" id="back" href="./">Zum Menü</a></div>
+</section>
+<section id="tune">
+<h2 class="n">Feinabstimmung</h2>
+<p>Schau nach dem Neustart auf eine lange gerade Linie, zum Beispiel den Rand der Landebahn. Siehst du etwas doppelt, stell das Bild weiter nach außen. Fehlt ein Stück, stell es weiter nach innen. Trag es danach noch einmal ein.</p>
+<div class="grid" id="fine"></div>
+</section>
+<section id="byHand">
+<h2 class="n">Rahmen von Hand anpassen</h2>
+<p>Alles hier sind nur Startwerte. Läuft der Simulator, verschiebst du die Rahmen auf jedem Monitor mit der Maus, das Mausrad holt sie näher heran. Weitere Regler findest du unter „Blick“, solange „Landschaft mit Fensterrahmen“ gewählt ist. Was du dort eingestellt hast, ändert der Assistent nicht.</p>
+<div class="row"><button type="button" id="align2">Rahmen mit der Maus ausrichten</button><a class="plain" id="look" href="./?look">Zu den Reglern unter „Blick“</a></div>
+</section>
+</main>
+<script>
+'use strict';
+words(document.documentElement);
+if (window.parent !== window) window.parent.postMessage({ flypad: 'online' }, location.origin); // inside flyPad Remote
+const $ = (id) => document.getElementById(id);
+const PLACES = [['FarLeft', T`Ganz links`, 'F'], ['Left', T`Links`, 'A'], ['Middle', T`Mitte`, 'B'], ['Right', T`Rechts`, 'C'], ['FarRight', T`Ganz rechts`, 'G']];
+const INNER = { FarLeft: 'Left', FarRight: 'Right', Left: 'Middle', Right: 'Middle' }; // towards the middle
+const isFar = (k) => k.startsWith('Far');
+const CANVAS = { FarLeft: T`Ganz linke Leinwand`, Left: T`Linke Leinwand`, Right: T`Rechte Leinwand`, FarRight: T`Ganz rechte Leinwand` };
+const MONITOR = { FarLeft: T`Ganz linker Monitor`, Left: T`Linker Monitor`, Right: T`Rechter Monitor`, FarRight: T`Ganz rechter Monitor` };
+const BREADTH = { FarLeft: T`Bildbreite ganz links in cm`, Left: T`Bildbreite links in cm`, Middle: T`Bildbreite in der Mitte in cm`, Right: T`Bildbreite rechts in cm`, FarRight: T`Bildbreite ganz rechts in cm` };
+const INCHES = { FarLeft: T`Diagonale ganz links in Zoll`, Left: T`Diagonale links in Zoll`, Middle: T`Diagonale in der Mitte in Zoll`, Right: T`Diagonale rechts in Zoll`, FarRight: T`Diagonale ganz rechts in Zoll` };
+const THROW = { FarLeft: T`Beamer ganz links: Abstand zur Leinwand`, Left: T`Beamer links: Abstand zur Leinwand`, Middle: T`Beamer in der Mitte: Abstand zur Leinwand`, Right: T`Beamer rechts: Abstand zur Leinwand`, FarRight: T`Beamer ganz rechts: Abstand zur Leinwand` };
+const num = count;
+let state, desk, wait = 0, saving = false, touched = false, failed = '';
+const nameOf = (d) => Number((d.Name.match(/\d+$/) || [0])[0]);
+const high = (s) => s.Inch * 2.54 / Math.hypot(1, s.W / s.H), wide = (s) => high(s) * s.W / s.H;
+// With projectors the pilot measures the picture on the canvas. Kinds as in beamer.go.
+const KINDS = {
+  eine: [T`Eine Leinwand`, T`Ein Beamer, eine flache Leinwand vor dir.`],
+  winkel: [T`Mehrere Leinwände im Winkel`, T`Jeder Beamer hat seine eigene flache Leinwand, die äußeren sind zu dir gedreht.`],
+  wand: [T`Mehrere Beamer auf einer geraden Wand`, T`Ihre Bilder liegen nebeneinander und zeigen zusammen ein einziges breites Bild.`],
+  schraeg: [T`Schräge Leinwand`, T`Die Leinwand steht nicht gerade vor dir, die Eckenkorrektur des Beamers gleicht das aus.`],
+};
+const LIFE = 9; // percent of zoom at which everything is as large as in life, see desk.plan
+const tilt = (v) => Math.atan(v) * 180 / Math.PI;
+const byHeight = () => desk.Kind === 'schraeg' && !desk.Lean;
+const setWide = (s, w) => { s.Inch = Math.hypot(w, w * s.H / s.W) / 2.54; };
+const newInch = (d) => desk.Kind ? Math.hypot(200, 200 * d.H / d.W) / 2.54 : d.Inch || (d.W / d.H > 2 ? 34 : 24);
+const asScreen = (d) => d ? { Name: d.Name, Model: d.Model, W: d.W, H: d.H, Inch: newInch(d) } : { Name: '', Model: '', W: 0, H: 0, Inch: 0 };
+const used = () => PLACES.filter(([k]) => desk[k].Name);
+function setKind(kind) {
+  const was = desk.Kind || '', find = (k) => state.Displays.find(d => d.Name === desk[k].Name);
+  desk.Kind = kind;
+  if (!was !== !kind) {
+    Object.assign(desk, kind ? { Distance: 250, Gap: 0, Closer: LIFE } : { Distance: 70, Gap: 2, Closer: 0 });
+    for (const [k] of used()) desk[k] = asScreen(find(k));
+  }
+  if (kind === 'wand') desk.Middle = asScreen([...state.Displays].sort((a, b) => b.W / b.H - a.W / a.H)[0]);
+  if (kind === 'wand' && was !== kind && desk.Middle.W / desk.Middle.H > 3) setWide(desk.Middle, 600);
+  if (was === 'wand' && kind && kind !== was) desk.Middle = asScreen(find('Middle'));
+  if (kind && kind !== 'winkel') for (const k in INNER) desk[k] = asScreen();
+  if (kind === 'winkel') addSides();
+}
+function addSides() {
+  if (!desk.Left.Name && !desk.Right.Name) {
+    const mid = state.Displays.find(d => d.Name === desk.Middle.Name) || { X: 0 }, rest = state.Displays.filter(d => d.Name !== desk.Middle.Name).sort((a, b) => a.X - b.X);
+    const l = rest.filter(d => d.X < mid.X), r = rest.filter(d => d.X >= mid.X);
+    if (l.length && r.length) { desk.Left = asScreen(l.at(-1)); desk.Right = asScreen(r[0]); }
+    else if (rest.length > 1) { desk.Left = asScreen(rest[0]); desk.Right = asScreen(rest.at(-1)); }
+    else if (rest[0]) desk[rest[0].X < mid.X ? 'Left' : 'Right'] = asScreen(rest[0]);
+  }
+}
+// Where an outer canvas has to stand so that the simulator's picture on it is right: as far as it is high, square to the view.
+function stand(key) {
+  const m = desk.Middle, s = desk[key], far = desk.Distance * high(s) / high(m), next = desk[INNER[key]];
+  if (!isFar(key)) return { far, turn: tilt((wide(m) / 2 + desk.Gap) / desk.Distance) + tilt(wide(s) / 2 / far) };
+  const by = stand(INNER[key]);
+  return { far, turn: by.turn + tilt(wide(next) / 2 / by.far + desk.Gap / desk.Distance) + tilt(wide(s) / 2 / far) };
+}
+
+function field(place, label, letter, get, set, min, max, hint) {
+  const l = document.createElement('label');
+  l.innerHTML = `<b>${letter}</b>${label}<input type="number" step="any" required min="${min}" max="${max}" inputmode="decimal"><small></small>`;
+  const i = l.querySelector('input');
+  i.value = Math.round(get() * 10) / 10;
+  i.oninput = () => { const v = i.valueAsNumber; if (v >= min && v <= max) { set(v); change(); l.querySelector('small').textContent = hint(); } };
+  i.onfocus = () => point(letter); i.onblur = () => point('');
+  l.querySelector('small').textContent = hint();
+  $('sizes').append(l);
+}
+function point(letter) {
+  $('pic').classList.toggle('pick', !!letter);
+  for (const g of $('pic').querySelectorAll('[data-for]')) g.classList.toggle('on', g.dataset.for === letter);
+}
+function build() {
+  $('who').replaceChildren(); $('sizes').replaceChildren(); $('fine').replaceChildren();
+  const beam = !!desk.Kind;
+  for (const [key, label] of PLACES) {
+    if (beam && desk.Kind !== 'winkel' && key !== 'Middle') continue;
+    if (isFar(key) && (!desk[INNER[key]].Name || state.Displays.length < 4 && !desk[key].Name)) continue;
+    const l = document.createElement('label'), s = document.createElement('select');
+    l.textContent = beam && desk.Kind !== 'winkel' ? T`Monitor` : label;
+    if (key !== 'Middle') s.add(new Option(T`Keiner`, ''));
+    for (const d of state.Displays) s.add(new Option(`${nameOf(d)}: ${d.W} × ${d.H}${d.Main ? (beam ? T`, Hauptmonitor` : T`, Hauptmonitor`) : ''}`, d.Name));
+    s.value = desk[key].Name;
+    s.onchange = () => {
+      const was = desk[key], d = state.Displays.find(d => d.Name === s.value);
+      const other = PLACES.map(([k]) => k).find(k => k !== key && d && desk[k].Name === d.Name);
+      if (other === 'Middle' && !was.Name) { // one has to stay there
+        const from = ['Left', 'Right', 'FarLeft', 'FarRight'].find(k => k !== key && desk[k].Name), free = state.Displays.find(x => !PLACES.some(([k]) => desk[k].Name === x.Name));
+        if (!from && !free) { build(); return; }
+        desk.Middle = from ? desk[from] : asScreen(free);
+        if (from) desk[from] = asScreen();
+      } else if (other) desk[other] = { ...was }; // they change places
+      desk[key] = asScreen(d);
+      for (const k of ['Left', 'Right']) if (!desk[k].Name && desk['Far' + k].Name) { desk[k] = desk['Far' + k]; desk['Far' + k] = asScreen(); } // it moves up
+      build(); change();
+    };
+    l.append(s); $('who').append(l);
+  }
+  for (const [key, label, letter] of PLACES) {
+    const s = desk[key];
+    if (s.Name && beam) {
+      if (byHeight()) field(key, T`Bildhöhe am Kreuz in cm`, letter, () => high(s), v => setWide(s, v * s.W / s.H), 25, 700, () => T`Von oben nach unten, genau durch das Kreuz im Testbild.`);
+      else field(key, desk.Lean && desk.Kind === 'schraeg' ? T`Bildbreite am Kreuz in cm` : desk.Kind === 'winkel' ? BREADTH[key] : T`Bildbreite in cm`, letter, () => wide(s), v => setWide(s, v), 45, 1200, () => desk.Lean && desk.Kind === 'schraeg' ? T`Von links nach rechts, genau durch das Kreuz im Testbild.` : T`Das Bild ist dann ${num(high(s), 0)} cm hoch. Miss nach, ob das stimmt.`);
+    } else if (s.Name) field(key, INCHES[key], letter, () => s.Inch, v => { s.Inch = v; }, 10, 100, () => T`Das Bild ist dann ${num(high(s) * s.W / s.H)} cm breit. Miss nach, ob das stimmt.`);
+  }
+  field('', beam ? T`Auge bis Leinwand in cm` : T`Auge bis Mitte in cm`, 'D', () => desk.Distance, v => { desk.Distance = v; }, 30, beam ? 1500 : 300, () => desk.Apart ? T`Von der Mitte zwischen euch.` : T`So, wie du beim Fliegen sitzt.`);
+  if (desk.Left.Name || desk.Right.Name) field('', T`Lücke in cm`, 'E', () => desk.Gap, v => { desk.Gap = v; }, 0, beam ? 100 : 30, () => beam ? T`Von Bild zu Bild. Am schönsten ist 0.` : T`Von Bild zu Bild, beide Ränder zusammen.`);
+  for (const key in CANVAS) {
+    const label = (beam ? CANVAS : MONITOR)[key], prop = 'Fine' + key;
+    if (!desk[key].Name) continue;
+    const l = document.createElement('label');
+    l.innerHTML = `<span>${label}<output></output></span><input type="range" min="-15" max="15" step="0.5"><small>${T`links weiter nach innen, rechts weiter nach außen`}</small>`;
+    const i = l.querySelector('input'), show = () => { l.querySelector('output').textContent = `${desk[prop] > 0 ? '+' : ''}${num(desk[prop])}°`; };
+    i.value = desk[prop]; show();
+    i.oninput = () => { desk[prop] = Number(i.value); show(); change(); };
+    $('fine').append(l);
+  }
+  $('tune').hidden = !desk.Left.Name && !desk.Right.Name;
+  buildBeam();
+  draw(); point('');
+}
+// All that only projectors need.
+function buildBeam() {
+  const kind = desk.Kind || '', beam = !!kind;
+  const more = state.Displays.length > 3 ? T` Bis zu fünf gehen, die weiteren kommen ganz nach außen. Zeigt einer deine Instrumente, wähl ihn hier nicht aus.` : '';
+  $('head').textContent = beam ? T`Beamer einrichten` : T`Monitore einrichten`;
+  $('kind').textContent = beam ? KINDS[kind][0] : T`Monitore`;
+  $('kindText').textContent = beam ? KINDS[kind][1] : T`Du nutzt Beamer und Leinwände? Dann wähle zuerst deinen Aufbau.`;
+  $('other').textContent = beam ? T`Anderer Aufbau` : T`Zu den Beamern`;
+  $('noBeam').hidden = $('place').hidden = $('align').hidden = !beam;
+  $('likeCockpit').hidden = beam;
+  $('whoHead').textContent = !beam ? T`Welcher Monitor steht wo?` : kind === 'winkel' ? T`Welcher Beamer strahlt wohin?` : T`Welcher Monitor ist es?`;
+  $('whoText').textContent = !beam ? T`Jeder Monitor bekommt ein Fenster des Cockpits. Fehlt links oder rechts einer, wähle „Keiner“.` + more : kind === 'winkel' ? T`Für Windows ist jeder Beamer ein Monitor. Fehlt links oder rechts einer, wähle „Keiner“.` + more : T`Für Windows ist ein Beamer ein ganz normaler Monitor.`;
+  $('measure').textContent = !beam ? T`Miss mit einem Maßband und trag die Werte unter dem Buchstaben ein. Es zählt nur das leuchtende Bild, nicht der Rand.` : kind === 'schraeg' ? T`Richte zuerst das Bild aus, siehe Schritt 4. Miss dann mit einem Maßband und trag die Werte unter dem Buchstaben ein.` : T`Miss mit einem Maßband das leuchtende Bild auf der Leinwand, nicht die Leinwand selbst, und trag die Werte unter dem Buchstaben ein.`;
+  $('lean').hidden = kind !== 'schraeg';
+  for (const b of $('lean').children) b.setAttribute('aria-pressed', !!b.value === !!desk.Lean);
+  $('closerText').textContent = beam ? T`Auf ${LIFE} % siehst du alles so groß wie in echt. Lass es auf Leinwänden am besten dort.` : T`Auf 0 siehst du alles ungefähr so groß wie durch ein echtes Fenster.`;
+  $('two').checked = !!desk.Apart; $('twoBox').hidden = !desk.Apart; $('apart').value = desk.Apart || '';
+  $('throw').value = desk.Throw || '';
+  $('alignSteps').replaceChildren(...(!beam ? [] : kind === 'schraeg' ? [
+    T`Häng den Beamer über Kopfhöhe auf, sonst wirfst du einen Schatten. Richte ihn so aus, dass das Bild möglichst gerade ist. Schieb es mit „Lens Shift“ an seinen Platz, falls er das hat.`,
+    T`Halte ein Handy genau dorthin, wo dein Auge beim Fliegen ist, schalte in der Kamera das Raster ein und ziel auf das Kreuz.`,
+    T`Verschieb am Beamer die vier Ecken („Corner Correction“ oder „Quick Corner“), bis der weiße Rand auf dem Handy gerade und rechtwinklig ist. Von woanders sieht er dann schief aus, das ist richtig so.`,
+    T`Der Kreis muss auf dem Handy rund sein.`,
+  ] : [
+    kind === 'eine' ? T`Häng den Beamer über Kopfhöhe auf, sonst wirfst du einen Schatten auf die Leinwand.` : T`Häng alle Beamer über Kopfhöhe auf, sonst wirfst du einen Schatten auf die Leinwände.`,
+    (kind === 'eine' ? T`Richte ihn möglichst gerade auf die Leinwand aus.` : T`Richte jeden Beamer möglichst gerade auf seine Leinwand aus.`) + T` Schieb das Bild mit „Lens Shift“ an seinen Platz, falls er das hat. Das kostet keine Schärfe.`,
+    T`Bleibt ein Trapez, hilft die Trapezkorrektur („Keystone“). Sie macht das Bild etwas unschärfer und ein wenig träger.`,
+    T`Der weiße Rand muss rechtwinklig sein, der Kreis rund.`,
+    ...(kind === 'winkel' ? [T`Die hellblaue waagerechte Linie muss auf allen Leinwänden gleich hoch sein und an den Ecken ohne Stufe weiterlaufen.`] : kind === 'wand' ? [T`Die Linien müssen ohne Stufe und ohne Lücke von einem Beamer zum nächsten laufen. Die Bilder sollen sich berühren, aber nicht überlappen.`] : []),
+  ]).map(t => Object.assign(document.createElement('li'), { textContent: t })));
+  $('covers').replaceChildren();
+  if (beam) for (const [key, label] of used()) {
+    const s = desk[key], box = document.createElement('div');
+    box.className = 'grid';
+    if (used().length > 1) $('covers').append(Object.assign(document.createElement('h3'), { textContent: label }));
+    for (const [edge, name] of [['Left', T`Links`], ['Right', T`Rechts`], ['Top', T`Oben`], ['Bottom', T`Unten`]]) {
+      const l = document.createElement('label');
+      l.innerHTML = `<span>${name}<output></output></span><input type="range" min="0" max="15" step="0.1">`;
+      const i = l.querySelector('input'), show = () => { l.querySelector('output').textContent = `${num(s.Cover?.[edge] || 0)} %`; };
+      i.value = s.Cover?.[edge] || 0; show();
+      i.oninput = () => { s.Cover = { Left: 0, Top: 0, Right: 0, Bottom: 0, ...s.Cover, [edge]: Number(i.value) }; show(); change(); };
+      box.append(l);
+    }
+    $('covers').append(box);
+  }
+}
+function showBeam() {
+  const m = desk.Middle, kind = desk.Kind || '';
+  $('join').hidden = kind !== 'wand' || m.W / m.H > 3;
+  const off = tilt(desk.Apart / 2 / desk.Distance), good = Math.ceil(desk.Apart / 2 / Math.tan(12 * Math.PI / 180) / 10) * 10;
+  $('twoText').textContent = T`Das Bild stimmt genau in der Mitte zwischen euch. Jeder sieht die Landebahn um etwa ${num(off, 0)}° versetzt. ` + (off <= 12 ? T`Damit kann man gut leben.` : off <= 22 ? T`Das ist sichtbar. Ab ${good} cm Abstand zum Bild wird es unauffällig.` : T`Das stört deutlich. Besser ist ein größeres Bild, das mindestens ${good} cm weg ist.`);
+  $('twoText').className = 'note' + (off <= 12 ? ' good' : off > 22 ? ' bad' : '');
+  if (!kind || !m.Name) return;
+  const rows = [], life = state.Plan.Life;
+  const sides = used().filter(([k]) => k !== 'Middle').map(([k]) => [k, CANVAS[k], stand(k)]);
+  for (const [, l, s] of sides) rows.push([T`${l}: zu dir gedreht`, `${num(s.turn, 0)}°`], [T`${l}: Auge bis Bildmitte`, `${num(s.far, 0)} cm`]);
+  if (sides.length) {
+    const s = desk[desk.Left.Name ? 'Left' : 'Right'], corner = Math.sqrt((wide(m) / 2 + desk.Gap) * wide(s) * high(m) / high(s) / 2);
+    if (tilt(high(m) / 2 / corner) <= 31) rows.push([T`Für eine Raumecke (genau 90°): Auge bis Mitte`, `${num(corner, 0)} cm`]);
+  }
+  if (desk.Throw) for (const [k] of used()) rows.push([sides.length ? THROW[k] : T`Beamer: Abstand zur Leinwand`, `${num(desk.Throw * wide(desk[k]) / (kind === 'wand' ? Math.max(1, Math.round(m.W / m.H / 1.7)) : 1) / 100, 2)} m`]);
+  $('placing').replaceChildren(...rows.map(r => { const t = document.createElement('tr'); for (const c of r) t.insertCell().textContent = c; return t; }));
+  $('placeText').textContent = life > 62 ? T`So nah ist das Bild höher, als der Simulator zeigen kann. Alles wirkt dann etwas zu groß. Setz dich weiter weg oder mach das Bild kleiner.`
+    : life && life < 18 ? T`So weit weg ist das Bild sehr klein. Der Simulator zeigt dann mehr, als durch ein echtes Fenster zu sehen wäre.`
+    : sides.length ? T`Dreh die äußeren Leinwände so weit zu dir. 0° wäre eine gerade Wand, 90° eine Raumecke. Nur mit diesen Werten laufen Horizont und Landebahn ohne Knick über die Ecken.`
+    : kind === 'wand' ? T`Eine gerade Wand braucht ein einziges Bild über alle Beamer. Mit einzelnen Bildern hätte der Horizont an jedem Übergang einen Knick, weil der Simulator sie nur drehen kann.`
+    : kind === 'schraeg' ? T`Sitz so, dass du auf die Mitte des Bildes schaust. Den Rest gleicht der Beamer aus.` : T`Sitz so, dass dein Auge auf Höhe der Bildmitte ist und genau davor.`;
+}
+// The picture shows the pilot's own monitors in their real proportions.
+function draw() {
+  const shown = used().map(([k, label, letter]) => ({ k, label, letter, h: high(desk[k]), w: high(desk[k]) * desk[k].W / desk[k].H }));
+  const gap = Math.max(desk.Gap, desk.Kind ? Math.max(...shown.map(s => s.w)) / 40 : 3), W = 800, total = shown.reduce((n, s) => n + s.w, 0) + gap * (shown.length - 1), tall = Math.max(...shown.map(s => s.h));
+  const k = Math.min(740 / total, 190 / tall), top = 40, mid = top + tall * k / 2;
+  let x = (W - total * k) / 2, out = '<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7fd5ff"/></marker></defs>';
+  const letter = (x, y, l) => `<circle class="dot" cx="${x}" cy="${y}" r="13"/><text class="letter" x="${x}" y="${y + 5.5}">${l}</text>`;
+  out += `<text x="56" y="24">${T`Von vorn`}</text>`;
+  let gaps = '';
+  shown.forEach((s, i) => {
+    const w = s.w * k, h = s.h * k, y = mid - h / 2;
+    out += `<rect class="screen" x="${x - 3}" y="${y - 3}" width="${w + 6}" height="${h + 6}" rx="5"/><text x="${x + w / 2}" y="${mid + tall * k / 2 + 24}">${shown.length === 1 && desk.Kind ? '' : s.label}</text>`;
+    out += `<g data-for="${s.letter}">${desk.Kind ? byHeight() ? `<line class="size" x1="${x + w / 2}" y1="${y + h - 3}" x2="${x + w / 2}" y2="${y + 3}"/>` : `<line class="size" x1="${x + 3}" y1="${y + h / 2}" x2="${x + w - 3}" y2="${y + h / 2}"/>` : `<line class="size" x1="${x + 3}" y1="${y + h - 3}" x2="${x + w - 3}" y2="${y + 3}"/>`}${letter(x + w / 2, y + h / 2, s.letter)}</g>`;
+    if (i && !gaps) gaps = `<g data-for="E"><line class="size" x1="${x - gap * k - 26}" y1="${top + 14}" x2="${x - gap * k}" y2="${top + 14}" style="marker-start:none"/><line class="size" x1="${x + 26}" y1="${top + 14}" x2="${x}" y2="${top + 14}" style="marker-start:none"/>${letter(x - gap * k / 2, top - 16, 'E')}</g>`;
+    x += w + gap * k;
+  });
+  out += gaps;
+  // from above
+  const y0 = top + tall * k + 60, m = shown.find(s => s.k === 'Middle'), at = shown.filter(s => s.k !== 'Middle').map(s => ({ ...s, ...stand(s.k), d: s.k.endsWith('Left') ? -1 : 1 }));
+  const sin = (v) => Math.sin(v * Math.PI / 180), cos = (v) => Math.cos(v * Math.PI / 180);
+  const out0 = desk.Kind ? Math.max(m.w / 2, desk.Apart / 2, ...at.map(s => s.far * sin(s.turn) + Math.abs(s.w / 2 * cos(s.turn)))) : 0;
+  const q = Math.min((desk.Kind ? 700 : 300) / m.w, (desk.Kind ? 210 : 150) / desk.Distance, out0 ? 370 / out0 : 9), my = y0 + 44, half = m.w * q / 2, eye = my + desk.Distance * q;
+  out += `<text x="${W / 2}" y="${y0 + 8}">${desk.Kind === 'schraeg' && desk.Lean ? T`Von der Seite` : T`Von oben`}</text><rect class="screen" style="stroke-width:2"${desk.Kind === 'schraeg' ? ` transform="rotate(14 ${W / 2} ${my})"` : ''} x="${W / 2 - half}" y="${my - 8}" width="${half * 2}" height="8" rx="2"/>`;
+  let low = eye + 34;
+  const ends = {};
+  if (desk.Kind) for (const s of at) { // where they have to stand
+    const cx = W / 2 + s.d * s.far * q * sin(s.turn), cy = eye - s.far * q * cos(s.turn), ux = s.d * s.w * q / 2 * cos(s.turn), uy = s.w * q / 2 * sin(s.turn), nx = s.d * 8 * sin(s.turn), ny = -8 * cos(s.turn);
+    out += `<polygon class="screen" style="stroke-width:2" points="${cx - ux},${cy - uy} ${cx + ux},${cy + uy} ${cx + ux + nx},${cy + uy + ny} ${cx - ux + nx},${cy - uy + ny}"/>`;
+    low = Math.max(low, cy + uy + 20);
+  } else for (const s of [...shown].sort((a, b) => isFar(a.k) - isFar(b.k))) if (s.k !== 'Middle') {
+    // each one begins where its neighbour ends
+    const d = s.k.endsWith('Left') ? -1 : 1, a = (isFar(s.k) ? 100 : 50) * Math.PI / 180, w = s.w * q, by = ends[INNER[s.k]] || { x: half + 6, y: 0 };
+    const px = (u, v) => `${W / 2 + d * (by.x + u * Math.cos(a) + v * Math.sin(a))},${my + by.y + u * Math.sin(a) - v * Math.cos(a)}`;
+    out += `<polygon class="screen" style="stroke-width:2" points="${px(0, 0)} ${px(w, 0)} ${px(w, 8)} ${px(0, 8)}"/>`;
+    ends[s.k] = { x: by.x + (w + 6) * Math.cos(a), y: by.y + (w + 6) * Math.sin(a) };
+    low = Math.max(low, my + ends[s.k].y + 20);
+  }
+  out += `<g data-for="D"><line class="size" x1="${W / 2}" y1="${eye - 20}" x2="${W / 2}" y2="${my + 3}"/>${letter(W / 2, (my + eye) / 2 - 8, 'D')}</g>`;
+  const apart = Math.max(desk.Apart / 2 * q, 22);
+  for (const hx of desk.Apart ? [W / 2 - apart, W / 2 + apart] : [W / 2]) out += `<circle cx="${hx}" cy="${eye}" r="17" fill="#e8c39e"/><path d="M${hx - 5} ${eye - 15}l5 -8 5 8z" fill="#e8c39e"/>`;
+  out += `<text x="${desk.Apart ? W / 2 : W / 2 + 60}" y="${desk.Apart ? eye + 38 : eye + 6}">${desk.Apart ? T`Eure Köpfe` : T`Dein Kopf`}</text>`;
+  $('pic').innerHTML = out;
+  $('pic').setAttribute('viewBox', `0 0 ${W} ${low + (desk.Apart ? 14 : 0)}`);
+}
+function show() {
+  $('missing').hidden = !state.Missing;
+  $('closer').value = desk.Closer;
+  $('closerOut').textContent = desk.Closer ? desk.Closer > 0 ? T`${num(desk.Closer)} % näher dran` : T`${num(-desk.Closer)} % mehr Übersicht` : '0';
+  showBeam();
+  const p = state.Plan, rows = desk.Kind ? [] : used().filter(([k]) => k !== 'Middle').flatMap(([k]) => {
+    const s = stand(k), out = [[T`${MONITOR[k]}: zu dir gedreht`, `${num(s.turn, 0)}°`]];
+    if (Math.abs(s.far / desk.Distance - 1) > .05) out.push([T`${MONITOR[k]}: Auge bis Bildmitte`, `${num(s.far, 0)} cm`]); // a monitor of another height
+    return out;
+  });
+  $('plan').replaceChildren(...rows.map(r => { const t = document.createElement('tr'); for (const c of r) t.insertCell().textContent = c; return t; }));
+  $('plan').hidden = !rows.length;
+  const text = saving ? T`Wird eingetragen …` : failed ? said(failed) : touched ? T`Noch nicht eingetragen.` : said(state.Error || state.Fly);
+  $('step').textContent = text + (!touched && state.Clipped ? T` Ein Seitenmonitor müsste noch weiter nach außen schauen, als HomePit erlaubt. Es fehlen nur wenige Grad.` : '');
+  if (p.Short) $('step').textContent += T` Ganz außen kann der Simulator nicht weit genug zur Seite schauen, dort passt der Übergang nicht. Mit weniger Zoom oder einem kleineren Monitor daneben geht es.`;
+  $('step').className = 'note' + (saving ? '' : failed ? ' bad' : touched ? '' : state.Error ? ' bad' : state.Done ? ' good' : '');
+  $('save').disabled = saving;
+  $('back').href = './' + location.hash; $('other').href = 'beamer' + location.hash; $('look').hash = location.hash;
+}
+function change() {
+  touched = true; failed = ''; draw(); show(); ping(150);
+  clearTimeout(wait);
+  wait = setTimeout(async () => { const s = await ask({ Do: 'plan', Desk: desk }); if (s) { state.Plan = s.Plan; if (s.Error) { $('step').textContent = said(s.Error); $('step').className = 'note bad'; } else show(); } }, 150);
+}
+async function ask(body) {
+  try {
+    const r = await fetch('monitore', body && { method: 'POST', body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status);
+    $('gone').hidden = true;
+    return await r.json();
+  } catch { $('gone').hidden = false; }
+}
+$('numbers').onclick = () => { setTest(false); ask({ Do: 'numbers' }); };
+$('noBeam').onclick = () => { setTest(false); setKind(''); build(); change(); };
+$('lean').onclick = (e) => { if (e.target.value !== undefined && e.target !== $('lean')) { desk.Lean = !!e.target.value; build(); change(); } };
+$('two').onchange = () => { desk.Apart = $('two').checked ? 100 : 0; build(); change(); };
+$('apart').oninput = () => { const v = $('apart').valueAsNumber; if (v >= 30 && v <= 300) { desk.Apart = v; change(); } };
+$('throw').oninput = () => { const v = $('throw').valueAsNumber; if (v >= .1 && v <= 10) desk.Throw = v; else if (!$('throw').value) desk.Throw = 0; else return; change(); };
+$('between').onclick = async () => {
+  let ok = false;
+  try { ok = (await fetch('state', { method: 'POST', body: JSON.stringify({ Choice: { chair: 2 } }) })).ok; } catch {}
+  $('between').textContent = ok ? T`Eingeschaltet` : T`Hat nicht geklappt, versuch es noch einmal`;
+  setTimeout(() => { $('between').textContent = T`Von der Mitte aus schauen`; }, 4000);
+};
+$('align2').onclick = async () => {
+  setTest(false);
+  let on = null;
+  try { on = (await (await fetch('state', { method: 'POST', body: JSON.stringify({ Press: 'align' }) })).json()).Aligning; } catch {}
+  $('align2').textContent = on ? T`Ausrichten beenden` : on === null ? T`Hat nicht geklappt, versuch es noch einmal` : T`Rahmen mit der Maus ausrichten`;
+};
+// What the planner has worked out. It only sets sizes and places, never what was put right by hand.
+// As many outer ones as the plan has, as far as there are monitors for them. The fourth is on the captain's side.
+function addFar(count) {
+  if (count === null) return;
+  if (count < 5) desk.FarRight = asScreen();
+  if (count < 4) desk.FarLeft = asScreen();
+  const taken = new Set(['FarLeft', 'Left', 'Middle', 'Right', 'FarRight'].map(k => desk[k].Name)), rest = state.Displays.filter(d => !taken.has(d.Name)).sort((a, b) => a.X - b.X);
+  if (count > 3 && !desk.FarLeft.Name && desk.Left.Name && rest.length) desk.FarLeft = asScreen(rest.shift());
+  if (count > 4 && !desk.FarRight.Name && desk.Right.Name && rest.length) desk.FarRight = asScreen(rest.pop());
+}
+function takePlan(p) {
+  const v = (k, least, most) => { const n = Number(p.get(k)); return p.has(k) && n >= least && n <= most ? n : null; };
+  const mid = v('mitte', 20, 1200), side = v('seite', 20, 1200), far = v('abstand', 30, 1500), gap = v('luecke', 0, 100), heads = v('koepfe', 0, 300);
+  if (mid === null) return false;
+  setWide(desk.Middle, mid);
+  if (side === null) for (const k in INNER) desk[k] = asScreen();
+  else {
+    addSides();
+    addFar(v('anzahl', 3, 5));
+    for (const k in INNER) if (desk[k].Name) setWide(desk[k], side);
+  }
+  if (far !== null) desk.Distance = far;
+  if (gap !== null) desk.Gap = gap;
+  if (heads !== null) desk.Apart = heads;
+  desk.Closer = LIFE;
+  return true;
+}
+// The picture for aligning goes away by itself unless the page keeps asking for it.
+let testing = false, pinging = 0;
+function setTest(on) {
+  if (testing === on) return;
+  testing = on;
+  $('test').setAttribute('aria-pressed', on);
+  $('test').textContent = on ? T`Testbild ausblenden` : T`Testbild zeigen`;
+  if (on) ping(0); else { clearTimeout(pinging); ask({ Do: 'untest' }); }
+}
+function ping(wait) {
+  clearTimeout(pinging);
+  if (testing) pinging = setTimeout(async () => { await ask({ Do: 'test', Desk: desk }); ping(2500); }, wait);
+}
+$('test').onclick = () => setTest(!testing);
+addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.hidden) setTest(false); }); // another page of HomePit is shown
+$('closer').oninput = () => { desk.Closer = Number($('closer').value); change(); };
+// The simulator's cockpit view shows 44.4 degrees at its usual zoom of 50 %, measured on a 21:9 monitor.
+$('likeCockpit').onclick = () => {
+  if (!state?.Plan?.Life) return;
+  const tan = v => Math.tan(v * Math.PI / 360);
+  desk.Closer = Math.max(-60, Math.min(50, Math.round(100 * (1 - tan(44.4) / 1.1 / tan(state.Plan.Life)))));
+  change();
+};
+$('save').onclick = async () => {
+  const wrong = [...document.querySelectorAll('input[type=number]')].find(i => !i.closest('[hidden]') && !i.validity.valid);
+  if (wrong) { failed = T`Prüf die rot umrandeten Felder.`; show(); wrong.focus(); return; }
+  clearTimeout(wait); saving = true; show();
+  const s = await ask({ Do: 'save', Desk: desk });
+  saving = false;
+  if (s) { state = s; failed = s.Error; touched = !!failed; if (!failed) setTest(false); } // what was entered must not get lost then
+  show();
+};
+const asked = new URLSearchParams(location.search);
+let wish = asked.get('art'); // chosen on the page about projectors
+// What is zero is left out on the way here.
+function tidy(s) {
+  const d = s?.Desk;
+  if (d) { d.Apart ||= 0; d.Kind ||= ''; for (const k of ['FarLeft', 'FarRight']) { d[k] ||= asScreen(); d['Fine' + k] ||= 0; } }
+  return s;
+}
+async function load() {
+  if (saving || touched) return;
+  const s = tidy(await ask());
+  if (!s || saving || touched) return;
+  const clipped = state?.Clipped, same = state && JSON.stringify([s.Displays, s.Desk]) === JSON.stringify([state.Displays, desk]);
+  state = s; state.Clipped ||= clipped;
+  if (!same) { desk = structuredClone(s.Desk); build(); }
+  if (wish !== null) { const k = wish; wish = null; if (k === '' || KINDS[k]) { const other = k !== desk.Kind; if (other) setKind(k); if (takePlan(asked) || other) { build(); change(); return; } } }
+  show();
+}
+// A newer window has opened: this one closes.
+async function old() { try { const s = await (await fetch('state')).json(); if (location.hash && Number(location.hash.slice(1)) < s.Page) window.close(); if (s.Choice) $('byHand').hidden = ![1, 2, 3].includes(s.Choice.view); } catch {} }
+load(); old();
+setInterval(() => { load(); old(); }, 2500);
+</script>

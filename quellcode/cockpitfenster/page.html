@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="de" translate="no">
+<meta charset="utf-8">
+<script>/* sprache */</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomePit Menu</title>
+<style>
+:root { --bg: #171e2b; --panel: #202a3c; --line: #3b4a66; --text: #fff; --soft: #a9b6cc; --pick: #7fd5ff; --bad: #ff6b5e; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 20px; margin: 0 0 12px; }
+h2 { font-size: 16px; margin: 16px 0 6px; }
+section { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px; margin: 0 0 12px; }
+.seg { display: flex; }
+.seg button { flex: 1 1 auto; min-width: 0; font: inherit; color: inherit; min-height: 44px; padding: 8px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; hyphens: auto; overflow-wrap: anywhere; }
+.seg button:first-child { border-radius: 8px 0 0 8px; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button:has(+ [hidden]:last-child) { border-radius: 0 8px 8px 0; }
+.seg button + button { margin-left: -1px; }
+[aria-pressed=true] { background: var(--pick) !important; border-color: var(--pick) !important; color: #06202e !important; font-weight: 600; }
+label { display: block; margin: 16px 0 0; }
+label > span { display: flex; justify-content: space-between; font-weight: 600; }
+output { color: var(--pick); font-variant-numeric: tabular-nums; }
+input { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--pick); }
+small { display: flex; justify-content: space-between; color: var(--soft); font-size: 14px; }
+a.plain { display: block; text-align: center; text-decoration: none; line-height: 26px; }
+button.plain, a.plain { font: inherit; font-weight: 600; color: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: #2a3750; cursor: pointer; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.row:first-child { margin-top: 0; }
+button.plain:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+p { margin: 12px 0 0; color: var(--soft); font-size: 15px; }
+#gone { color: var(--text); border: 1px solid var(--bad); border-radius: 8px; background: #4a2229; padding: 12px 16px; margin: 0 0 12px; }
+[hidden] { display: none !important; }
+header { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin: 0 0 12px; }
+header h1 { margin: 0; }
+header p { margin: 0; flex: 1 1 100px; }
+#lang { font: inherit; font-size: 15px; color: inherit; min-height: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+#lang:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+#out { background: var(--pick); border-color: var(--pick); color: #06202e; }
+#tabs { margin: 0 0 12px; }
+.note:not([hidden]) { display: block; margin-top: 4px; color: #7fd5ff; }
+#cols { columns: 400px; column-gap: 12px; }
+#cols section { margin: 0 0 12px; padding: 4px 16px; break-inside: avoid; }
+#cols h2 { margin: 12px 0 0; color: var(--soft); font-size: 14px; }
+#where { padding: 12px 16px; }
+#where p { margin: 10px 0 0; }
+.own b::after { content: var(--own); display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px solid var(--pick); border-radius: 8px; color: var(--pick); font-size: 13px; font-weight: 400; }
+.top input:disabled { opacity: .45; cursor: default; }
+.feature { padding: 14px 0; }
+.feature:not([hidden]) ~ .feature:not([hidden]) { border-top: 1px solid var(--line); }
+.feature .seg { margin-top: 10px; }
+.feature .seg button { font-size: 15px; padding: 4px 6px; }
+.feature :is(button, a).plain { margin-top: 10px; width: 100%; }
+.top { display: flex; align-items: center; gap: 12px; cursor: pointer; margin: 0; }
+.top div { flex: 1; }
+.top b { display: block; }
+.top small { display: block; margin-top: 2px; }
+.top input { appearance: none; flex: none; width: 52px; height: 32px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); position: relative; cursor: pointer; transition: background .15s; }
+.top input::after { content: ''; position: absolute; left: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); transition: transform .15s; }
+.top input:checked { background: var(--pick); border-color: var(--pick); }
+.top input:checked::after { transform: translateX(20px); background: #06202e; }
+kbd { font: inherit; font-size: 13px; color: var(--soft); white-space: nowrap; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 12px 0; }
+.cards { display: grid; gap: 8px; margin-top: 10px; }
+.cards button { display: block; width: 100%; text-align: left; font: inherit; color: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.cards button:disabled { cursor: default; }
+.cards img { display: block; width: 100%; aspect-ratio: var(--shape, 6); border-radius: 4px; margin: 0 0 8px; background: var(--line); }
+.cards b, .cards small { display: block; }
+.cards [aria-pressed=true] small { color: #06202e; }
+#kinds { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+#kinds button { display: flex; flex-direction: column; justify-content: flex-start; }
+#views { grid-template-columns: 1fr 1fr; }
+#seat { padding: 10px 12px; border: 1px solid var(--pick); border-radius: 8px; color: var(--text); }
+#look .feature { margin-top: 12px; border-top: 1px solid var(--line); padding-bottom: 0; }
+#look .feature:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.narrow { max-width: 560px; margin: 0 auto 12px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#chair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#chair button { font: inherit; color: inherit; min-height: 60px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+#chair b, #chair small { display: block; text-align: center; }
+#chair [aria-pressed=true] small { color: #06202e; }
+summary { cursor: pointer; font-weight: 600; min-height: 32px; padding: 4px 0; }
+summary:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+details[open] summary { margin-bottom: 8px; }
+#cabin { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+#cabin button { font: inherit; color: inherit; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.step { display: grid; grid-template-columns: 32px 1fr; gap: 0 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.steps { margin-top: 12px; }
+#help .steps { margin-top: 0; }
+.step i { font-style: normal; font-weight: 600; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); color: var(--soft); }
+.step.done i { background: #7ee0a1; border-color: #7ee0a1; color: #06202e; }
+.step.now i { background: var(--pick); border-color: var(--pick); color: #06202e; }
+.step b, .step small { display: block; }
+.step button { margin-top: 8px; }
+.key { display: grid; grid-template-columns: 116px 1fr; gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
+.key kbd { justify-self: start; font-size: 14px; color: var(--text); padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.key b, .key small { display: block; }
+.tip { padding: 12px 0; border-top: 1px solid var(--line); }
+.tip b, .tip small { display: block; }
+.tip svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #101622; margin: 0 0 8px; }
+.tip button { margin-top: 8px; }
+.c { fill: #7fd5ff; } .l { fill: #7fd5ff; opacity: .14; } .h { fill: #e8c39e; }
+.hot { margin-top: 2px; }
+#deck { display: block; width: 100%; max-width: 440px; margin: 0 auto 10px; }
+#deck .hull { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+#deck .pane { fill: none; stroke: var(--soft); stroke-width: 4; stroke-linecap: round; }
+#deck .desk, #deck .chair { fill: var(--line); }
+#deck g { cursor: pointer; }
+#deck .l, #deck .me { opacity: 0; }
+#deck .on .l { opacity: .22; }
+#deck .on .me { fill: var(--pick); opacity: 1; }
+</style>
+<main>
+<header><h1>HomePit</h1><p id="link"></p><select id="lang" aria-label="Sprache"></select><button class="plain" id="out"></button></header>
+<p id="gone" role="alert" hidden>Das Programm antwortet nicht. Starte HomePit am PC neu.</p>
+<p id="other" role="alert" hidden>Es sind andere Monitore angeschlossen als beim Einrichten. Öffne „Monitore“ und richte sie neu ein.</p>
+<div class="seg" id="tabs" role="tablist"><button role="tab" value="look">Blick</button><button role="tab" value="sheet">Funktionen</button><button role="tab" value="desk">Monitore</button><button role="tab" value="help">Hilfe</button></div>
+<div id="sheet">
+<section id="where">
+<div class="seg place" role="group" aria-label="Monitor"><button value="">Alle</button><button value="links2" hidden>Ganz links</button><button value="links">Links</button><button value="mitte">Mitte</button><button value="rechts">Rechts</button><button value="rechts2" hidden>Ganz rechts</button></div>
+<p id="whom"></p>
+<p id="fits"></p>
+<button class="plain" id="same" style="margin-top:10px;width:100%"></button>
+</section>
+<div id="cols"></div>
+</div>
+<div id="look" class="narrow">
+<section id="start" hidden>
+<h2 style="margin-top:0">Zum ersten Mal hier?</h2>
+<p style="margin:0">So wirst du startklar. Was erledigt ist, hakt HomePit selbst ab.</p>
+<div class="steps"></div>
+</section>
+<section>
+<h2 style="margin-top:0">Was sollen die Monitore zeigen?</h2>
+<div id="kinds" class="cards" role="group" aria-label="Was sollen die Monitore zeigen?"></div>
+<div id="which"><h2></h2><div id="views" class="cards" role="group" aria-label="Ansicht"></div></div>
+<p id="how"></p>
+<p id="seat"></p>
+</section>
+<section id="chairs">
+<h2 style="margin-top:0">Von welchem Platz schaust du?</h2>
+<svg id="deck" viewBox="0 0 360 132" aria-hidden="true">
+<path class="hull" d="M34 132V96C34 58 92 10 180 10s146 48 146 86v36"/>
+<path class="pane" d="M44 88Q50 66 72 50M80 45Q104 30 134 23M144 21Q160 18 176 18M184 18Q200 18 216 21M226 23Q256 30 280 45M288 50Q310 66 316 88"/>
+<path class="desk" d="M84 66Q180 34 276 66L270 76Q180 48 90 76ZM164 70h32v62h-32z"/>
+<g data-seat="1"><path class="l" d="M96 100L46 40Q90 14 150 20Z"/><rect class="chair" x="76" y="92" width="40" height="34" rx="9"/><circle class="me" cx="96" cy="102" r="9"/></g>
+<g data-seat="2"><path class="l" d="M180 100L112 26Q180 10 248 26Z"/><circle class="me" cx="180" cy="102" r="9"/></g>
+<g data-seat="3"><path class="l" d="M264 100L210 20Q270 14 314 40Z"/><rect class="chair" x="244" y="92" width="40" height="34" rx="9"/><circle class="me" cx="264" cy="102" r="9"/></g>
+</svg>
+<div id="chair" role="group" aria-label="Platz"><button type="button" value="1"><b>Captain</b><small>links</small></button><button type="button" value="2"><b>Mitte</b><small>zwischen den Sitzen</small></button><button type="button" value="3"><b>Copilot</b><small>rechts</small></button></div>
+<p id="chairText"></p>
+</section>
+<section data-group="Blick" id="zoom"></section>
+<section id="cabins">
+<details><summary>Aus einem Kabinenfenster schauen</summary>
+<p style="margin-top:0">Für zwischendurch, wie ein Passagier. Mit der Auswahl ganz oben geht es zurück an deinen Platz.</p>
+<div id="cabin"></div></details>
+</section>
+<section id="fine">
+<h2 style="margin-top:0">Rahmen feinstellen</h2>
+<div class="row" id="alignRow"><button class="plain" id="align" style="grid-column:1/3">Rahmen mit der Maus ausrichten</button></div>
+<p id="alignText" style="margin:8px 0"><small>Auf den Monitoren am PC: ziehen verschiebt die Rahmen, das Mausrad holt sie näher heran. Der Simulator läuft weiter.</small></p>
+<details><summary>Mehr Einstellungen</summary>
+<p id="whose" style="margin:0 0 12px"></p>
+<div class="seg place" role="group" aria-label="Monitor"><button value="">Alle</button><button value="links2" hidden>Ganz links</button><button value="links">Links</button><button value="mitte">Mitte</button><button value="rechts">Rechts</button><button value="rechts2" hidden>Ganz rechts</button></div>
+<div id="sliders"></div>
+<div class="row"><button class="plain" id="reset"></button><button class="plain" id="again">Alles zurücksetzen</button></div></details>
+</section>
+</div>
+<div id="desk" class="narrow">
+<section>
+<h2 style="margin-top:0">Monitore</h2>
+<p style="margin-top:0">Welcher Monitor steht wo, wie groß ist er und wie weit sitzt du weg? Der Assistent führt dich mit Bildern durch.</p>
+<div class="row"><a class="plain" href="aufbau" id="setup" style="grid-column:1/3">Monitore einrichten</a></div>
+<div id="swap" hidden><p style="margin:12px 0"><b>Links und rechts vertauscht?</b><br>Zeigt der linke Monitor das rechte Bild, tausche hier beide. Es gilt, sobald der Simulator neu gestartet ist.</p>
+<div class="row"><button class="plain" type="button" style="grid-column:1/3">Links und rechts tauschen</button></div><p role="status"></p></div>
+<div id="undo" hidden><p style="margin:12px 0"><b>Alles wieder wie vorher?</b><br>HomePit nimmt seine Fenster und Winkel aus dem Simulator und holt deine alten Einstellungen zurück. Deine Angaben zu den Monitoren bleiben gespeichert.</p>
+<div class="row"><button class="plain" type="button" style="grid-column:1/3">Einrichtung rückgängig machen</button></div><p role="status"></p></div>
+</section>
+<section>
+<h2 style="margin-top:0">Beamer und Leinwände</h2>
+<p style="margin-top:0">Eine Leinwand, mehrere im Winkel oder eine schräge Wand: Such dir deinen Aufbau aus und richte ihn ein.</p>
+<div class="row"><a class="plain" href="beamer" id="beam" style="grid-column:1/3">Beamer einrichten</a></div>
+</section>
+<section>
+<h2 style="margin-top:0">Noch nichts gekauft?</h2>
+<p style="margin-top:0">Der Planer rechnet für deinen Raum aus, wie viele Monitore passen und wie groß sie sein sollen.</p>
+<div class="row"><a class="plain" href="planer" id="plan" style="grid-column:1/3">Neuen Aufbau planen</a></div>
+</section>
+</div>
+<div id="help" class="narrow">
+<section><details open><summary>Erster Start, Schritt für Schritt</summary><div class="steps"></div></details></section>
+<section><details><summary>Umschalter: Tasten am PC</summary>
+<p style="margin-top:0">Halte Strg und Alt gedrückt und tippe dann den Buchstaben. Das geht auch mitten im Flug, ohne dieses Menü.</p>
+<div id="keys"></div>
+<p>Alles davon findest du auch hier im Menü. Am Tablet oder Handy brauchst du die Tasten nicht.</p></details></section>
+<section><details><summary>Welcher Blick passt zu mir?</summary><div id="modes"></div></details></section>
+<section><details><summary>Ein Monitor, drei, fünf oder Beamer?</summary><div id="builds"></div></details></section>
+<section><details><summary>Etwas stimmt nicht?</summary><div id="faults"></div></details></section>
+</div>
+</main>
+<script>
+'use strict';
+words(document.documentElement);
+if (window.parent !== window) window.parent.postMessage({ flypad: 'online' }, location.origin); // inside flyPad Remote
+const $ = (id) => document.getElementById(id);
+const SLIDERS = [['Near', T`Abstand`, 'cm', T`weiter weg`, T`näher dran`], ['High', T`Höhe`, 'cm', T`tiefer`, T`höher`], ['Side', T`Seite`, 'cm', T`nach links`, T`nach rechts`], ['Turn', T`Blickrichtung`, '°', T`nach links`, T`nach rechts`], ['Light', T`Helligkeit`, '%', T`dunkler`, T`heller`]];
+let state, place = '', busy = false, next = null, held = 0;
+for (const [key, name, unit, less, more] of SLIDERS) {
+  const l = document.createElement('label');
+  l.innerHTML = `<span>${name}<output></output></span><input type="range" step="0.5"><small><span>${less}</span><span>${more}</span></small>`;
+  const input = l.querySelector('input');
+  l.id = key;
+  input.oninput = () => { held = Date.now(); at()[key] = Number(input.value); show(); send({ All: state.All, Each: state.Each, Of: state.Of }); };
+  $('sliders').append(l);
+}
+function at() { return place ? (state.Each[place] ||= { Near: 0, High: 0, Side: 0, Turn: 0, Light: 0 }) : state.All; }
+const NONE = { Near: 0, High: 0, Side: 0, Turn: 0, Light: 0 };
+const moved = (a) => a && Object.values(a).some(Boolean);
+function show() {
+  $('whose').textContent = state.Plane === 'Neutral' ? T`Diese Werte gelten für die neutralen Rahmen.` : T`Diese Werte gelten nur für dieses Flugzeug: ${state.Plane}. HomePit merkt sie sich.`;
+  $('reset').textContent = place ? T`Diesen Monitor zurücksetzen` : T`Regler zurücksetzen`;
+  $('reset').disabled = !moved(place ? state.Each[place] : state.All);
+  $('again').disabled = !moved(state.All) && !Object.values(state.Each).some(moved);
+  for (const b of document.querySelectorAll('.place button')) { b.setAttribute('aria-pressed', b.value === place); b.disabled = false; if (b.value.endsWith('2')) b.hidden = !state.Places?.includes(b.value); }
+  for (const [key, , unit] of SLIDERS) {
+    const l = $(key), v = at()[key];
+    l.hidden = !place && (key === 'Side' || key === 'Turn');
+    const i = l.querySelector('input');
+    i.min = -state.Most[key]; i.max = state.Most[key]; i.value = v;
+    l.querySelector('output').textContent = `${v > 0 ? '+' : v < 0 ? '−' : ''}${count(Math.abs(v))} ${unit}`;
+  }
+  $('align').textContent = state.Aligning ? T`Ausrichten beenden` : T`Rahmen mit der Maus ausrichten`;
+    drawFeatures();
+  const sim = state.Sim;
+  $('link').textContent = !sim.Linked ? T`HomePit startet noch.` : !sim.Sim ? T`Warte auf den Simulator.` : [viewNow() ? nameOf(viewNow()) : T`Kabinenfenster`, sim.Rain && T`Regen`].filter(Boolean).join(', ');
+  $('out').hidden = !sim.Sim || !$('look').hidden; // it has them all
+  $('out').textContent = T`Wechseln zu „${nameOf(viewNow() === state.Choice.view ? USUAL : state.Choice.view)}“`;
+  $('other').hidden = !state.Missing;
+  $('setup').hash = $('plan').hash = $('beam').hash = location.hash;
+  drawChair(); drawHelp();
+}
+const rows = {};
+const NAMES = { links2: T`ganz links`, links: T`links`, mitte: T`in der Mitte`, rechts: T`rechts`, rechts2: T`ganz rechts` };
+const own = (key, at = place) => state.Own[at]?.Choice?.[key];
+const ownLevel = (key, at = place) => state.Own[at]?.Level?.[key];
+const differs = (key, at = place) => own(key, at) !== undefined || ownLevel(key, at) !== undefined;
+
+const el = (tag, set, ...kids) => { const e = Object.assign(document.createElement(tag), set); e.append(...kids); return e; };
+// Each feature makes its own row: a switch, below it what "on" means, a slider and a button.
+function drawFeatures() {
+  const many = Object.values(state.Own).some(o => o.Choice || o.Level);
+  $('whom').textContent = place ? T`Gilt nur für den Monitor ${NAMES[place]}. Was du hier nicht änderst, bleibt wie bei allen.` : T`Gilt für alle Monitore. Wähle einen Monitor, um ihn anders einzustellen.`;
+  const kind = kindOf(state.Choice.view), inside = kindOf(viewNow()) === COCKPIT;
+  $('fits').textContent = inside ? T`Im Cockpit zeigt der Simulator Fenster und Wetter selbst. Was du hier einstellst, siehst du bei „Nur die Landschaft“ und „Landschaft mit Fensterrahmen“.` : T`Unter „Blick“ ist „Nur die Landschaft“ gewählt. Einstellungen für die Fensterrahmen erscheinen hier, sobald du dort „Landschaft mit Fensterrahmen“ wählst.`;
+  $('fits').hidden = kind === FRAMES && !inside;
+  $('same').hidden = place ? !state.Own[place] : !many;
+  $('same').textContent = place ? T`Wieder wie alle Monitore einstellen` : T`Alle Monitore gleich einstellen`;
+  for (const f of state.Features) {
+    if (f.Key === 'view') { drawViews(f); continue; }
+    if (f.Key === 'chair') continue; // see drawChair
+    let r = rows[f.Key];
+    if (!r) {
+      let box = document.querySelector(`[data-group="${f.Group}"]`);
+      if (!box) { box = el('section', {}, el('h2', { textContent: said(f.Group) })); box.dataset.group = f.Group; $('cols').append(box); }
+      r = rows[f.Key] = {};
+      const text = el('div', {}, el('b', { textContent: said(f.Name) }), r.text = el('small', {}), f.Hot ? el('small', { className: 'hot' }, el('kbd', { textContent: T`Taste am PC: ${said(f.Hot)}` })) : '', r.note = el('small', { className: 'note' }));
+      const top = el(f.Always ? 'div' : 'label', { className: 'top' }, text);
+      if (!f.Always) {
+        r.on = el('input', { type: 'checkbox' }); r.on.setAttribute('role', 'switch');
+        r.on.onchange = () => pick(f.Key, r.on.checked ? r.last || (f.Key === 'head' ? 2 : 1) : 0);
+        top.append(r.on);
+      }
+      const row = r.row = el('div', { className: 'feature' }, top);
+      r.below = el('div', {});
+      if (f.Modes) {
+        r.seg = el('div', { className: 'seg' }, ...f.Modes.map((m, i) => el('button', { textContent: said(m), value: i + 1, onclick: () => pick(f.Key, i + 1) })));
+        r.seg.setAttribute('role', 'group'); r.seg.setAttribute('aria-label', said(f.Name));
+        r.below.append(r.seg);
+      }
+      if (f.Level) {
+        r.out = el('output', {});
+        r.level = el('input', { type: 'range', min: f.Level.Least, max: f.Level.Most, step: f.Level.Step });
+        r.level.oninput = () => { held = Date.now(); slide(f.Key, Number(r.level.value)); };
+        r.below.append(el('label', {}, el('span', { textContent: said(f.Level.Name) }, r.out), r.level));
+      }
+      r.below.append(r.button = el('button', { className: 'plain', onclick: () => send({ Press: f.Key }) }));
+      if (f.Key === 'head') r.seg.after(r.laptop = el('div', { style: 'margin-top:10px' }, el('small', { textContent: T`Öffne diese Seite auf dem Laptop und lade dort das Programm für seine Kamera herunter. Starte es und lass es laufen. Beide Geräte müssen im selben WLAN sein.` }), el('a', { className: 'plain', href: 'kopfkamera', textContent: T`Programm für den Laptop herunterladen` })));
+      row.append(r.below);
+      row.dataset.key = f.Key;
+      box.append(row);
+    }
+    const all = state.Choice[f.Key], full = f.Each === 'ganz', mode = !place ? all : full ? own(f.Key) ?? all : all && own(f.Key) !== 0 ? all : 0;
+    const level = place && full ? ownLevel(f.Key) ?? state.Level[f.Key] : state.Level[f.Key];
+    r.row.hidden = !!place && !f.Each || (f.Key === 'wheel' ? kind === FRAMES || viewNow() === USUAL : ONLY_FRAMES.includes(f.Key) && kind !== FRAMES);
+    r.row.classList.toggle('own', !!place && differs(f.Key));
+    r.text.textContent = said(f.Text);
+    const others = place ? [] : Object.keys(NAMES).filter(p => differs(f.Key, p));
+    r.note.textContent = [said((state.Notes || {})[f.Key]), others.length && T`Anders eingestellt: ${others.map(p => NAMES[p]).join(', ')}.`, place && !full && !all && T`Ist für alle Monitore ausgeschaltet.`].filter(Boolean).join(' ');
+    r.note.hidden = !r.note.textContent;
+    r.button.hidden = !f.Button || !!place; r.button.textContent = said(f.Button);
+    if (mode) r.last = mode;
+    if (r.on) { r.on.checked = mode > 0; r.on.disabled = !!place && !full && !all; }
+    r.below.hidden = !mode || !!place && !full;
+    if (r.seg) for (const b of r.seg.children) b.setAttribute('aria-pressed', Number(b.value) === mode);
+    if (r.laptop) r.laptop.hidden = mode !== 1;
+    if (r.level) { r.level.value = level; r.out.textContent = `${count(level)} ${f.Level.Unit}`; }
+  }
+  for (const box of document.querySelectorAll('[data-group]')) box.hidden = ![...box.querySelectorAll('.feature')].some(r => !r.hidden);
+}
+// One choice for all that the monitors can show. The usual cockpit is the simulator's own, the other views HomePit makes, they
+// have a number. Two of the three kinds have several views. The pictures show the pilot's own monitors.
+const USUAL = 'usual';
+const KINDS = [
+  { views: [USUAL, 6, 5], name: T`Cockpit`, text: T`Mit Instrumenten, zum Bedienen mit der Maus.`, ask: T`Welches Cockpit?` },
+  { views: [7], name: T`Nur die Landschaft`, text: T`Kein Flugzeug und kein Cockpit im Bild. Für ein Heimcockpit mit echten Fensterrahmen.` },
+  { views: [1, 2, 3], name: T`Landschaft mit Fensterrahmen`, text: T`Du schaust durch die Fenster des Flugzeugs, ohne Instrumente. Für Monitore auf dem Schreibtisch.`, ask: T`Wie sollen die Fenster liegen?` }];
+const ONLY_FRAMES = ['plane', 'light', 'head', 'glow']; // they do nothing without the frames
+const [COCKPIT, , FRAMES] = KINDS, last = new Map();
+const kindOf = (view) => KINDS.find(k => k.views.includes(view));
+// The simulator takes a moment to change the view. Until then the page shows what has been picked.
+let wished = null;
+const viewNow = () => {
+  const real = !state.Sim.Sim || state.Sim.Outside ? state.Choice.view : CABINS[state.Sim.Camera] ? null : USUAL;
+  if (wished && (real === wished.view || Date.now() > wished.until)) wished = null;
+  return wished ? wished.view : real;
+};
+function look(view) {
+  const turn = state.Sim.Sim && (!!wished || state.Sim.Outside !== (view !== USUAL) || state.Sim.Camera in CABINS || view === USUAL && !state.Sim.Usual);
+  if (state.Sim.Sim) wished = { view, until: Date.now() + 5000 };
+  if (view !== USUAL && view !== state.Choice.view) { const p = place; place = ''; pick('view', view); place = p; }
+  if (turn) send({ Outside: view !== USUAL });
+  show();
+}
+const nameOf = (view) => view === USUAL ? T`Normales Cockpit` : kindOf(view) === COCKPIT ? said(state.Features.find(f => f.Key === 'view').Modes[view - 1]) : kindOf(view).name;
+let drawn = '', pictures = null, shots = [];
+function drawViews(f) {
+  const card = (value, name, text, onclick) => el('button', { type: 'button', value, onclick }, el('img', { alt: '' }), el('b', { textContent: name }), el('small', { textContent: text }));
+  const first = (k) => last.get(k) || k.views.find(v => v !== USUAL || state.Sim.Sim);
+  if (!$('kinds').children.length) {
+    $('kinds').append(...KINDS.map((k, i) => card(i, k.name, k.text, () => { if (kindOf(viewNow()) !== k) look(first(k)); })));
+    $('views').append(card(USUAL, nameOf(USUAL), T`Wie du es vom Simulator kennst, mit freiem Umschauen.`, () => look(USUAL)), ...[1, 2, 3, 6, 5].map(v => card(v, said(f.Modes[v - 1]), said(f.Texts[v - 1]), () => look(v))));
+  }
+  const view = viewNow(), kind = kindOf(view), sim = state.Sim;
+  if (kind) last.set(kind, view);
+  for (const b of $('kinds').children) b.setAttribute('aria-pressed', KINDS[b.value] === kind);
+  for (const b of $('views').children) { const v = Number(b.value) || USUAL; b.setAttribute('aria-pressed', v === view); b.hidden = !kind?.views.includes(v); b.disabled = v === USUAL && !sim.Sim; }
+  $('which').hidden = !kind?.ask;
+  $('which').querySelector('h2').textContent = kind?.ask || '';
+  $('fine').hidden = kind !== FRAMES;
+  $('how').textContent = sim.Sim ? T`Am PC wechselt auch Strg+Alt+A zwischen dem normalen Cockpit und dem, was du hier zuletzt gewählt hast.` : T`Deine Auswahl gilt, sobald ein Flug läuft. Erst dann kannst du auch das normale Cockpit wählen.`;
+  $('seat').hidden = !state.Nose || !kind || kind === COCKPIT;
+  $('seat').textContent = T`Du schaust gerade von einem Punkt vor der Nase. Genau vom Pilotensitz geht es mit dem „Blick vom Pilotensitz“, am PC in den Einstellungen von HomePit unter „Mehr Einstellungen“. Ist er dort schon an, steht daneben, woran es liegt.`;
+  if (pictures) { shots = pictures; pictures = null; }
+  const shot = (b, view) => {
+    const img = b.querySelector('img'), src = shots[view === USUAL ? 7 : view - 1];
+    if (!src || img.src === src) return;
+    img.onload = () => img.style.setProperty('--shape', img.naturalWidth / img.naturalHeight);
+    img.src = src;
+  };
+  for (const b of $('views').children) shot(b, Number(b.value) || USUAL);
+  for (const b of $('kinds').children) shot(b, first(KINDS[b.value]));
+  const want = [state.Plane, state.Choice.plane, state.Choice.chair, state.Shape].join();
+  if (!$('look').hidden && drawn !== want) { drawn = want; send({ Pictures: true }); }
+}
+// The place that all monitors look from. Two of the views move each window by itself, they are made for the captain.
+function drawChair() {
+  const fixed = [2, 3].includes(state.Choice.view), chair = fixed ? 1 : state.Choice.chair, cabin = state.Sim.Camera in CABINS;
+  for (const b of $('chair').children) { b.setAttribute('aria-pressed', !cabin && Number(b.value) === chair); b.disabled = fixed && !cabin; b.style.opacity = b.disabled && Number(b.value) !== 1 ? .45 : ''; }
+  for (const g of $('deck').querySelectorAll('g')) { g.setAttribute('class', !cabin && Number(g.dataset.seat) === chair ? 'on' : ''); g.onclick = () => $('chair').querySelector(`[value="${g.dataset.seat}"]`).click(); }
+  $('chairText').textContent = fixed ? T`Diese Fensteransicht gibt es nur vom Platz des Captains. Mit „Vom Sitz“ kannst du wählen.` : ['', T`Alle Monitore schauen von hier aus. Links sitzt du wie im echten Flugzeug als Captain.`, T`Alle Monitore schauen von hier aus. Gut, wenn ihr zu zweit sitzt oder dein Sitz mittig steht.`, T`Alle Monitore schauen von hier aus. Rechts sitzt du als Copilot.`][chair] + (chair > 1 ? T` Nur das normale Cockpit öffnet der Simulator immer beim Captain.` : '');
+  $('cabins').hidden = !state.Cabin;
+  if (!$('cabin').children.length) for (const id in CABINS) $('cabin').append(el('button', { type: 'button', value: id, textContent: CABINS[id], onclick: () => send({ Cabin: id }) }));
+  for (const b of $('cabin').children) b.setAttribute('aria-pressed', b.value === state.Sim.Camera);
+}
+document.documentElement.style.setProperty('--own', JSON.stringify(T`eigene Einstellung`));
+const CABINS = { 'front-left': T`Links vorn`, 'front-right': T`Rechts vorn`, 'wing-left': T`Links am Flügel`, 'wing-right': T`Rechts am Flügel`, 'tail-left': T`Links hinten`, 'tail-right': T`Rechts hinten` };
+const go = (text, name) => el('button', { type: 'button', className: 'plain', textContent: text, onclick: () => { if (name.startsWith('./')) location.href = name.slice(2) + location.hash; else { tab(name); scrollTo(0, 0); } } });
+const STEPS = [
+  { name: T`HomePit am PC starten`, text: T`Es läuft neben der Uhr und verbindet sich von selbst.`, done: () => state.Sim.Linked },
+  { name: T`Monitore einrichten`, text: T`Der Assistent fragt, was wo steht und wie groß es ist. Danach passt das Bild zu deinem Aufbau. Am besten, bevor der Simulator läuft.`, done: () => !!state.Desk && !state.Missing, go: [T`Monitore einrichten`, 'desk'] },
+  { name: T`Simulator starten und einen Flug laden`, text: T`Such dir im Simulator ein Flugzeug und einen Flughafen aus. HomePit merkt, wenn der Flug läuft.`, done: () => state.Sim.Sim },
+  { name: T`Deinen Blick wählen`, text: T`Tippe unter „Blick“ auf das Bild, das deine Monitore zeigen sollen. Dort wechselst du auch jederzeit wieder.`, done: () => state.Sim.Sim && state.Sim.Outside, go: [T`Blick öffnen`, 'look'] }];
+const KEYS = [
+  ['A', T`Zum normalen Cockpit und zurück`, T`Wechselt alle Monitore zwischen dem normalen Cockpit und dem, was du unter „Blick“ zuletzt gewählt hast.`],
+  ['E', T`Dieses Menü öffnen`, T`Holt das Menü am PC nach vorn.`],
+  ['F', T`Rahmen und Effekte ein oder aus`, T`Zum Beispiel, wenn du kurz das ganze Bild vom Simulator sehen willst.`],
+  ['J', T`Rahmen mit der Maus ausrichten`, T`Ziehen verschiebt, das Mausrad holt näher heran. Noch einmal drücken beendet es.`],
+  ['R', T`Regentropfen ein oder aus`, T`Schaltet um, was auf den Scheiben zu sehen ist. Am Wetter im Simulator ändert sich nichts.`],
+  ['K', T`Kopfbewegung ein oder aus`, T`Nur, wenn du eine Kamera dafür benutzt. Neu einmessen kannst du unter „Funktionen“ mit „Mitte setzen“.`]];
+const MODES = [
+  [T`Ich habe ein Cockpit mit echten Fensterrahmen.`, T`Nimm „Nur die Landschaft“. Dein eigenes Cockpit ist der Rahmen, die Monitore zeigen nur, was draußen ist.`],
+  [T`Meine Monitore stehen auf dem Schreibtisch.`, T`Nimm „Landschaft mit Fensterrahmen“. Dann sieht es aus wie die Fenster im Flugzeug, mit Regen, Eis und Wischern.`],
+  [T`Ich habe keine Instrumente zum Anfassen.`, T`Nimm „Cockpit“ und dort „Über alle Monitore“. Du siehst alle Anzeigen und bedienst sie mit der Maus.`],
+  [T`Ich will nur kurz einen Schalter mit der Maus drücken.`, T`Wähle „Cockpit“ und danach wieder deinen Blick. Am PC geht beides mit Strg+Alt+A.`]];
+const HEAD = (x, y) => `<circle class="h" cx="${x}" cy="${y}" r="8"/><path class="h" d="M${x - 3} ${y - 7}l3 -5 3 5z"/>`;
+const BAR = (x, y, w, turn) => `<rect class="c" x="${x - w / 2}" y="${y - 3}" width="${w}" height="6" rx="2" transform="rotate(${turn} ${x} ${y})"/>`;
+const TOP = (bars, y = 92) => `<svg viewBox="0 0 480 130" aria-hidden="true">${bars.map(([x, z, w, t]) => { const a = t * Math.PI / 180, dx = Math.cos(a) * w / 2, dy = Math.sin(a) * w / 2; return `<polygon class="l" points="240,${y} ${x - dx},${z - dy} ${x + dx},${z + dy}"/>`; }).join('')}${bars.map(b => BAR(...b)).join('')}${HEAD(240, y)}</svg>`;
+const BUILDS = [
+  [TOP([[240, 30, 130, 0]]), T`Ein Monitor`, T`Er steht gerade vor dir. Je breiter er ist, desto mehr siehst du zur Seite. Zum Umschauen wechselst du den Platz oder gehst kurz ins Cockpit.`, T`Monitor einrichten`, './aufbau'],
+  [TOP([[240, 30, 124, 0], [140, 58, 90, -60], [340, 58, 90, 60]]), T`Drei Monitore, unsere Empfehlung`, T`Einer vor dir, die beiden anderen zu dir gedreht. Sie dürfen verschieden groß sein. Der Assistent sagt dir den Winkel. Mit zwei Monitoren geht es genauso, dann fehlt eine Seite.`, T`Monitore einrichten`, './aufbau'],
+  [TOP([[240, 26, 104, 0], [150, 50, 90, -52], [330, 50, 90, 52], [116, 106, 60, -104], [364, 106, 60, 104]], 84), T`Vier oder fünf Monitore`, T`Die äußeren stehen neben dir, für den Blick aus den Seitenfenstern. Mehr als fünf schafft der Simulator nicht. Jeder weitere kostet Bilder pro Sekunde.`, T`Monitore einrichten`, './aufbau'],
+  [TOP([[240, 16, 250, 0]], 108), T`Beamer`, T`Ein großes Bild wirkt am echtesten, weil es weiter weg ist. Gut auch für zwei Personen. Es geht mit einer Leinwand oder mit mehreren im Winkel.`, T`Beamer einrichten`, './beamer']];
+const FAULTS = [
+  [T`Oben steht „Warte auf den Simulator“.`, T`Das ist normal, bis ein Flug läuft. Im Hauptmenü vom Simulator gibt es noch nichts zu sehen.`],
+  [T`Die Bilder passen an den Rändern nicht zusammen.`, T`Prüfe unter „Monitore“ die Größen und den Abstand. Siehst du unter „Blick“ den Knopf „Normaler Zoom“, drücke ihn zuerst.`],
+  [T`Ein Fenster liegt auf dem falschen Monitor.`, T`Drücke unter „Monitore“ auf „Links und rechts tauschen“. Hilft das nicht, richte die Monitore dort neu ein.`],
+  [T`Ein Rahmen verdeckt ein Menü vom Simulator.`, T`Beweg die Maus, dann tritt er zurück. Oder schalte mit Strg+Alt+F alles kurz aus.`],
+  [T`Es läuft langsam.`, T`Weniger oder kleinere Monitore helfen am meisten. Schalte sonst unter „Funktionen“ aus, was du nicht brauchst.`]];
+function drawHelp() {
+  if (!$('keys').children.length) {
+    const tip = ([a, b]) => el('div', { className: 'tip' }, el('b', { textContent: a }), el('small', { textContent: b }));
+    $('keys').append(...KEYS.map(([k, a, b]) => el('div', { className: 'key' }, el('kbd', { textContent: T`Strg+Alt+${k}` }), el('div', {}, el('b', { textContent: a }), el('small', { textContent: b })))));
+    $('modes').append(...MODES.map(tip), go(T`Blick öffnen`, 'look'));
+    $('faults').append(...FAULTS.map(tip));
+    for (const [svg, a, b, text, href] of BUILDS) { const t = tip([a, b]); t.insertAdjacentHTML('afterbegin', svg); t.append(go(text, href)); $('builds').append(t); }
+  }
+  let now = true; // the first open step is the next one to do
+  const marks = STEPS.map(s => { const done = !!s.done(), m = done ? 'done' : now ? 'now' : ''; now = now && done; return m; });
+  for (const box of document.querySelectorAll('.steps')) {
+    if (!box.children.length) box.append(...STEPS.map(s => el('div', {}, el('i', {}), el('div', {}, el('b', { textContent: s.name }), el('small', { textContent: s.text }), s.go ? go(...s.go) : ''))));
+    [...box.children].forEach((row, i) => { row.className = `step ${marks[i]}`; row.firstChild.textContent = marks[i] === 'done' ? '✓' : i + 1; const b = row.querySelector('button'); if (b) b.hidden = marks[i] === 'done' || STEPS[i].go[1] === 'look' && box.closest('#start'); });
+  }
+  $('start').hidden = !!state.Desk;
+}
+function pick(key, mode) {
+  held = 0;
+  if (!place) { state.Choice[key] = mode; show(); return send({ Choice: { [key]: mode } }); }
+  const same = mode === state.Choice[key] && ownLevel(key) === undefined; // then it follows the others again
+  const o = state.Own[place] ||= {};
+  if (same) delete o.Choice?.[key]; else (o.Choice ||= {})[key] = mode;
+  show();
+  send({ Own: { [place]: { Choice: { [key]: same ? -1 : mode } } } });
+}
+function slide(key, v) {
+  if (!place) { state.Level[key] = v; show(); return send({ Level: { [key]: v } }); }
+  ((state.Own[place] ||= {}).Level ||= {})[key] = v;
+  show();
+  send({ Own: { [place]: { Level: { [key]: v } } } });
+}
+$('same').onclick = () => {
+  held = 0;
+  const wish = {};
+  for (const p of place ? [place] : Object.keys(state.Own)) { wish[p] = { Choice: Object.fromEntries(state.Features.filter(f => f.Each).map(f => [f.Key, -1])) }; delete state.Own[p]; }
+  show();
+  send({ Own: wish });
+};
+function tab(name) {
+  for (const b of $('tabs').children) if ($(b.value)) { b.setAttribute('aria-selected', b.value === name); b.setAttribute('aria-pressed', b.value === name); $(b.value).hidden = b.value !== name; }
+  if (name === 'desk') askUndo();
+  if (state) show();
+}
+// What the assistant has written into the simulator can be taken back.
+async function askUndo(what) {
+  try {
+    const s = await (await fetch('monitore', what && { method: 'POST', body: JSON.stringify(what) })).json(), note = $('undo').querySelector('[role=status]'), side = $('swap').querySelector('[role=status]');
+    if (what) { note.textContent = side.textContent = ''; (what.Do === 'swap' ? side : note).textContent = said(s.Error || s.Say || s.Fly); }
+    $('swap').hidden = !s.Swap;
+    if (!s.Error) { // after a mistake the button stays for another try
+      $('undo').hidden = !s.Undo && !note.textContent;
+      $('undo').querySelector('.row').hidden = !s.Undo;
+    }
+  } catch {}
+}
+$('undo').querySelector('button').onclick = () => askUndo({ Do: 'undo' });
+$('tabs').onclick = (e) => { if (e.target.value) tab(e.target.value); };
+tab(['look', 'sheet', 'desk', 'help'].includes(location.search.slice(1)) ? location.search.slice(1) : 'look');
+if (location.search === '?look') $('sliders').closest('details').open = true; // the assistant sends people to the sliders
+// Only the newest wish counts, a slider is faster than the drawing.
+async function send(wish) {
+  for (const k in wish) {
+    if (k === 'Own') { // the newest for each feature of each monitor
+      const o = { ...next?.Own };
+      for (const p in wish.Own) o[p] = { Choice: { ...o[p]?.Choice, ...wish.Own[p].Choice }, Level: { ...o[p]?.Level, ...wish.Own[p].Level } };
+      next = { ...next, Own: o };
+    } else next = { ...next, [k]: k === 'Choice' || k === 'Level' ? { ...next?.[k], ...wish[k] } : wish[k] };
+  }
+  if (busy) return;
+  busy = true;
+  while (next) {
+    const body = JSON.stringify(next);
+    next = null;
+    await ask({ method: 'POST', body });
+  }
+  busy = false;
+}
+async function ask(how) {
+  try {
+    const r = await fetch('state', how);
+    if (!r.ok) throw new Error(r.status);
+    const s = await r.json();
+    if (s.Pictures) pictures = s.Pictures; // also when a newer wish is waiting
+    $('gone').hidden = true;
+    lost = 0;
+    if (location.hash && Number(location.hash.slice(1)) < s.Page) window.close(); // a newer window has opened
+    if (!next && Date.now() - held > 700 || !state) { state = { ...s, Own: s.Own || {} }; show(); }
+  } catch {
+    $('gone').hidden = false;
+    if (location.hash && ++lost > 8) window.close(); // the program has ended, its own window has no use any more
+  }
+}
+let lost = 0;
+for (const seg of document.querySelectorAll('.place')) seg.onclick = (e) => { if (e.target.value !== undefined && state) { place = e.target.value; show(); } };
+$('out').onclick = () => look(viewNow() === state.Choice.view ? USUAL : state.Choice.view);
+for (const b of $('chair').children) b.onclick = () => { const p = place; place = ''; pick('chair', Number(b.value)); place = p; show(); };
+$('align').onclick = () => send({ Press: 'align' });
+$('swap').querySelector('button').onclick = () => askUndo({ Do: 'swap' });
+$('reset').onclick = () => { held = 0; if (place) delete state.Each[place]; else state.All = { ...NONE }; show(); send({ All: state.All, Each: state.Each, Of: state.Of }); };
+$('again').onclick = () => { held = 0; state.Each = {}; state.All = { ...NONE }; show(); send({ All: state.All, Each: state.Each, Of: state.Of }); };
+const LANGS = { de: 'Deutsch', en: 'English', fr: 'Français', es: 'Español', pt: 'Português', it: 'Italiano', ru: 'Русский', zh: '简体中文', ja: '日本語' }; // each in its own language
+for (const l in LANGS) $('lang').add(new Option(LANGS[l], l, false, l === LANG));
+$('lang').onchange = async () => { await ask({ method: 'POST', body: JSON.stringify({ Lang: $('lang').value }) }); try { history.replaceState(null, '', `./?${document.querySelector('#tabs [aria-selected=true]').value}${location.hash}`); } catch {} if (window.parent !== window) window.parent.postMessage({ language: true }, location.origin); setTimeout(() => location.reload(), window.parent !== window ? 400 : 0); };
+ask();
+setInterval(() => { if (!busy) ask(); }, 1000);
+</script>

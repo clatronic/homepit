@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sicht</title>
+<link rel="stylesheet" href="/_app/camera.css">
+<link rel="stylesheet" href="/_app/monitors.css">
+</head>
+<body>
+<main id="views">
+<h1>Bild vom Simulator</h1>
+<p id="hint" role="status"></p>
+<section>
+<div class="head"><h2>Nach vorn</h2><div class="segs"><div class="seg" id="seat" role="group" aria-label="Platz"></div><div class="seg" id="format" role="group" aria-label="Bildformat"></div></div></div>
+<div class="cards" id="ahead"></div>
+</section>
+<section>
+<div class="head"><h2>Kabinenfenster</h2><div class="seg" id="side" role="group" aria-label="Seite"></div></div>
+<div class="cards" id="cabin"></div>
+</section>
+<p class="tip">Mit dem Mausrad stellst du ein, wie weit das Bild ist. Nach einem neuen Flug zeigt der Simulator wieder das Cockpit. Auf der Seite „Vorbereiten“ merkst du dir deine Sicht, dann kommt sie von selbst zurück.</p>
+<div class="link"><div><b>Mehrere Monitore</b><small>Die Landschaft oder das Cockpit über zwei bis fünf Monitore</small></div><button type="button" id="manage">Monitore einrichten</button></div>
+</main>
+<main id="monitors" hidden>
+<div class="head"><h1>Monitore</h1><button type="button" class="plain" id="back">Zurück zur Sicht</button></div>
+<div class="setups"><div class="chips" id="setups" role="group" aria-label="Aufbau"></div><button type="button" class="plain" id="new">Neuer Aufbau</button></div>
+<section class="desk">
+<svg id="plan" role="img" aria-label="Aufbau von oben"></svg>
+<p id="angles"></p>
+</section>
+<section class="look">
+<div class="head"><h2>Vorschau ohne Simulator</h2><div class="segs"><div class="seg" id="look" role="group" aria-label="Sicht in der Vorschau"></div><div class="seg" id="chair" role="group" aria-label="Platz in der Vorschau"></div></div></div>
+<canvas id="preview" role="img" aria-label="Vorschau der Monitore"></canvas>
+<p id="about"></p>
+<div class="zoom">
+<label><span>Zoom für alle Monitore <b id="closer-text"></b></span><input type="range" id="closer" min="-70" max="70" step="5"></label>
+<div class="ends"><span>Weiter weg</span><span>Näher heran</span></div>
+<div class="show"><button type="button" class="plain" id="plain-zoom">Zurücksetzen</button><button type="button" class="plain" id="real-zoom">Lebensgroß</button></div>
+</div>
+<div class="show" id="normal"><button type="button" class="main" id="show">Auf den Monitoren zeigen</button><span id="where-show"></span></div>
+</section>
+<section class="look" id="facts">
+<h2>Im Simulator gerade</h2>
+<p id="verdict"></p>
+<dl id="numbers"></dl>
+<div class="show"><button type="button" class="plain" id="keep">Zoom vom Simulator übernehmen</button></div>
+</section>
+<section class="fields">
+<label>Name<input id="name" maxlength="40" autocomplete="off"></label>
+<div class="field"><span>Anzahl</span><div class="seg" id="count" role="group" aria-label="Anzahl"></div></div>
+<div class="field" id="second"><span>Zweiter Monitor</span><div class="seg" id="where" role="group" aria-label="Zweiter Monitor"></div></div>
+<div class="field"><span>Bild</span><div class="seg" id="wider" role="group" aria-label="Bild"></div></div>
+<label>Abstand vom Auge zur Mitte<span class="unit"><input id="distance" type="number" inputmode="numeric" min="30" max="300" step="5">cm</span></label>
+</section>
+<div class="spots" id="spots"></div>
+<section class="apply">
+<p id="ready"></p>
+<p id="say" role="status"></p>
+<div><button type="button" class="main" id="apply">Im Simulator einrichten</button><button type="button" class="plain" id="remove">Rückgängig machen</button><button type="button" class="plain" id="swap">Links und rechts sind vertauscht</button><button type="button" class="plain" id="delete">Aufbau löschen</button></div>
+</section>
+<details>
+<summary>Wenn etwas nicht passt</summary>
+<ul>
+<li>Die Seitenbilder passen nicht zur Mitte: Dreh im Simulator nicht am Mausrad, sondern stell den Zoom hier mit dem Regler ein. Richte den Aufbau danach neu ein.</li>
+<li>Der Horizont springt von einem Bild ins nächste: Ändere die Feinabstimmung und richte neu ein.</li>
+<li>Ein Bild ist in die Breite gezogen oder gestaucht: Das ist ein bekannter Fehler des Simulators mit seinem ersten Zusatzfenster. Ändere im Simulator eine beliebige Grafikeinstellung und stell sie wieder zurück.</li>
+<li>Alle Bilder zeigen zu viel, etwa Sitze und Rückwand: Schieb den Zoom-Regler auf „Näher heran“ und richte neu ein.</li>
+<li>Ein Bild liegt auf dem falschen Monitor: Beende den Simulator, vertausche oben die beiden Monitore und richte neu ein.</li>
+<li>Der Simulator startet nicht mehr: Tippe auf „Rückgängig machen“. Eine Kopie seiner Einstellungen liegt auf dem PC im Ordner %APPDATA%\FlyPadRemote\sicherung.</li>
+<li>Es ruckelt: Jedes weitere Fenster kostet Bilder pro Sekunde. Stell NVIDIA Surround aus, falls es an ist.</li>
+<li>Mit dem Mausrad verschieben sich die Bilder gegeneinander. Tippe die Sicht neu an, dann stimmt der Zoom wieder. Gefällt dir der neue Zoom besser, tippe auf „Zoom vom Simulator übernehmen“ und richte neu ein.</li>
+</ul>
+<p>Von Hand geht es auch: Allgemeine Optionen, „Experimentell“, neues Renderfenster. Zieh es auf seinen Monitor und stell den seitlichen Winkel aus dem Bild oben ein, links mit Minus.</p>
+</details>
+</main>
+<script src="/_app/sprache.js"></script>
+<script src="/_app/camera-data.js"></script>
+<script src="/_app/camera.js"></script>
+<script src="/_app/preview.js"></script>
+<script src="/_app/monitors.js"></script>
+</body>
+</html>

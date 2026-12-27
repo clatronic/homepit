@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Echte Flüge</title>
+<link rel="stylesheet" href="/_app/flights.css">
+</head>
+<body>
+<main id="list">
+<form id="search" autocomplete="off">
+<label for="airport">Flughafen</label>
+<div class="field"><input id="airport" type="search" placeholder="Stadt oder Code, z. B. FRA" autocapitalize="off" spellcheck="false"><ul id="matches" hidden></ul></div>
+</form>
+<div id="recent" class="row" aria-label="Zuletzt gesucht"></div>
+<div id="controls" hidden>
+<div class="row" id="days" role="group" aria-label="Tag"></div>
+<div class="row"><div class="switch" id="dirs" role="group" aria-label="Richtung"><button type="button" data-dir="arrival">Ankünfte</button><button type="button" data-dir="departure">Abflüge</button></div>
+<select id="types" aria-label="Flugzeugtyp"><option value="A320">Nur A320</option><option value="family">A318 bis A321</option><option value="all">Alle Flugzeuge</option></select>
+<input id="filter" type="search" placeholder="Ort, Airline oder Rufzeichen" aria-label="Liste filtern"></div>
+</div>
+<p id="hint" role="status"></p>
+<ul id="flights"></ul>
+<details id="access">
+<summary>Zugangsdaten</summary>
+<p>OpenSky liefert alle abgeschlossenen Tage. Dafür brauchst du ein kostenloses Konto bei <a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky</a>, ohne Konto lehnt es die Suche meist ab. Im Profil legst du dort einen API-Client an.</p>
+<form id="opensky"><label>Client-ID<input name="openskyId" autocapitalize="off" spellcheck="false"></label><label>Client-Secret<input name="openskySecret" type="password" autocomplete="off"></label><button type="submit">Speichern</button><output></output></form>
+<p>AeroDataBox liefert zusätzlich die Flüge von heute, sechs Stunden zurück und sechs voraus. Den kostenlosen Schlüssel bekommst du bei <a href="https://rapid.aerodatabox.com/" target="_blank" rel="noopener">RapidAPI</a>.</p>
+<form id="aerodatabox"><label>Schlüssel<input name="aerodatabox" type="password" autocomplete="off"></label><button type="submit">Speichern</button><output></output></form>
+<p class="note">Die Zugangsdaten bleiben auf deinem PC.</p>
+</details>
+<p class="note">Flüge von OpenSky Network und AeroDataBox. Flugzeugtypen aus der Datenbank von Mictronics, Flughäfen von OurAirports.</p>
+</main>
+<main id="detail" hidden>
+<button id="back" type="button">Zurück zur Liste</button>
+<h1 id="title" tabindex="-1"></h1>
+<p id="sub"></p>
+<div id="map" hidden></div>
+<dl id="facts"></dl>
+<p id="trackhint" role="status"></p>
+<h2>Nachfliegen</h2>
+<ol id="steps"></ol>
+</main>
+<script src="/_app/sprache.js"></script>
+<script src="/_app/flights.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+# HomePit
+
+**The Swiss Army knife for your home cockpit.** Free, for Microsoft Flight Simulator 2020 and the FlyByWire A32NX.
+
+**English** · [Deutsch](README.de.md) · [Download](../../releases/latest) · [Report a problem](../../issues)
+
+![HomePit overview on a tablet](bilder/home-en.png)
+
+HomePit runs on your simulator PC. Your tablet, phone or a second PC opens it in the browser, with nothing to install there. If you like, your monitors show only the view outside, framed by the windows of your aircraft.
+
+> **Test version.** Much of it has been checked in the real simulator, some of it only with simulated data so far. See [What has been tested?](#what-has-been-tested)
+
+## What can it do?
+
+| | |
+|---|---|
+| ![Four cockpit displays](bilder/all-en.png) **Displays on your tablet:** PFD, ND, E/WD, SD, ISIS and FCU, plus a working flyPad and MCDU | ![Overhead panel](bilder/ovh-en.png) **Touch overhead panel:** zooms in by itself when a button is too small for your finger |
+| ![Choosing the view outside](bilder/blick-en.jpg) **View outside:** one to three monitors, with window frames, raindrops, wipers and ice | ![Copilot with checklist](bilder/cop-en.png) **Copilot:** calls out the next step, explains it and reads the checklists |
+| ![Live map](bilder/map-en.png) **Live map:** route from the flight computer, airports, frequencies and taxi charts | ![Choosing the weather](bilder/wx-en.png) **Weather:** ten kinds of weather at a tap, with wind to match the runway |
+
+Also included: practising failures, landing analysis, a flight instructor for questions, flying real flights, callouts such as “V one” and “Rotate” from the PC, and voice control through Wingman AI. HomePit comes in nine languages. The copilot and the instructor speak English and German.
+
+## What do you need?
+
+- A Windows PC with Microsoft Flight Simulator **2020**. The 2024 simulator is not supported yet.
+- The free [FlyByWire A32NX](https://flybywiresim.com), tested with stable version 2020.15.0.
+- For a tablet or phone: a current browser, on the same Wi-Fi as the PC.
+- For the MCDU: SimBridge by FlyByWire.
+
+## Install
+
+1. **Close the simulator.**
+2. Download `homepit-setup-….exe` from [Releases](../../releases/latest) and run it. You do not need administrator rights.
+3. **Windows will probably warn you** with “Windows protected your PC”. The reason is that HomePit is not signed, because a certificate costs money every year. Click “More info”, then “Run anyway”. Only download HomePit from this page. Every release lists a checksum.
+4. If the Windows firewall asks, allow **private networks**. Otherwise your tablet cannot connect.
+5. The overview opens in your browser. “Open on a tablet or phone” shows a QR code and a PIN. Scan the code, or type the address and PIN on your tablet.
+6. Start the simulator and load a flight with the A32NX.
+
+At the top of the overview, “Is everything ready?” shows in green, yellow and red whether something is missing, and what to do about it.
+
+## Set up your monitors
+
+Open “Outside”, then “View”, or press Ctrl+Alt+E on the PC.
+
+1. Under “Monitors”, the assistant asks which monitor stands where. HomePit works out the angles and the zoom.
+2. Under “View”, choose what they show: the cockpit, only the scenery, or the scenery with window frames.
+3. Choose your seat: captain, middle or copilot.
+
+The first time, HomePit calculates the frames from the aircraft you have installed. This takes one to two minutes.
+
+## If something does not work
+
+| Problem | What helps |
+|---|---|
+| The tablet cannot find the PC | Both must be on the same Wi-Fi, not a guest network. Allow HomePit for private networks in the Windows firewall. |
+| “No data from the simulator” | Close the simulator, wait two minutes, start it again and load the A32NX. |
+| Something is missing after an A32NX update | Let HomePit run for one to two minutes before you start the simulator. |
+| The copilot is silent | Open its page once and tap it. The browser may not speak before that. |
+| The MCDU stays empty | Start SimBridge on the PC. |
+
+If that does not help, create a report in the settings with “Report a problem” and [open an issue](../../issues). HomePit removes the PIN, keys, names and addresses. Please still read the report first, because issues are public.
+
+## What does HomePit change on your PC?
+
+- **In the A32NX:** it extends `ExtrasHost/index.js`, `EFB/efb.js`, `cameras.cfg` and `layout.json`. To keep the aircraft out of the view outside, it also changes files in the `model` folder.
+- **In the simulator:** it changes `UserCfg.opt`, but only if you set up monitors. It makes a copy first.
+- **For other aircraft:** it adds a package of its own to the Community folder if you set up the view for them.
+
+When you remove HomePit under “Installed apps” in Windows, it puts everything back. Close the simulator first.
+
+## Security and privacy
+
+- HomePit only uses the internet for features that need it: the flyPad, the flight search, and the instructor if you choose an AI there. Your questions and the flight data then go to that provider.
+- If you talk to the instructor and your browser cannot recognise speech by itself, it sends the recording to its maker, Google or Microsoft.
+- Anyone with the PIN or QR code can control everything. Do not pass them on, and never open ports 80 and 8390 in your router.
+- The camera picture used for head movement is neither stored nor sent anywhere.
+
+## What has been tested?
+
+**In the real simulator**, with the A32NX and three monitors: window frames, rain, wipers, ice, night, seats, cabin windows and the weather page.
+
+**Only with simulated data:** flight search, landing analysis, taxi charts, preparing the cockpit at one tap, and Wingman AI.
+
+**Still open:** head movement, other aircraft, more than three monitors, and projectors.
+
+Feedback on these is very welcome. The full [manual](LIESMICH.md) is in German for now.
+
+## Build it yourself
+
+You need Go, [go-winres](https://github.com/tc-hib/go-winres) and NSIS. `quellcode/installer/build.sh` then builds both programs and the installer. Comments in the code are in English, the interface texts are in German with translations in `sprache/`.
+
+## Licence
+
+HomePit's source code is licensed under [GPL-3.0](LICENSE). Some content is not: the lettering of the overhead panel and four pictures come from the A32NX by **FlyByWire Simulations** ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), modified). HomePit may therefore not be sold in this form. All details are in [LIZENZEN-DRITTER.txt](LIZENZEN-DRITTER.txt).
+
+Microsoft Flight Simulator © Microsoft Corporation. HomePit was created under Microsoft's ["Game Content Usage Rules"](https://www.xbox.com/en-US/developers/rules) using assets from Microsoft Flight Simulator, and it is not endorsed by or affiliated with Microsoft.
+
+HomePit is not an official product of FlyByWire Simulations, Microsoft, Asobo Studio or Airbus. For simulation only, not for real flying.
+
+**Thanks** to FlyByWire Simulations, Natural Earth, OurAirports and Mictronics.

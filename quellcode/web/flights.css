@@ -1,0 +1,59 @@
+:root { --bg: #171e2b; --panel: #202a3c; --line: #3b4a66; --text: #fff; --soft: #a9b6cc; --pick: #7fd5ff; }
+* { box-sizing: border-box; }
+html { scrollbar-color: #46567a transparent; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--bg); color: var(--text); font: 16px/1.4 system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+main { max-width: 900px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 20px 0 4px; outline: 0; overflow-wrap: anywhere; }
+h2 { font-size: 20px; margin: 24px 0 8px; }
+button, input, select, .go { font: inherit; color: inherit; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); padding: 8px 14px; }
+button, select { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+a { color: var(--pick); }
+:focus-visible { outline: 2px solid var(--pick); outline-offset: 1px; }
+input::placeholder { color: var(--soft); opacity: 1; }
+#search label { display: block; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.field { position: relative; }
+#airport { width: 100%; min-height: 52px; font-size: 18px; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+#matches { position: absolute; z-index: 1; left: 0; right: 0; top: 100%; margin-top: 4px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+#matches button { display: block; width: 100%; border: 0; border-radius: 0; text-align: left; }
+#matches li + li { border-top: 1px solid var(--line); }
+small, .note, #sub { color: var(--soft); font-size: 14px; }
+#matches small { display: block; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.row:empty { display: none; }
+[aria-pressed=true] { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.switch { display: flex; }
+.switch button:first-child { border-radius: 8px 0 0 8px; }
+.switch button:last-child { border-radius: 0 8px 8px 0; }
+#filter { flex: 1 1 200px; min-width: 0; }
+#hint { margin: 16px 0 8px; }
+#hint:empty, #trackhint:empty { display: none; }
+#flights button { display: grid; grid-template-columns: 56px 1fr auto; gap: 0 12px; align-items: center; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 10px 4px; }
+#flights button:hover { background: var(--panel); }
+#flights time { font-variant-numeric: tabular-nums; }
+#flights span { min-width: 0; overflow-wrap: anywhere; }
+#flights small { display: block; }
+#flights .kind { text-align: right; }
+.gone { text-decoration: line-through; }
+details { margin: 32px 0 16px; border-top: 1px solid var(--line); padding-top: 8px; }
+summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+details form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+details label { display: block; flex: 1 1 200px; font-size: 14px; color: var(--soft); }
+details input { display: block; width: 100%; margin-top: 4px; font-size: 16px; color: var(--text); }
+details output { flex: 1 0 100%; }
+details output:empty { display: none; }
+#map { margin: 16px 0; background: #10151f; border-radius: 8px; }
+#map svg { display: block; width: 100%; height: auto; }
+#map text { fill: var(--text); font: 600 15px system-ui, sans-serif; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 16px; margin: 16px 0; }
+dt { color: var(--soft); font-size: 14px; }
+dd { margin: 0; overflow-wrap: anywhere; }
+#steps { counter-reset: step; }
+#steps li { counter-increment: step; position: relative; padding: 4px 0 16px 40px; }
+#steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; background: var(--panel); text-align: center; line-height: 28px; }
+#steps p { margin: 0 0 8px; }
+.go { display: inline-block; text-decoration: none; }
+.go.main { background: var(--pick); border-color: var(--pick); color: #06202e; font-weight: 600; }
+[hidden] { display: none !important; }

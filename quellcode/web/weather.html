@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wetter</title>
+<link rel="stylesheet" href="/_app/weather.css">
+</head>
+<body>
+<main>
+<section id="now" aria-label="Wetter am Flugzeug">
+<h2>Gerade am Flugzeug</h2>
+<dl><div><dt>Wind</dt><dd id="nowWind">–</dd></div><div><dt>Temperatur</dt><dd id="nowTemp">–</dd></div><div><dt>Luftdruck</dt><dd id="nowPress">–</dd></div><div><dt>Niederschlag</dt><dd id="nowRain">–</dd></div></dl>
+</section>
+<p id="hint" role="status"></p>
+<section>
+<h2>Wetter wählen</h2>
+<div id="presets"></div>
+</section>
+<section id="tune">
+<fieldset>
+<legend>Stärke</legend>
+<div class="seg" id="level"></div>
+</fieldset>
+<fieldset>
+<legend>Wind kommt</legend>
+<div class="seg" id="from"></div>
+</fieldset>
+<fieldset>
+<legend id="refName">Bezogen auf</legend>
+<select id="ref" aria-labelledby="refName"></select>
+</fieldset>
+<fieldset>
+<legend>Richtung</legend>
+<div class="step"><button id="less" type="button" aria-label="10 Grad nach links">−</button><output id="dir">–</output><button id="more" type="button" aria-label="10 Grad nach rechts">+</button></div>
+</fieldset>
+</section>
+</main>
+<footer>
+<div id="summary"><strong id="title">Kein Wetter gewählt</strong><span id="detail">Tippe oben auf ein Wetter.</span></div>
+<button id="live" type="button">Live-Wetter</button>
+<button id="go" type="button" disabled>Einstellen</button>
+</footer>
+<script src="/_app/sprache.js"></script>
+<script src="/_app/weather-data.js"></script>
+<script src="/_app/weather.js"></script>
+</body>
+</html>

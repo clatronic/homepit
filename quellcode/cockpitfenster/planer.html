@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="de" translate="no">
+<meta charset="utf-8">
+<script>/* sprache */</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomePit Menu</title>
+<style>
+:root { --bg: #171e2b; --panel: #202a3c; --line: #3b4a66; --text: #fff; --soft: #a9b6cc; --pick: #7fd5ff; --bad: #ff6b5e; --good: #7ee0a1; --warm: #ffd479; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+h3 { font-size: 15px; margin: 16px 0 6px; }
+section { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px; margin: 0 0 12px; }
+section.best { border-color: var(--pick); }
+p { margin: 0 0 12px; color: var(--soft); font-size: 15px; }
+.field { margin: 0 0 16px; }
+.field > b { display: block; margin: 0 0 6px; }
+.field small, label small { display: block; margin-top: 4px; color: var(--soft); font-weight: 400; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+label { display: block; font-weight: 600; }
+input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; }
+input:invalid { border-color: var(--bad); }
+.seg { display: flex; }
+.seg button { flex: 1 1 0; min-width: 0; font: inherit; color: inherit; min-height: 44px; padding: 8px 2px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: clamp(14px, 4vw, 16px); hyphens: auto; overflow-wrap: anywhere; }
+.seg button:first-child { border-radius: 8px 0 0 8px; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button + button { margin-left: -1px; }
+.seg [aria-pressed=true] { background: var(--pick); border-color: var(--pick); color: #06202e; font-weight: 600; }
+:is(button, a, input, summary):focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+.tiles button { min-width: 0; font: inherit; font-size: 15px; color: inherit; padding: 8px 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.tiles svg { width: 72px; margin: 0 auto 4px; background: none; border-radius: 0; }
+.tiles [aria-pressed=true] { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); font-weight: 600; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; font-size: 14px; color: var(--soft); }
+.key i { display: inline-block; width: 18px; height: 8px; margin-right: 6px; border-radius: 2px; vertical-align: 1px; }
+.other { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.other div { flex: 1 1 240px; } .other small { display: block; color: var(--soft); font-size: 14px; }
+.other button { font: inherit; font-weight: 600; color: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: #2a3750; cursor: pointer; }
+summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: var(--pick); }
+.chip { display: inline-block; margin: 0 6px 10px 0; padding: 1px 10px; border: 1px solid; border-radius: 8px; font-size: 13px; }
+.good { color: var(--good); } .warm { color: var(--warm); }
+svg { display: block; width: 100%; height: auto; margin: 0 0 12px; border-radius: 8px; background: #101622; }
+svg text { fill: var(--soft); font: 14px system-ui, sans-serif; text-anchor: middle; }
+table { border-collapse: collapse; width: 100%; }
+td { padding: 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; padding-left: 12px; }
+ul { margin: 0 0 12px; padding-left: 20px; color: var(--soft); font-size: 15px; }
+li { margin: 0 0 6px; }
+a.go, a.plain { display: block; text-align: center; text-decoration: none; font-weight: 600; min-height: 44px; padding: 10px 16px; border-radius: 8px; background: var(--pick); color: #06202e; }
+a.plain { display: inline-block; background: #2a3750; color: inherit; border: 1px solid var(--line); margin: 0 0 12px; }
+[hidden] { display: none !important; }
+</style>
+<main>
+<h1>Aufbau planen</h1>
+<p>Noch nichts gekauft? Gib an, wie viel Platz du hast und was du sehen möchtest. Du bekommst Größe, Anzahl, Abstand, Winkel und eine Liste, was du brauchst.</p>
+<a class="plain" id="back" href="./?desk" hidden>‹ Zurück</a>
+<section>
+<div class="field"><b>Wie viele sitzen davor?</b><div class="seg" data-key="people" role="group" aria-label="Personen"><button value="1">Eine Person</button><button value="2">Zwei</button><button value="3">Drei</button></div><small id="peopleText"></small></div>
+<div class="field"><b>Was möchtest du sehen?</b><div class="seg" data-key="want" role="group" aria-label="Sicht"><button value="60">Nach vorn</button><button value="110">Zur Seite</button><button value="165">Weit herum</button><button value="230">Rundum</button></div><small id="wantText"></small></div>
+<div class="field"><b>Womit?</b><div class="seg" data-key="kind" role="group" aria-label="Gerät"><button value="">Egal</button><button value="monitor">Monitor</button><button value="tv">Fernseher</button><button value="beam">Beamer</button></div></div>
+<div class="field"><b id="shapeName">Welche Form?</b><div class="tiles" id="shapes" role="group" aria-labelledby="shapeName"></div><small id="shapeText"></small></div>
+<div class="field" id="mostBox"><b>Wie viele Monitore höchstens?</b><div class="seg" data-key="most" role="group" aria-label="Monitore"><button value="1">1</button><button value="3">3</button><button value="4">4</button><button value="5">5</button></div><small id="mostText"></small></div>
+<div class="field"><b>Was steht zwischen dir und dem Bild?</b><div class="seg" data-key="near" role="group" aria-label="Davor"><button value="60">Schreibtisch</button><button value="120">Cockpitgehäuse</button></div><small id="nearText"></small></div>
+<b>Wie viel Platz ist da?</b>
+<div class="grid" style="margin-top:6px">
+<label>Breite in cm<input type="number" data-num="wide" min="100" max="1500" inputmode="numeric"><small>Von Wand zu Wand, du sitzt in der Mitte.</small></label>
+<label>Vor dem Auge in cm<input type="number" data-num="front" min="60" max="1200" inputmode="numeric"><small>Bis zur Wand vor dir.</small></label>
+<label>Hinter dem Auge in cm<input type="number" data-num="behind" min="0" max="1200" inputmode="numeric"><small>Bis zur Wand hinter dir.</small></label>
+<label>Raumhöhe in cm<input type="number" data-num="high" min="180" max="600" inputmode="numeric"><small>Dachschräge: die niedrigste Stelle beim Bild.</small></label>
+<label id="apartBox">Abstand der Köpfe in cm<input type="number" data-num="apart" min="50" max="200" inputmode="numeric"><small>Captain und Copilot nebeneinander.</small></label>
+</div>
+</section>
+<div id="out" aria-live="polite"></div>
+<section>
+<h2>Was ist gerechnet und was ausprobiert?</h2>
+<ul>
+<li>Größen, Abstände und Winkel sind gerechnet. Ausprobiert ist bisher nur ein Aufbau mit drei Monitoren an einem Schreibtisch, noch keiner mit Fernsehern, Beamern oder gebogenen Bildern.</li>
+<li>Mehr als fünf Monitore gehen nicht, weil der Simulator ein Bild nicht weiter nach hinten drehen kann.</li>
+<li>Die Bildrate kann niemand genau vorhersagen. Sie hängt vom Prozessor, der Grafikkarte, dem Ort und dem Wetter ab.</li>
+<li>Miss vor dem Kauf nach und zeichne die Bilder mit Klebeband an die Wand. Die Maße gelten für das leuchtende Bild, der Rand kommt dazu.</li>
+</ul>
+</section>
+<section>
+<h2>Passt es am Ende nicht ganz?</h2>
+<p style="margin:0">Der Plan setzt nur die Startwerte. Wenn alles läuft, verschiebst du die Rahmen auf jedem Monitor mit der Maus: unter „Blick“ auf „Rahmen mit der Maus ausrichten“. Was du dort schon eingestellt hast, bleibt beim Übernehmen eines Plans erhalten.</p>
+</section>
+</main>
+<script>
+'use strict';
+words(document.documentElement);
+if (window.parent !== window) window.parent.postMessage({ flypad: 'online' }, location.origin); // inside flyPad Remote
+const $ = (id) => document.getElementById(id);
+const num = (v, d = 0) => count(v, d);
+const rad = Math.PI / 180, tilt = (v) => Math.atan(v) / rad, sin = (v) => Math.sin(v * rad), cos = (v) => Math.cos(v * rad);
+const EYE = 120; // cm above the floor on a chair
+const LOW = 18, TALL = 62; // degrees of height that the simulator can show, as in desk.plan
+// How far the simulator can really turn a picture of this height, see turned and mostTurn in desk.go.
+const reach = (v) => 180 * .91 * ((v / 40.3) ** (1 / .803)) ** .632;
+const BEND = 150; // cm, the radius of a curved monitor: 1500R, in the middle of what is sold
+const LAP = .1; // how much of a picture overlaps the next one on a curved canvas
+const EASY = 12; // degrees beside the middle that two people hardly notice
+
+// ---------- What there is ----------
+const panel = (inch, a, b, px) => ({ inch, shape: `${a}:${b}`, w: inch * 2.54 * a / Math.hypot(a, b), h: inch * 2.54 * b / Math.hypot(a, b), px });
+const bent = (p) => ({ ...p, bend: BEND });
+const FHD = [1920, 1080], UHD = [3840, 2160];
+const DEVICES = {
+  monitor: { gap: 2, least: 60, sets: [
+    ...[24, 27, 32].map(i => panel(i, 16, 9, FHD)).flatMap(p => [[p], [p, p]]),
+    [panel(34, 43, 18, [3440, 1440])], [panel(34, 43, 18, [3440, 1440]), panel(27, 16, 9, FHD)], [panel(49, 32, 9, [5120, 1440])],
+    ...[27, 32].map(i => bent(panel(i, 16, 9, FHD))).flatMap(p => [[p], [p, p]]), [bent(panel(34, 43, 18, [3440, 1440]))], [bent(panel(49, 32, 9, [5120, 1440]))]] },
+  tv: { gap: 3, least: 90, sets: [43, 50, 55, 65, 75, 85].map(i => panel(i, 16, 9, UHD)).flatMap(p => [[p], [p, p]]) },
+  beam: { gap: 0, least: 150, sets: Array.from({ length: 26 }, (_, i) => 150 + 10 * i).map(w => ({ w, h: w * 9 / 16, shape: '16:9', px: FHD })).flatMap(p => [[p], [p, p]]) },
+};
+
+// How the pictures stand. Which of them a device can do:
+const SHAPES = { monitor: ['flat', 'angle', 'curve'], tv: ['flat', 'angle'], beam: ['flat', 'angle', 'wall', 'curve'] };
+
+// ---------- The plan ----------
+// Half of the angle that a picture takes up, seen from the eye. The edges of a curved one are nearer.
+const half = (s, far) => { const a = s.bend && s.w / 2 / s.bend; return a ? Math.atan2(s.bend * Math.sin(a), far - s.bend * (1 - Math.cos(a))) / rad : tilt(s.w / 2 / far); };
+// The eye is at 0, 0, x goes to the right and y ahead. Every picture stands square to the view from there, see setup.html.
+function build(q, kind, [mid, side], far, count) {
+  const dev = DEVICES[kind], v = 2 * tilt(mid.h / 2 / far), screens = [{ ...mid, far, turn: 0 }];
+  if (v < LOW || v > TALL || !fits(q, mid.h)) return null;
+  if (side) {
+    // The simulator thinks of flat pictures, so on curved ones it looks a little less far to the side than the monitor stands.
+    const f = far * side.h / mid.h, gap = dev.gap / far / rad;
+    const at = (wide) => { const turn = mid.bend ? wide(mid, far) + gap + wide(side, f) : tilt((mid.w / 2 + dev.gap) / far) + wide(side, f); return [turn, turn + (mid.bend ? 2 * wide(side, f) + gap : tilt(side.w / 2 / f + dev.gap / far) + wide(side, f))]; };
+    const [turn, outer] = at(half), look = at((s, d) => tilt(s.w / 2 / d))[count > 3 ? 1 : 0];
+    if (look > reach(v) || !fits(q, side.h)) return null;
+    screens.unshift({ ...side, far: f, turn: -turn }); screens.push({ ...side, far: f, turn });
+    if (count > 3) screens.unshift({ ...side, far: f, turn: -outer }); // the fourth one is on the captain's side
+    if (count > 4) screens.push({ ...side, far: f, turn: outer });
+  }
+  for (const s of screens) {
+    const a = s.bend ? s.w / 2 / s.bend : 0, c = cos(s.turn), n = sin(s.turn);
+    s.x = s.far * n; s.y = s.far * c; s.half = half(s, s.far);
+    s.line = (a ? [-1, -.75, -.5, -.25, 0, .25, .5, .75, 1] : [-1, 1]).map(k => {
+      const along = a ? s.bend * Math.sin(k * a) : k * s.w / 2, near = a ? s.bend * (1 - Math.cos(k * a)) : 0;
+      return [s.x + along * c - near * n, s.y - along * n - near * c];
+    });
+  }
+  const p = { kind, shape: mid.bend ? 'curve' : side ? 'angle' : 'flat', far, screens, side, mid, v };
+  p.off = mid.bend ? screens.at(-1).turn + screens.at(-1).half - (side ? screens.at(-1).turn - 2 * (half(mid, far) - tilt(mid.w / 2 / far)) * (count > 3 ? 2 : 1) : 0) - tilt((side || mid).w / 2 / screens.at(-1).far) : 0;
+  return finish(q, p);
+}
+// One long flat canvas for three projectors. The graphics driver turns them into a single picture.
+function wall(q, w, far) {
+  const mid = { w, h: w * 9 / 16, px: FHD }, v = 2 * tilt(mid.h / 2 / far);
+  if (v < LOW || v > TALL || !fits(q, mid.h)) return null;
+  const screens = [-1, 0, 1].map(n => ({ ...mid, x: n * w, y: far, far, turn: 0, half: tilt(w / 2 / far), line: [[(n - .5) * w, far], [(n + .5) * w, far]] }));
+  return 2 * tilt(1.5 * w / far) > 120 ? null : finish(q, { kind: 'beam', shape: 'wall', far, screens, side: mid, mid, v });
+}
+// A canvas bent around the eye, so that it is equally far away everywhere. Each projector lights up a part of it.
+function curve(q, arc, far, count) {
+  const part = arc / (count - (count - 1) * LAP), step = part * (1 - LAP), mid = { w: 2 * far * sin(part / 2), h: 2 * far * sin(part / 2) * 9 / 16, px: FHD };
+  const seen = 2 * tilt(Math.tan(part / 2 * rad) * 9 / 16); // height of the flat picture that is bent
+  if (seen < 26 || seen > TALL || part > 75 || step * (count - 1) / 2 > reach(seen) || !fits(q, mid.h)) return null; // 26: the least that Immersive Calibration PRO accepts
+  const on = (a) => [far * sin(a), far * cos(a)], v = 2 * tilt(mid.h / 2 / far);
+  const screens = Array.from({ length: count }, (_, i) => { const turn = (i - (count - 1) / 2) * step, [x, y] = on(turn); return { ...mid, far, turn, x, y, half: part / 2, line: Array.from({ length: 13 }, (_, k) => on(turn + (k / 12 - .5) * part)) }; });
+  return v < LOW ? null : finish(q, { kind: 'beam', shape: 'curve', far, screens, side: mid, mid, v, arc });
+}
+const fits = (q, h) => h / 2 <= Math.min(EYE - 10, q.high - 5 - EYE);
+// Does it fit into the room, where do the projectors hang, and how good is it?
+function finish(q, p) {
+  const { kind, far, screens, side, mid, v, shape } = p, off = q.people > 1 ? q.apart / 2 : 0;
+  const depth = kind !== 'beam' || shape === 'curve' ? 10 : 0; // a curved canvas needs a frame behind it
+  for (const s of screens) {
+    s.ends = [s.line[0], s.line.at(-1)];
+    for (const [x, y] of s.line) {
+      const a = shape === 'curve' && kind === 'beam' ? Math.atan2(x, y) / rad : s.turn;
+      if (Math.abs(x + depth * sin(a)) > q.wide / 2 || y + depth * cos(a) > q.front || y < -q.behind) return null;
+    }
+    if (s.far - off * Math.abs(sin(s.turn)) < 50) return null; // the outer person needs room beside the head
+    if (kind === 'beam') { // it hangs opposite its canvas, above the heads
+      const dx = -sin(s.turn), dy = -cos(s.turn);
+      let free = Math.min(dx ? (q.wide / 2) / Math.abs(dx) : 1e9, dy < 0 ? q.behind / -dy : dy > 0 ? q.front / dy : 1e9);
+      for (const o of screens) { // not behind another canvas
+        const beside = Math.abs(((s.turn + 180 - o.turn) % 360 + 540) % 360 - 180);
+        if (beside < o.half + 4) free = Math.min(free, o.far / cos(beside) - 10);
+      }
+      s.most = (s.far + free - 25) / s.w; // 25 cm for the projector itself
+    }
+  }
+  const last = screens.at(-1), first = screens[0], row = shape === 'wall';
+  p.sees = row ? 2 * tilt(1.5 * mid.w / far) : last.turn - first.turn + last.half + first.half;
+  if (p.sees > 180 && Math.hypot(last.ends[1][0] - first.ends[0][0], last.ends[1][1] - first.ends[0][1]) < 90 + off * 2) return null; // the way in
+  if (kind === 'beam') { // between below and above, three projectors would hang in each other's way over the pilot's head
+    const ring = side && !row, most = Math.min(...screens.map(s => s.most)), apart = ring ? 45 / (2 * sin(Math.min(...screens.slice(1).map((s, i) => s.turn - screens[i].turn)) / 2)) : 0;
+    const below = ring ? Math.min(...screens.map(s => (s.far - apart) / s.w)) : most, above = ring ? Math.max(...screens.map(s => (s.far + apart) / s.w)) : most;
+    const cast = p.cast = { below: Math.min(below, most), above: ring && above < most - .2 ? above : null, most };
+    cast.top = cast.above ? most : cast.below;
+    if (cast.top < .3) return null;
+    for (const s of screens) { const d = (ring ? cast.above || cast.below : Math.min(most, 1.4)) * s.w; s.at = [s.x - sin(s.turn) * d, s.y - cos(s.turn) * d]; }
+  }
+  p.askew = tilt(off / far); p.ppd = Math.min(...screens.map(s => s.px[0] / (2 * s.half)));
+  p.lack = Math.max(0, q.want - p.sees);
+  p.cost = p.lack * 1.5 + Math.max(0, p.sees - q.want - 15) * .3 + Math.max(0, 32 - v) * 1.2 + Math.max(0, v - 52) * 1.5
+    + Math.max(0, p.askew - EASY) * 3 + p.askew * .2 + far / 100 + screens.length * 2 + Math.max(0, screens.length - 3) * 6 + mid.w / 100 + (kind === 'beam' ? Math.max(0, 1 - p.cast.top) * 6 : 0)
+    + (shape === 'curve' ? kind === 'beam' ? 12 : 3 : row ? 8 : 0); // needs more programs, or a picture that is not quite right
+  return p;
+}
+// The best plan of every device and shape, the ones to show first and what else there is.
+function plans(q) {
+  const all = [];
+  for (const kind of q.kind ? [q.kind] : Object.keys(DEVICES)) {
+    const best = {}, take = (p) => { if (p && (!best[p.shape] || p.cost < best[p.shape].cost)) best[p.shape] = p; };
+    const least = Math.max(q.near, DEVICES[kind].least), many = [3, 4, 5].filter(n => n <= q.most && (n !== 4 || q.people === 1));
+    for (let far = least; far <= (kind === 'beam' ? q.front : Math.min(q.front, 300)); far += 5) {
+      for (const set of DEVICES[kind].sets) for (const count of set[1] ? many : [1]) take(build(q, kind, set, far, count));
+      if (kind !== 'beam') continue;
+      for (const count of many) if (count !== 4) for (let arc = 110; arc <= 240; arc += 5) take(curve(q, arc, far, count));
+      if (q.most > 1) for (let w = 80; w <= 300; w += 5) take(wall(q, w, far));
+    }
+    for (const shape of SHAPES[kind]) all.push({ kind, shape, plan: best[shape] });
+  }
+  let show = all.filter(a => a.plan && (!q.shape || a.shape === q.shape)).map(a => a.plan).sort((a, b) => a.cost - b.cost);
+  if (!q.shape && !q.kind) show = show.filter((p, i) => show.findIndex(o => o.kind === p.kind) === i);
+  show = show.filter(p => p.cost < show[0].cost + 45); // what is much worse would only confuse
+  return { show, rest: all.filter(a => !show.includes(a.plan)) };
+}
+const plan = (q) => plans(q).show;
+
+// ---------- The page ----------
+const usual = { people: 1, want: 110, kind: '', shape: '', most: 5, near: 60, wide: 350, front: 200, behind: 150, high: 240, apart: 100 };
+const q = { ...usual };
+try { Object.assign(q, Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem('cockpitfenster-planer')) || {}).filter(([k, v]) => k in usual && typeof v === typeof usual[k]))); } catch {}
+
+const size = (s, kind) => kind === 'beam' ? `${num(s.w)} × ${num(s.h)} cm` : T`${s.inch} Zoll (${s.shape})`;
+function title(p) {
+  const n = p.screens.length, a = p.mid.inch, tv = p.kind === 'tv', bow = p.mid.bend;
+  if (p.kind === 'beam') return { flat: T`Ein Beamer, eine flache Leinwand`, angle: T`${n} Beamer, ${n} flache Leinwände im Winkel`, wall: T`3 Beamer, eine lange gerade Leinwand`, curve: T`${n} Beamer, eine gebogene Leinwand` }[p.shape];
+  if (n === 1) return tv ? T`Ein Fernseher mit ${a} Zoll` : bow ? T`Ein gebogener Monitor mit ${a} Zoll` : T`Ein Monitor mit ${a} Zoll`;
+  if (a === p.side.inch) return tv ? T`${n} Fernseher mit ${a} Zoll` : bow ? T`${n} gebogene Monitore mit ${a} Zoll` : T`${n} Monitore mit ${a} Zoll`;
+  return T`Ein Monitor mit ${a} Zoll und ${n - 1} mit ${p.side.inch} Zoll`;
+}
+// Why this one: what it is good at and what it costs.
+function why(p) {
+  const n = p.screens.length, beam = p.kind === 'beam', out = [], sees = num(p.sees);
+  out.push(p.lack > 12 ? T`Mehr als ${sees} Grad Sicht gehen mit dieser Form in deinem Raum nicht.` : T`Zeigt ${sees} Grad und passt in deinen Raum.`);
+  if (p.shape === 'flat') out.push(T`Ein einziges flaches Bild ist am einfachsten: keine Übergänge und kein Zusatzprogramm.`);
+  if (p.shape === 'angle') {
+    out.push(T`Der Simulator rechnet nur flache Bilder. Deshalb sind es mehrere gerade Flächen statt einer runden.`);
+    out.push(T`Jede Fläche ist genau zu dir gedreht. So läuft der Horizont ohne Knick weiter.`);
+    out.push(beam ? T`Du brauchst kein Zusatzprogramm. Bei einer gebogenen Leinwand wäre das nötig.` : T`Du brauchst kein Zusatzprogramm.`);
+  }
+  if (p.shape === 'wall') {
+    out.push(T`Eine gerade Wand ist leicht zu bauen und hat keine Ecken.`);
+    out.push(T`Der Grafiktreiber macht aus den 3 Beamern ein breites Bild. Ein Zusatzprogramm ist nicht nötig.`);
+    out.push(T`Nachteil: Ganz außen wirkt alles in die Breite gezogen, und weit zur Seite schauen geht nicht.`);
+  }
+  if (p.shape === 'curve' && beam) {
+    out.push(T`Das Bild geht ohne Ecken um dich herum und ist überall gleich weit weg.`);
+    out.push(T`Nachteil: Der Simulator und HomePit können Bilder nicht biegen. Dafür brauchst du ein Zusatzprogramm: Immersive Display PRO von Fly Elise-ng.`);
+  }
+  if (p.shape === 'curve' && !beam) {
+    out.push(T`Die Ränder kommen dir entgegen. So ist das Bild fast überall gleich weit weg.`);
+    out.push(T`Ein Zusatzprogramm ist nicht nötig. Der Simulator rechnet das Bild trotzdem flach, am äußeren Rand liegt es etwa ${num(Math.max(1, p.off))}° daneben.`);
+  }
+  if (q.people > 1) out.push(T`Ihr sitzt nebeneinander. Je weiter weg das Bild ist, desto besser stimmt es für alle.`);
+  if (n > 3) out.push(T`${n} Bilder, weil 3 für diese Sicht hier schlechter passen.`);
+  return out;
+}
+const down = (v) => num(Math.floor(v * 10) / 10, 1), up = (v) => num(Math.ceil(v * 10) / 10, 1);
+const ratio = (c) => c.above ? c.below >= .3 ? T`bis ${down(c.below)} oder ${up(c.above)} bis ${down(c.most)}` : T`${up(c.above)} bis ${down(c.most)}` : T`höchstens ${down(c.top)}`;
+function rows(p) {
+  const n = p.screens.length, r = [], beam = p.kind === 'beam', cm = (v) => `${num(v)} cm`;
+  if (p.arc) {
+    r.push([T`Bogen der Leinwand`, `${num(p.arc)}°`], [T`Leinwand, am Bogen gemessen`, `${num(p.far * p.arc * rad)} × ${num(p.mid.h)} cm`], [T`Auge bis zur Leinwand, überall`, cm(p.far)]);
+    r.push([T`Bild je Beamer`, size(p.mid, p.kind)], [T`Die Bilder überlappen sich um`, `${num(LAP * 100)} %`]);
+  } else if (p.shape === 'wall') {
+    r.push([T`Leinwand`, `${num(3 * p.mid.w)} × ${num(p.mid.h)} cm`], [T`Auge bis zur Leinwand`, cm(p.far)], [T`Bild je Beamer`, size(p.mid, p.kind)]);
+  } else {
+    const s = p.side && p.screens[n > 3 ? 3 : 2];
+    r.push([beam ? s ? T`Leinwand in der Mitte` : T`Leinwand` : s ? T`Bild in der Mitte` : T`Bild`, size(p.mid, p.kind)]);
+    if (s) r.push([beam ? T`Leinwände an den Seiten` : T`Bilder an den Seiten`, size(p.side, p.kind)]);
+    if (p.mid.bend) r.push([T`Krümmung`, `${p.mid.bend * 10}R`]);
+    r.push([beam ? s ? T`Auge bis zur mittleren Leinwand` : T`Auge bis zur Leinwand` : s ? T`Auge bis zum mittleren Bild` : T`Auge bis zum Bild`, cm(p.far)]);
+    if (s) r.push([beam ? T`Auge bis zu den seitlichen Leinwänden` : T`Auge bis zu den Seitenbildern`, cm(s.far)], [beam ? n > 3 ? T`Leinwände neben der Mitte gedreht` : T`Seitliche Leinwände zu dir gedreht` : n > 3 ? T`Bilder neben der Mitte gedreht` : T`Seitenbilder zu dir gedreht`, `${num(s.turn)}°`]);
+    if (n > 3) r.push([n === 4 ? T`Viertes Bild, links außen, gedreht` : beam ? T`Äußere Leinwände gedreht` : T`Äußere Bilder gedreht`, `${num(-p.screens[0].turn)}°`]);
+  }
+  r.push([T`Mitte des Bildes über dem Boden`, cm(EYE)], [q.people > 1 ? T`Ihr seht in der Breite` : T`Du siehst in der Breite`, `${num(p.sees)}°`], [T`In der Höhe`, `${num(p.v)}°`]);
+  if (q.people > 1) r.push([T`Versatz neben der Mitte`, `${num(p.askew)}°`]);
+  if (p.cast) r.push([T`Projektionsverhältnis`, ratio(p.cast)]);
+  return r;
+}
+function needs(p) {
+  const n = p.screens.length, out = [], tv = p.kind === 'tv', all = (...parts) => out.push(parts.filter(Boolean).join(' '));
+  if (p.kind === 'beam') {
+    const r = p.cast.top, w = num(p.mid.w), h = num(p.mid.h);
+    all(n === 1 ? T`Einen Beamer mit Full HD oder mehr und kurzer Verzögerung („Gaming“).` : T`${n} gleiche Beamer mit Full HD oder mehr und kurzer Verzögerung („Gaming“).`,
+      r < .4 ? T`Es muss ein Gerät für Ultrakurzdistanz sein.` : r < 1 ? T`Es muss ein Gerät für Kurzdistanz sein.` : T`Ein normaler Beamer reicht vom Platz her.`,
+      T`Entscheidend ist das Projektionsverhältnis im Datenblatt: ${ratio(p.cast)}.`, n > 1 && T`Mit anderen Werten hängen sich die Beamer gegenseitig im Weg.`);
+    if (p.arc) {
+      all(T`Eine gebogene Leinwand: ${num(p.far * p.arc * rad)} cm lang, ${h} cm hoch, mit ${num(p.far)} cm Radius.`, T`Man kann sie aus dünnen, matt weiß gestrichenen Platten auf einem Holzrahmen bauen.`);
+      all(`<strong>${T`Ein Zusatzprogramm, das die Bilder biegt und die Übergänge weich macht: Immersive Display PRO von Fly Elise-ng.`}</strong>`,
+        n === 3 ? T`Für 3 Beamer brauchst du mindestens die Lizenz „Advanced“. Damit stellst du alles von Hand ein.` : T`Für mehr als 3 Beamer brauchst du die Lizenz „Ultimate“.`,
+        T`Es kostet Geld, der Preis steht beim Hersteller.`, T`Winkel und Zoom stellt dann dieses Programm ein, nicht HomePit.`);
+    } else if (p.shape === 'wall') {
+      all(T`Eine flache Leinwand mit ${num(3 * p.mid.w)} × ${h} cm, matt weiß.`, T`Eine glatte weiße Wand geht auch.`);
+      all(T`Eine Grafikkarte, die alle 3 Beamer zu einem Bild zusammenfasst. Bei NVIDIA heißt das „Surround“, bei AMD „Eyefinity“.`);
+    } else all(n === 1 ? T`Eine flache Leinwand mit ${w} × ${h} cm, matt weiß.` : T`${n} flache Leinwände mit ${w} × ${h} cm, matt weiß.`, T`Eine glatte weiße Wand geht auch.`);
+    all(n === 1 ? T`Eine Deckenhalterung, damit kein Kopf einen Schatten wirft.` : T`Deckenhalterungen, damit kein Kopf einen Schatten wirft.`, T`„Lens Shift“ am Beamer hilft beim geraden Ausrichten.`);
+    all(T`Einen Raum, den du abdunkeln kannst.`);
+  } else {
+    const a = size(p.mid), bow = p.mid.bend;
+    if (p.side && p.mid.inch !== p.side.inch) all(T`Einen Monitor mit ${a} und ${n - 1} mit ${size(p.side)}.`, T`Beide Größen sind fast gleich hoch, das passt gut nebeneinander.`);
+    else all(n === 1 ? tv ? T`Einen Fernseher mit ${a}.` : bow ? T`Einen gebogenen Monitor mit ${a}.` : T`Einen Monitor mit ${a}.` : tv ? T`${n} gleiche Fernseher mit ${a} und schmalem Rand.` : bow ? T`${n} gleiche gebogene Monitore mit ${a} und schmalem Rand.` : T`${n} gleiche Monitore mit ${a} und schmalem Rand.`);
+    if (bow) all(T`Die Krümmung steht im Datenblatt, zum Beispiel 1500R. Das ist der Radius in Millimetern, eine kleinere Zahl heißt stärker gebogen.`, T`Gerechnet ist mit 1500R.`, n > 1 && T`Stell die Monitore Kante an Kante. Beim Einrichten zeigt HomePit etwas kleinere Winkel, weil es mit flachen Bildern rechnet.`);
+    if (tv) all(n === 1 ? T`Einen Ständer oder eine Wandhalterung.` : T`Ständer, die sich drehen lassen.`, T`Schalte am Fernseher den Spielmodus ein.`);
+    else all(n === 1 ? T`Einen Fuß oder Arm, der die Bildmitte auf Augenhöhe bringt.` : n === 3 ? T`Arme oder einen Dreifachständer, damit die Bildmitte auf Augenhöhe ist.` : T`Arme oder Ständer, damit die Bildmitte auf Augenhöhe ist.`);
+  }
+  if (n === 1) all(T`Einen freien Anschluss an der Grafikkarte.`);
+  else all(T`Eine Grafikkarte, die ${n} Monitore gleichzeitig ansteuert.`, n > 3 && T`Viele schaffen höchstens vier, das steht im Datenblatt.`, T`Kommt noch ein Monitor für Instrumente dazu, zählt er mit.`);
+  if (p.kind !== 'monitor') all(T`Lange Kabel. Prüf vor dem Verlegen, ob das Bild damit stabil bleibt.`);
+  all(T`Einen Windows-PC mit Microsoft Flight Simulator und HomePit.`);
+  return out;
+}
+function speed(p) {
+  const pixels = p.screens.reduce((n, s) => n + s.px[0] * s.px[1], 0), ours = 3440 * 1440 + 2 * 1920 * 1080, share = pixels / ours;
+  return [T`Dieser Aufbau hat ${num(pixels / 1e6, 1)} Millionen Bildpunkte.`,
+    T`Gemessen ist nur unser Testrechner: GeForce GTX 1080, drei Monitore mit 9,1 Millionen Bildpunkten, niedrige Einstellungen, 36 Bilder pro Sekunde an einem kleinen Flughafen.`,
+    Math.abs(share - 1) < .12 ? T`Hier sind es etwa gleich viele Bildpunkte.` : share > 1 ? T`Hier sind es etwa ${num(share, 1)}-mal so viele Bildpunkte.` : T`Hier sind es nur etwa ${num(share * 100)} Prozent davon.`,
+    T`Mehr Bilder kosten zusätzlich Prozessorleistung.`,
+    p.kind === 'tv' && T`Laufen die Fernseher mit Full HD statt 4K, ist es nur ein Viertel der Bildpunkte.`,
+    p.ppd < 28 && p.kind !== 'tv' && T`Full HD wirkt bei dieser Größe etwas grob. 4K ist schärfer, hat aber viermal so viele Bildpunkte.`].filter(Boolean).join(' ');
+}
+// From above, everything in proportion to the room.
+function draw(p) {
+  const seen = p.screens.flatMap(s => [...s.line, ...(s.at ? [s.at] : [])]), W = 480, some = q.people > 1 ? q.apart / 2 + 20 : 30;
+  const half = Math.min(Math.max(some, ...seen.map(([x]) => Math.abs(x))) + 35, q.wide / 2 + 6), top = Math.min(Math.max(...seen.map(([, y]) => y)) + 30, q.front + 6);
+  const low = Math.max(Math.min(q.people === 3 ? -120 : -20, ...seen.map(([, y]) => y)) - 25, -q.behind - 6), k = Math.min(W / 2 / half, 340 / (top - low));
+  const X = (x) => W / 2 + x * k, Y = (y) => 30 + (top - y) * k, bottom = Y(low);
+  let out = `<defs><clipPath id="c-${p.kind}"><rect y="30" width="${W}" height="${bottom - 30}"/></clipPath></defs><text x="${W / 2}" y="20">${T`Von oben`}</text><g clip-path="url(#c-${p.kind})"><rect x="${X(-q.wide / 2)}" y="${Y(q.front)}" width="${q.wide * k}" height="${(q.front + q.behind) * k}" fill="#171e2b" stroke="#5b7099" stroke-width="4"/>`;
+  const path = (l) => l.map(([x, y]) => `${X(x)},${Y(y)}`).join(' '), color = p.kind === 'beam' ? '#e6edf7' : '#4f8fce', t = 7 / k;
+  for (const s of p.screens) {
+    out += `<polygon points="${X(0)},${Y(0)} ${path(s.line)}" fill="#7fd5ff" opacity=".10"/>`;
+    if (s.at) out += `<polygon points="${X(s.at[0])},${Y(s.at[1])} ${path(s.line)}" fill="#ffd479" opacity=".10"/>`;
+  }
+  for (const s of p.screens) { // the thickness goes outwards, what can be seen lies on the line
+    const back = s.line.map(([x, y]) => { const a = p.arc ? Math.atan2(x, y) / rad : s.turn; return [x + t * sin(a), y + t * cos(a)]; }).reverse();
+    out += `<polygon points="${path(s.line)} ${path(back)}" fill="${color}"/>`;
+  }
+  if (p.shape === 'wall') for (const s of p.screens.slice(1)) out += `<line x1="${X(s.line[0][0])}" x2="${X(s.line[0][0])}" y1="${Y(s.y) - 7}" y2="${Y(s.y)}" stroke="#5b7099" stroke-width="1.5"/>`;
+  for (const s of p.screens) if (s.at) out += `<rect x="${X(s.at[0]) - 11}" y="${Y(s.at[1]) - 8}" width="22" height="16" rx="3" fill="#ffd479" transform="rotate(${s.turn} ${X(s.at[0])} ${Y(s.at[1])})"/>`;
+  const r = Math.min(Math.max(8, 11 * k), 14), head = (x, y) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="#e8c39e"/><path d="M${X(x) - r / 3} ${Y(y) - r * .9}l${r / 3} ${-r / 2} ${r / 3} ${r / 2}z" fill="#e8c39e"/>`;
+  out += `<line x1="${X(0)}" y1="${Y(0) - (q.people === 1 ? r * 1.6 : 0)}" x2="${X(0)}" y2="${Y(p.far) + 3}" stroke="#7fd5ff" stroke-width="2" stroke-dasharray="6 5"/><text x="${X(0) + 38}" y="${Y(p.far * .62)}" style="fill:#7fd5ff">${num(p.far)} cm</text>`;
+  out += q.people === 1 ? head(0, 0) : head(-q.apart / 2, 0) + head(q.apart / 2, 0) + (q.people === 3 ? head(0, -100) : '');
+  return `<svg viewBox="0 0 ${W} ${bottom}" role="img" aria-label="${T`Der Aufbau von oben`}">${out}</g></svg><div class="key">${[[color, { beam: T`Leinwand`, tv: T`Fernseher`, monitor: T`Monitor` }[p.kind]], ...(p.cast ? [['#ffd479', T`Beamer`]] : []), ['#e8c39e', q.people > 1 ? T`Eure Köpfe` : T`Dein Kopf`], ['#5b7099', T`Zimmerwand`]].map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
+}
+const NAMES = { 'monitor flat': T`Ein flacher Monitor`, 'monitor angle': T`Mehrere flache Monitore im Winkel`, 'monitor curve': T`Gebogene Monitore`, 'tv flat': T`Ein Fernseher`, 'tv angle': T`Mehrere Fernseher im Winkel`, 'beam flat': T`Ein Beamer, eine flache Leinwand`, 'beam angle': T`Mehrere Beamer, flache Leinwände im Winkel`, 'beam wall': T`3 Beamer, eine lange gerade Leinwand`, 'beam curve': T`Mehrere Beamer, eine gebogene Leinwand` };
+const ELSE = { flat: T`Einfach und günstig, ein einziges Bild vor dir.`, angle: T`Geht weit um dich herum, ohne Zusatzprogramm.`, wall: T`Leicht zu bauen, der Grafiktreiber macht ein breites Bild daraus.`, 'beam curve': T`Ohne Ecken, braucht aber ein Zusatzprogramm.`, 'monitor curve': T`Die Ränder kommen dir entgegen, ohne Zusatzprogramm.` };
+function lacking(kind, shape) {
+  if (kind !== 'monitor' && shape && shape !== 'flat' && !(kind === '' && shape === 'curve') && q.most === 1) return T`Dafür braucht es mindestens drei Monitore.`;
+  const room = Math.max(q.near, DEVICES.beam.least) + 10; // the frame behind the canvas
+  if (kind === 'beam' && shape === 'curve') return T`Passt so nicht in den Raum. Eine gebogene Leinwand braucht mindestens ${num(2 * room)} cm Breite und ${num(room)} cm vor dem Auge.`;
+  return shape || kind ? T`Passt so nicht in den Raum. Mit mehr Platz vor dem Auge, einer anderen Form oder weniger Sicht zur Seite kann es gehen.` : T`Versuch es mit mehr Platz vor dem Auge oder weniger Sicht zur Seite.`;
+}
+let addon = false; // the page also works without the program, then there is nothing to hand the plan to
+function link(p) {
+  if (p.arc) return `beamer?zeig=gewoelbt${location.hash}`;
+  const row = p.shape === 'wall', side = p.side && !row, v = new URLSearchParams({ art: p.kind === 'beam' ? row ? 'wand' : side ? 'winkel' : 'eine' : '', mitte: num1(p.mid.w * (row ? 3 : 1)), abstand: p.far, luecke: DEVICES[p.kind].gap, koepfe: q.people > 1 ? q.apart : 0, anzahl: row ? 1 : p.screens.length });
+  if (side) v.set('seite', num1(p.side.w));
+  return `aufbau?${v}${location.hash}`;
+}
+const num1 = (v) => Math.round(v * 10) / 10;
+// The shapes seen from above, with the head below.
+const ICON = { '': '<path d="M24 26c0-9 16-9 16 0 0 5-8 5-8 11M32 43v2"/>', flat: '<path d="M16 12h32"/>', angle: '<path d="M8 34l10-19M20 12h24M46 15l10 19"/>', wall: '<path d="M4 12h56M23 8v8M41 8v8"/>', curve: '<path d="M8 36a24 24 0 0 1 48 0"/>' };
+const LABEL = { '': T`Egal`, flat: T`Ein flaches Bild`, angle: T`Mehrere im Winkel`, wall: T`Gerade Wand`, curve: T`Gebogen` };
+const SHAPE_TEXT = {
+  '': T`Wir schlagen vor, was am besten passt, und sagen dir den Grund.`,
+  flat: T`Ein Monitor oder eine Leinwand, gerade vor dir.`,
+  angle: T`Drei bis fünf flache Bilder, die äußeren sind zu dir gedreht. Das passt am besten zum Simulator.`,
+  wall: T`Drei Beamer nebeneinander auf einer langen, geraden Fläche.`,
+};
+const several = () => ['angle', 'wall'].includes(q.shape) || q.shape === 'curve' && q.kind === 'beam';
+function show() {
+  const can = q.kind ? SHAPES[q.kind] : ['flat', 'angle', 'wall', 'curve'];
+  if (q.shape && !can.includes(q.shape)) q.shape = '';
+  $('shapeName').textContent = q.kind === 'beam' ? T`Welche Form soll die Leinwand haben?` : q.kind ? T`Welche Form soll das Bild haben?` : T`Welche Form soll das Bild oder die Leinwand haben?`;
+  $('shapes').style.gridTemplateColumns = `repeat(auto-fit, minmax(${can.length === 3 ? 125 : 90}px, 1fr))`; // four of them as two rows of two on a phone
+  $('shapes').innerHTML = ['', ...can].map(k => `<button type="button" value="${k}" aria-pressed="${k === q.shape}"><svg viewBox="0 0 64 50" aria-hidden="true" fill="none" stroke="#7fd5ff" stroke-width="4" stroke-linecap="round">${ICON[k]}${k ? '<circle cx="32" cy="38" r="5" fill="#e8c39e" stroke="none"/>' : ''}</svg>${LABEL[k]}</button>`).join('');
+  $('shapeText').textContent = q.shape !== 'curve' ? SHAPE_TEXT[q.shape] : (q.kind !== 'beam' ? T`Gebogene Monitore gehen ohne Zusatzprogramm. ` : '') + (q.kind !== 'monitor' ? T`Eine gebogene Leinwand braucht mehrere Beamer und ein Zusatzprogramm, das die Bilder biegt.` : '');
+  $('mostBox').hidden = q.shape === 'flat' || q.shape === 'wall';
+  for (const seg of document.querySelectorAll('.seg[data-key]')) for (const b of seg.children) b.setAttribute('aria-pressed', b.value === String(q[seg.dataset.key]));
+  $('apartBox').hidden = q.people === 1;
+  $('peopleText').textContent = q.people === 3 ? T`Zwei vorn nebeneinander, einer hinten in der Mitte.` : q.people === 2 ? T`Beide sitzen gleich weit von der Mitte, das Bild gilt für den Punkt dazwischen.` : T`Das Bild stimmt dann genau für deinen Platz.`;
+  $('wantText').textContent = { 60: T`Die Frontscheibe, etwa 60 Grad.`, 110: T`Frontscheibe und ein Teil der Seitenfenster, etwa 110 Grad.`, 165: T`Fast bis zur Schulter, etwa 165 Grad. Gut für die Platzrunde.`, 230: T`Bis schräg hinter dich, etwa 230 Grad. Dafür braucht es drei sehr große Bilder oder vier bis fünf kleinere.` }[q.want];
+  $('mostText').textContent = q.most > 3 ? T`Mehr als drei werden nur vorgeschlagen, wenn sie viel bringen. Jeder weitere kostet Bildrate.` + (q.most === 4 ? q.people > 1 ? T` Vier wären für zwei Plätze ungleich verteilt, deshalb bleibt es dann bei drei.` : T` Der vierte steht links außen, auf der Seite des Captains.` : '') : q.most === 3 ? T`Das ist der Aufbau, den wir ausprobiert haben.` : T`Am einfachsten und am schnellsten.`;
+  $('nearText').textContent = T`Das Bild ist dann mindestens ${q.near} cm vom Auge weg.`;
+  const bad = [...document.querySelectorAll('[data-num]')].some(i => !i.validity.valid && !i.closest('[hidden]')), { show: found, rest } = bad ? { show: [], rest: [] } : plans(q), seat = q.people === 3 && q.behind < 130;
+  $('out').innerHTML = found.map((p, i) => {
+    const chips = [];
+    if (found.length > 1 && !i) chips.push(['good', T`Passt am besten`]);
+    if (p.arc) chips.push(['warm', T`Braucht ein Zusatzprogramm`]);
+    if (p.screens.length > 3 || p.arc) chips.push(['warm', T`Noch nicht ausprobiert`]);
+    if (p.lack > 12) chips.push(['warm', T`Zeigt ${num(p.sees)}° statt ${q.want}°`]);
+    if (q.people > 1) chips.push(p.askew < EASY + .5 ? ['good', T`Gut für beide Plätze`] : ['warm', T`Von den Plätzen ${num(p.askew)}° schief`]);
+    return `<section class="${!i ? 'best' : ''}" data-kind="${p.kind}"><h2>${title(p)}</h2>${chips.map(([c, t]) => `<span class="chip ${c}">${t}</span>`).join('')}${draw(p)}<h3>${T`Warum dieser Vorschlag?`}</h3><ul>${why(p).map(t => `<li>${t}</li>`).join('')}</ul>${i ? `<details><summary>${T`Maße und was du brauchst`}</summary>` : ''}<h3>${T`Die Maße`}</h3><table>${rows(p).map(([a, b]) => `<tr><td>${a}</td><td${b.length < 18 ? ' style="white-space:nowrap"' : ''}>${b}</td></tr>`).join('')}</table><h3>${T`Das brauchst du`}</h3><ul>${needs(p).map(t => `<li>${t}</li>`).join('')}</ul><h3>${T`Bildrate`}</h3><p>${speed(p)}</p>${i ? '</details>' : ''}${addon ? `<a class="go" href="${link(p)}">${p.arc ? T`Mehr zur gebogenen Leinwand` : T`Als Startwerte übernehmen`}</a>` : ''}</section>`;
+  }).join('') + (seat ? `<section><p style="margin:0">${T`Für den Platz hinten in der Mitte sollten hinter dem Auge mindestens 130 cm frei sein.`}</p></section>` : '')
+    || `<section><h2>${bad ? T`Eine Angabe fehlt noch` : T`Das passt so nicht in den Raum`}</h2><p style="margin:0">${bad ? T`Prüf die rot umrandeten Felder.` : lacking(q.kind, q.shape)}</p></section>`;
+  if (rest.length) $('out').innerHTML += `<section><h2>${T`Andere Möglichkeiten`}</h2>${rest.map(a => `<div class="other"><div><b>${NAMES[`${a.kind} ${a.shape}`]}</b><small>${a.plan ? a.plan.lack > 12 ? T`Zeigt in deinem Raum nur ${num(a.plan.sees)} Grad.` : ELSE[`${a.kind} ${a.shape}`] || ELSE[a.shape] : lacking(a.kind, a.shape)}</small></div>${a.plan ? `<button type="button" data-see="${a.kind} ${a.shape}">${T`Ansehen`}</button>` : ''}</div>`).join('')}</section>`;
+  try { localStorage.setItem('cockpitfenster-planer', JSON.stringify(q)); } catch {}
+}
+for (const i of document.querySelectorAll('[data-num]')) { i.required = true; i.value = q[i.dataset.num]; i.oninput = () => { if (i.validity.valid) q[i.dataset.num] = i.valueAsNumber; show(); }; }
+for (const seg of document.querySelectorAll('.seg[data-key]')) seg.onclick = (e) => {
+  if (e.target === seg) return;
+  const k = seg.dataset.key;
+  q[k] = typeof usual[k] === 'number' ? Number(e.target.value) : e.target.value;
+  if (q.most === 1 && several()) if (k === 'most') q.shape = ''; else q.most = 5;
+  show();
+};
+const choose = (shape) => { q.shape = shape; if (q.most === 1 && several()) q.most = 5; show(); };
+$('shapes').onclick = (e) => { const b = e.target.closest('button'); if (b) { choose(b.value); $('shapes').querySelector('[aria-pressed=true]').focus(); } };
+$('out').onclick = (e) => { const see = e.target.dataset?.see; if (see) { const [kind, shape] = see.split(' '); q.kind = kind; choose(shape); $('out').scrollIntoView({ block: 'start' }); } };
+show();
+fetch('state').then(r => r.ok && r.json()).then(s => { if (s?.Features) { addon = true; $('back').hidden = false; $('back').href = './?desk' + location.hash; show(); setInterval(async () => { try { const s = await (await fetch('state')).json(); if (location.hash && Number(location.hash.slice(1)) < s.Page) window.close(); } catch {} }, 2500); } }).catch(() => {});
+</script>

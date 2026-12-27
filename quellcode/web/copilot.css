@@ -1,0 +1,56 @@
+/* HomePit, copilot. Colours follow the cockpit: cyan is still to do, green is done, amber needs attention.
+ * SPDX-License-Identifier: GPL-3.0 */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scrollbar-color: #46567a transparent; }
+html, body { margin: 0; height: 100%; background: #171e2b; color: #fff; font: 17px/1.45 system-ui, sans-serif; }
+body { display: grid; grid-template: "phases main" minmax(0, 1fr) "phases tools" auto / 220px minmax(0, 1fr); }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 2px solid #7fd5ff; outline-offset: 2px; }
+#phases { grid-area: phases; display: flex; flex-direction: column; overflow: auto; background: #10151f; padding: 8px 0; }
+#phases button { flex: none; min-height: 44px; border: 0; padding: 4px 16px; background: none; color: #a9b6cc; text-align: left; font-size: 16px; }
+#phases .past { color: #5fce82; }
+#phases .current { color: #fff; font-weight: 700; }
+#phases [aria-current=true] { background: #2a3750; }
+main { grid-area: main; overflow: auto; padding: 20px 24px; }
+main > * { max-width: 860px; margin: 0 auto; }
+h1 + .big { margin-top: 14px; }
+h1 { margin: 0 0 4px; font-size: 26px; line-height: 1.2; }
+.intro { margin: 0 0 20px; color: #b4c0d4; max-width: 62ch; }
+.big { margin: 0 0 24px; padding: 18px 20px; background: #202a3c; border-radius: 16px; }
+.big h2 { margin: 0; font-size: 24px; line-height: 1.25; color: #7fd5ff; text-wrap: balance; }
+.big.wrong h2 { color: #ffb84d; }
+.big.good h2 { color: #6fe093; }
+.big p { margin: 8px 0 0; max-width: 62ch; }
+.where, .hint { color: #b4c0d4; }
+.big .hint { color: #ffb84d; }
+.response { font-size: 21px; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.actions button, #tools button { min-height: 44px; padding: 8px 18px; border: 1px solid #3b4a66; border-radius: 8px; background: #2a3750; }
+.actions .main { background: #7fd5ff; border-color: #7fd5ff; color: #06202e; font-weight: 700; }
+#alerts > div { margin-bottom: 16px; padding: 12px 16px; border-radius: 16px; }
+#alerts p { margin: 2px 0 0; }
+.red { background: #a80000; color: #fff; }
+.amber { background: #e68a00; color: #000; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { border-top: 1px solid #3b4a66; }
+li > button, li > div { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 10px; width: 100%; min-height: 48px; padding: 11px 4px; border: 0; background: none; text-align: left; align-items: baseline; }
+li .why { grid-column: 2 / -1; color: #b4c0d4; max-width: 62ch; }
+li .value { color: #6fe093; }
+li .mark { color: #7fd5ff; }
+li.done .text { color: #a9b6cc; }
+li.done .mark { color: #6fe093; }
+li.later, li.later .mark { color: #8c9ab1; }
+li.now .text { font-weight: 700; }
+#tools { grid-area: tools; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); background: #10151f; }
+#tools button { font-size: 15px; padding: 8px 14px; }
+#tools .off { background: #ffb84d; border-color: #ffb84d; color: #000; font-weight: 700; }
+@media (max-width: 760px) {
+  body { grid-template: "phases" auto "main" minmax(0, 1fr) "tools" auto / minmax(0, 1fr); }
+  #phases { flex-direction: row; padding: 0 6px; }
+  #phases button { padding: 4px 12px; white-space: nowrap; }
+  main { padding: 16px; }
+  #tools { padding: 8px 10px; }
+  #tools button { flex: 1 1 auto; padding: 8px 10px; }
+}
+/* On a very small phone the next step matters more than the switches. */
+@media (max-width: 760px) and (max-height: 600px) { #tools { flex-wrap: nowrap; overflow-x: auto; } #tools button { flex: none; white-space: nowrap; } }

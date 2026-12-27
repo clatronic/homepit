@@ -1,0 +1,57 @@
+/* The management of the monitors, on the view page. Colours come from camera.css. */
+[hidden] { display: none !important; }
+button.plain, button.main, .link button { font: inherit; font-weight: 600; color: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: #2a3750; cursor: pointer; }
+button.main, .link.now button { background: var(--pick); border-color: var(--pick); color: #06202e; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+.link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin: 16px 0 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.link small { display: block; color: var(--soft); font-size: 15px; }
+#monitors h1 { margin: 0; }
+.setups { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; color: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; }
+.chips button[aria-pressed=true] { background: var(--pick); border-color: var(--pick); color: #06202e; font-weight: 600; }
+.desk, .fields, .apply, .spot { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px; margin: 0 0 12px; }
+.desk svg { display: block; width: 100%; height: 300px; }
+.desk text { fill: var(--text); font: 600 15px system-ui, sans-serif; text-anchor: middle; }
+.desk .soft { fill: var(--soft); font-weight: 400; font-size: 14px; }
+.desk p, .apply p { margin: 8px 0 0; color: var(--soft); }
+.look { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px; margin: 0 0 12px; }
+.look canvas { display: block; width: 100%; }
+.look p, .show span { color: var(--soft); }
+.look p { margin: 12px 0; }
+.show { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+#numbers { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 16px; }
+#numbers dt { color: var(--soft); }
+#numbers dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#facts #verdict { color: var(--text); margin: 8px 0 12px; }
+.zoom { padding: 16px 0; margin: 0 0 16px; border: solid var(--line); border-width: 1px 0; }
+#monitors .zoom label > span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; color: var(--text); font-size: 18px; font-weight: 600; }
+.zoom b { color: var(--pick); font-variant-numeric: tabular-nums; }
+.ends { display: flex; justify-content: space-between; margin: 0 0 12px; color: var(--soft); font-size: 15px; }
+#monitors input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--pick); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: end; }
+#monitors label, .field { display: block; color: var(--soft); font-size: 15px; }
+.field > span { display: block; }
+#monitors input, #monitors select { font: inherit; font-size: 16px; color: var(--text); min-height: 44px; width: 100%; min-width: 0; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #10151f; }
+.field .seg { margin-top: 4px; color: var(--text); }
+.field .seg button { flex: 1 1 auto; min-width: 0; padding: 8px; font-size: 16px; white-space: nowrap; }
+.field .seg button:not(:first-child) { margin-left: -1px; }
+.unit { display: flex; align-items: center; gap: 8px; }
+.spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.spot { display: grid; gap: 12px; align-content: start; }
+.spot h2 { margin: 0; }
+.apply > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.apply p:first-child { margin-top: 0; color: var(--text); }
+#monitors #say { color: var(--text); padding: 12px 16px; border: 1px solid #6fe093; border-radius: 8px; }
+#monitors #say.bad { border-color: var(--bad); background: #4a2229; }
+#monitors #say:empty { display: none; }
+details ul { margin: 0; padding-left: 24px; max-width: 760px; }
+@media (max-width: 760px) {
+  .link button, .apply button, .show button { width: 100%; }
+  .desk svg { height: 210px; }
+  .look .seg { width: 100%; }
+  .look .seg button { flex: 1 1 0; min-width: 0; font-size: 14px; }
+  .desk text { font-size: 13px; }
+  .desk, .look, .fields, .apply, .spot, .link { border-radius: 8px; }
+}

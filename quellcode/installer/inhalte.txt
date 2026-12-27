@@ -1,0 +1,44 @@
+HomePit: content by others, and its licences
+============================================
+
+HomePit's own source code is licensed under GPL-3.0 (see LICENSE). HomePit is free of charge. It is not an official product
+of FlyByWire Simulations, Microsoft, Asobo Studio or Airbus and is not endorsed by or affiliated with any of them.
+
+The following content is NOT covered by GPL-3.0. Each part keeps its own licence.
+
+1. FlyByWire Simulations, A32NX: CC BY-NC 4.0
+   Files: quellcode/web/overhead-*.svg (lettering of the overhead panel) and quellcode/web/view-*.webp (pictures of the cockpit)
+   Author: FlyByWire Simulations, https://github.com/flybywiresim/aircraft
+   Licence: https://creativecommons.org/licenses/by-nc/4.0/
+   Changes: lettering traced from the 3D cockpit into drawings, buttons and panels drawn anew; panorama pictures calculated
+   from the 3D model in shades of grey.
+   Non-commercial use only: whoever wants to sell HomePit or use it commercially must take these files out first.
+
+2. Microsoft Flight Simulator: Game Content Usage Rules
+   File: quellcode/cockpitfenster/landschaft.jpg (scenery in the preview pictures)
+   Microsoft Flight Simulator © Microsoft Corporation. HomePit was created under Microsoft's "Game Content Usage Rules" using
+   assets from Microsoft Flight Simulator, and it is not endorsed by or affiliated with Microsoft.
+   Rules: https://www.xbox.com/en-US/developers/rules
+
+3. Aircraft database by Mictronics: Open Data Commons Attribution License (ODC-By) 1.0
+   File: quellcode/data/a320.csv (only the A320 family, shortened)
+   Contains information from the Mictronics aircraft database, https://github.com/Mictronics/aircraft-database, which is made
+   available under the ODC Attribution License, https://opendatacommons.org/licenses/by/1-0/
+
+4. Voice of the copilot: made with Qwen3-TTS, Apache License 2.0
+   Files: quellcode/web/voice/*.mp3 and quellcode/callouts/. The voice was designed artificially and belongs to no real person.
+   https://github.com/QwenLM/Qwen3-TTS. The model itself is not part of HomePit.
+
+5. YuNet face detection: MIT License, Copyright (c) 2020 Shiqi Yu
+   File: quellcode/cockpitfenster/kopf/gesicht.bin.gz (converted). Full text: LICENSE-YuNet.txt
+
+6. NoSleep.js: MIT License, Copyright (c) Rich Tibbett
+   File: quellcode/web/awake.js. The full text is in the file.
+
+7. Public domain, named with thanks
+   Natural Earth (map), https://www.naturalearthdata.com, and OurAirports (airports, frequencies, radio aids),
+   https://ourairports.com/data/
+
+Not part of HomePit: the A32NX, its 3D model and its displays. HomePit reads them from the copy that you have installed.
+
+

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fluglehrer</title>
+<link rel="stylesheet" href="/_app/coach.css">
+</head>
+<body>
+<aside aria-label="Was der Fluglehrer gerade sieht">
+<div id="fma"></div>
+<svg id="sky" role="img" aria-label="Unsere Höhe und die Höhe am FCU"></svg>
+<dl id="values"></dl>
+</aside>
+<div id="side">
+<header>
+<h1>Fluglehrer</h1>
+<span id="mode"></span>
+<button type="button" id="voice"></button>
+<button type="button" id="gear" aria-expanded="false" aria-controls="settings">Einstellungen</button>
+</header>
+<section id="settings" hidden></section>
+<main id="log" aria-live="polite"></main>
+<footer>
+<div id="chips"></div>
+<p id="hint" role="status"></p>
+<form id="form">
+<button type="button" id="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm7-4a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11h2a5 5 0 0 0 10 0Z"/></svg><span>Fragen</span></button>
+<input id="q" autocomplete="off" enterkeyhint="send" maxlength="500" aria-label="Frage eintippen" placeholder="Oder hier tippen">
+<button id="send">Senden</button>
+</form>
+</footer>
+</div>
+<script src="/_app/sprache.js"></script>
+<script src="/_app/alerts.js"></script>
+<script src="/_app/copilot-flow.js"></script>
+<script src="/_app/landing-data.js"></script>
+<script src="/_app/coach-data.js"></script>
+<script src="/_app/coach.js"></script>
+</body>
+</html>
