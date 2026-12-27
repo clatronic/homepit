@@ -13,7 +13,7 @@ HomePit does two things:
 
 > **Private project.** HomePit is a hobby project made in spare time. There is no company behind it and nothing is sold. There is no entitlement to support or updates, and you use it at your own risk.
 
-> **Test version.** Much of it has been checked in the real simulator, some of it only with simulated data so far. See [What has been tested?](#what-has-been-tested)
+> **Test version, please help.** Not everything has been tested on every setup yet. Give HomePit a try and [tell me](../../issues) what works and what does not.
 
 ## Your monitors become cockpit windows
 
@@ -86,6 +86,8 @@ At the top of the overview, “Is everything ready?” shows in green, yellow an
 
 If that does not help, create a report in the settings with “Report a problem” and [open an issue](../../issues). HomePit removes the PIN, keys, names and addresses. Please still read the report first, because issues are public.
 
+The full [manual](LIESMICH.md) is in German for now.
+
 ## What does HomePit change on your PC?
 
 - **In the A32NX:** it extends `ExtrasHost/index.js`, `EFB/efb.js`, `cameras.cfg` and `layout.json`. To keep the aircraft out of the view outside, it also changes files in the `model` folder.
@@ -100,16 +102,6 @@ When you remove HomePit under “Installed apps” in Windows, it puts everythin
 - If you talk to the instructor and your browser cannot recognise speech by itself, it sends the recording to its maker, Google or Microsoft.
 - Anyone with the PIN or QR code can control everything. Do not pass them on, and never open ports 80 and 8390 in your router.
 - The camera picture used for head movement is neither stored nor sent anywhere.
-
-## What has been tested?
-
-**In the real simulator**, with the A32NX and three monitors: window frames, rain, wipers, ice, night, seats, cabin windows and the weather page.
-
-**Only with simulated data:** flight search, landing analysis, taxi charts, preparing the cockpit at one tap, and Wingman AI.
-
-**Still open:** head movement, other aircraft, more than three monitors, and projectors.
-
-Feedback on these is very welcome. The full [manual](LIESMICH.md) is in German for now.
 
 ## Build it yourself
 

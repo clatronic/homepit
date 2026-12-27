@@ -13,7 +13,7 @@ HomePit macht zwei Dinge:
 
 > **Privates Projekt.** HomePit ist ein Hobbyprojekt in der Freizeit, keine Firma steckt dahinter und es wird nichts verkauft. Es gibt keinen Anspruch auf Hilfe oder Updates, und du nutzt es auf eigene Gefahr.
 
-> **Testversion.** Vieles ist im echten Simulator geprüft, manches bisher nur mit nachgestellten Daten. Was genau, steht unter [Was ist geprüft?](#was-ist-geprüft)
+> **Testversion, hilf mit.** Noch nicht alles ist auf jedem Aufbau getestet. Probier HomePit gern aus und [schreib mir](../../issues), was klappt und was nicht.
 
 ## Deine Monitore werden zu Cockpitfenstern
 
@@ -86,6 +86,8 @@ Oben in der Übersicht zeigt „Ist alles bereit?“ in Grün, Gelb und Rot, ob 
 
 Hilft das nicht, erstelle in den Einstellungen mit „Problem melden“ einen Bericht und [schreib ein Issue](../../issues). PIN, Schlüssel, Namen und Adressen entfernt HomePit. Lies den Bericht trotzdem kurz durch, denn Issues sind öffentlich.
 
+Alle Einzelheiten stehen im [Handbuch](LIESMICH.md).
+
 ## Was ändert HomePit an deinem PC?
 
 - **Am A32NX:** Es ergänzt `ExtrasHost/index.js`, `EFB/efb.js`, `cameras.cfg` und `layout.json`. Damit das Flugzeug beim Blick nach draußen nicht im Bild ist, ändert es auch Dateien im Ordner `model`.
@@ -100,16 +102,6 @@ Beim Entfernen über „Installierte Apps“ in Windows stellt HomePit alles wie
 - Sprichst du mit dem Fluglehrer und kann dein Browser die Sprache nicht selbst erkennen, schickt er die Aufnahme an seinen Hersteller, also Google oder Microsoft.
 - Wer PIN oder QR-Code hat, kann alles bedienen. Gib beides nicht weiter, und gib die Ports 80 und 8390 nie im Router frei.
 - Das Bild der Kamera für die Kopfbewegung wird weder gespeichert noch verschickt.
-
-## Was ist geprüft?
-
-**Im echten Simulator**, mit A32NX und drei Monitoren: Fensterrahmen, Regen, Scheibenwischer, Eis, Nacht, Plätze, Kabinenfenster und die Wetterseite.
-
-**Nur mit nachgestellten Daten:** Flugsuche, Landungsauswertung, Rollkarten, Vorbereiten auf Knopfdruck und Wingman AI.
-
-**Noch offen:** Kopfbewegung, andere Flugzeuge, mehr als drei Monitore und Beamer.
-
-Rückmeldungen dazu helfen sehr. Alle Einzelheiten stehen im [Handbuch](LIESMICH.md).
 
 ## Selbst bauen
 
