@@ -74,6 +74,42 @@ Also included: practising failures, landing analysis, a flight instructor for qu
 
 At the top of the overview, “Is everything ready?” shows in green, yellow and red whether something is missing, and what to do about it.
 
+## Start and open HomePit
+
+**HomePit runs in the background.** It starts with Windows and sits as an icon at the bottom right, next to the clock. If you do not see it, click the small arrow “^” there. If you have quit it, start it again with “HomePit” in the Windows start menu. You can turn off the automatic start in the settings.
+
+There are two icons. Point at them with the mouse to see which is which:
+
+| Icon | Click | Right-click |
+|---|---|---|
+| “HomePit is running” | opens the overview | “Settings, address and PIN”, remembered windows, quit |
+| “HomePit” | opens the menu for the monitors | set up monitors, frames, raindrops, quit |
+
+### On the simulator PC
+
+Click the icon, or open `http://localhost:8390` in the browser. `localhost` means “this PC”, so that address only works there. If the browser asks for a PIN, use the icon instead, then you do not need one.
+
+While HomePit is running, these keys work even in the middle of a flight:
+
+| Keys | What happens |
+|---|---|
+| Ctrl+Alt+E | open the menu for the monitors |
+| Ctrl+Alt+A | to the normal cockpit and back |
+| Ctrl+Alt+F | frames and effects on or off |
+| Ctrl+Alt+J | align the frames with the mouse |
+| Ctrl+Alt+R | raindrops on or off |
+| Ctrl+Alt+K | head movement on or off |
+
+### On a tablet, phone or another PC
+
+1. Connect the device to the same Wi-Fi as the simulator PC.
+2. On the simulator PC, right-click the “HomePit is running” icon and choose “Settings, address and PIN”.
+3. Scan the QR code. Or type the address shown there into the browser of the device, and then the PIN.
+
+The address is the IP address of your PC plus port 8390, for example `http://192.168.178.20:8390`. Your numbers will be different. HomePit often shows the address without `:8390`, then both work. `localhost` does not work on other devices, because the device would look for itself there.
+
+Each device needs the PIN only once. Tip: give the PC a fixed IP address in your router, then the address always stays the same.
+
 ## If something does not work
 
 | Problem | What helps |

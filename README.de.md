@@ -74,6 +74,42 @@ Außerdem: Ausfälle üben, Landungen auswerten, ein Fluglehrer für Fragen, ech
 
 Oben in der Übersicht zeigt „Ist alles bereit?“ in Grün, Gelb und Rot, ob noch etwas fehlt, und was du tun kannst.
 
+## Starten und öffnen
+
+**HomePit läuft im Hintergrund.** Es startet mit Windows und liegt als Symbol unten rechts neben der Uhr. Siehst du es nicht, klicke dort auf den kleinen Pfeil „^“. Hast du es beendet, startest du es über das Windows-Startmenü mit „HomePit“ wieder. Der Autostart lässt sich in den Einstellungen abschalten.
+
+Es gibt zwei Symbole. Fahr mit der Maus darüber, dann siehst du, welches es ist:
+
+| Symbol | Klick | Rechtsklick |
+|---|---|---|
+| „HomePit läuft“ | öffnet die Übersicht | „Einstellungen, Adresse und PIN“, gemerkte Fenster, Beenden |
+| „HomePit“ | öffnet das Menü für die Monitore | Monitore einrichten, Rahmen, Regentropfen, Beenden |
+
+### Am Simulator-PC
+
+Klicke auf das Symbol oder öffne im Browser `http://localhost:8390`. `localhost` heißt „dieser PC“, die Adresse geht also nur dort. Fragt der Browser nach einer PIN, nimm das Symbol, dann brauchst du keine.
+
+Läuft HomePit, gehen auch mitten im Flug diese Tasten:
+
+| Tasten | Was passiert |
+|---|---|
+| Strg+Alt+E | Menü für die Monitore öffnen |
+| Strg+Alt+A | zum normalen Cockpit und zurück |
+| Strg+Alt+F | Rahmen und Effekte ein oder aus |
+| Strg+Alt+J | Rahmen mit der Maus ausrichten |
+| Strg+Alt+R | Regentropfen ein oder aus |
+| Strg+Alt+K | Kopfbewegung ein oder aus |
+
+### Auf Tablet, Handy oder einem anderen PC
+
+1. Verbinde das Gerät mit demselben WLAN wie den Simulator-PC.
+2. Klicke am Simulator-PC mit rechts auf das Symbol „HomePit läuft“ und wähle „Einstellungen, Adresse und PIN“.
+3. Scanne den QR-Code. Oder tippe im Browser des Geräts die Adresse ein, die dort steht, und danach die PIN.
+
+Die Adresse besteht aus der IP-Adresse deines PCs und dem Port 8390, zum Beispiel `http://192.168.178.20:8390`. Deine Zahlen sind andere. Oft zeigt HomePit die Adresse ohne `:8390`, dann geht beides. `localhost` funktioniert auf anderen Geräten nicht, denn dort würde das Gerät sich selbst suchen.
+
+Die PIN brauchst du je Gerät nur einmal. Tipp: Gib dem PC im Router eine feste IP-Adresse, dann bleibt die Adresse immer gleich.
+
 ## Wenn etwas nicht klappt
 
 | Problem | Das hilft |
