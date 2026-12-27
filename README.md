@@ -4,7 +4,7 @@
 
 **The Swiss Army knife for your home cockpit.** Turn your monitors into cockpit windows and control the aircraft from your tablet. Free, for Microsoft Flight Simulator 2020 and the FlyByWire A32NX.
 
-**English** · [Deutsch](README.de.md) · [Download](../../releases/latest) · [Report a problem](../../issues)
+**English** · [Deutsch](README.de.md) · [Download](https://github.com/clatronic/homepit/raw/download/homepit-setup-0.40.exe) · [Report a problem](../../issues)
 
 HomePit does two things:
 
@@ -66,8 +66,8 @@ Also included: practising failures, landing analysis, a flight instructor for qu
 ## Install
 
 1. **Close the simulator.**
-2. Download `homepit-setup-….exe` from [Releases](../../releases/latest) and run it. You do not need administrator rights.
-3. **Windows will probably warn you** with “Windows protected your PC”. The reason is that HomePit is not signed, because a certificate costs money every year. Click “More info”, then “Run anyway”. Only download HomePit from this page. Every release lists a checksum.
+2. Download [homepit-setup-0.40.exe](https://github.com/clatronic/homepit/raw/download/homepit-setup-0.40.exe) (23 MB) and run it. You do not need administrator rights.
+3. **Windows will probably warn you** with “Windows protected your PC”. The reason is that HomePit is not signed, because a certificate costs money every year. Click “More info”, then “Run anyway”. Only download HomePit from this page. The checksum is on the [download page](https://github.com/clatronic/homepit/tree/download).
 4. If the Windows firewall asks, allow **private networks**. Otherwise your tablet cannot connect.
 5. The overview opens in your browser. “Open on a tablet or phone” shows a QR code and a PIN. Scan the code, or type the address and PIN on your tablet.
 6. Start the simulator and load a flight with the A32NX.
