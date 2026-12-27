@@ -1,6 +1,6 @@
 # HomePit 0.40
 
-**[homepit-setup-0.40.exe herunterladen / download](https://github.com/clatronic/homepit/raw/download/homepit-setup-0.40.exe)**
+**[homepit-setup-0.40.exe herunterladen / download](https://github.com/clatronic/homepit/releases/download/v0.40/homepit-setup-0.40.exe)**
 
 **Deutsch:** Beende den Simulator und starte die Datei. Windows warnt, weil HomePit nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“. Alles Weitere steht in der [Anleitung](https://github.com/clatronic/homepit/blob/main/README.de.md).
 
