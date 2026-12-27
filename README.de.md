@@ -4,7 +4,7 @@
 
 **Das Schweizer Taschenmesser für dein Heimcockpit.** Mach deine Monitore zu Cockpitfenstern und bediene das Flugzeug vom Tablet. Kostenlos, für den Microsoft Flight Simulator 2020 und den A32NX von FlyByWire.
 
-[English](README.md) · **Deutsch** · [Herunterladen](https://github.com/clatronic/homepit/releases/download/v0.40/homepit-setup-0.40.exe) · [Problem melden](../../issues)
+[English](README.md) · **Deutsch** · [Herunterladen](https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe) · [Problem melden](../../issues)
 
 HomePit macht zwei Dinge:
 
@@ -66,13 +66,17 @@ Außerdem: Ausfälle üben, Landungen auswerten, ein Fluglehrer für Fragen, ech
 ## Installieren
 
 1. **Beende den Simulator.**
-2. Lade [homepit-setup-0.40.exe](https://github.com/clatronic/homepit/releases/download/v0.40/homepit-setup-0.40.exe) herunter (23 MB) und starte die Datei. Administratorrechte brauchst du nicht.
-3. **Windows warnt dich vermutlich** mit „Der Computer wurde durch Windows geschützt“. Das liegt daran, dass HomePit nicht signiert ist, denn ein Zertifikat kostet jedes Jahr Geld. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Lade HomePit nur von dieser Seite. Die Prüfsumme steht auf der [Download-Seite](https://github.com/clatronic/homepit/tree/download).
+2. Lade [homepit-setup.exe](https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe) herunter (23 MB) und starte die Datei. Administratorrechte brauchst du nicht.
+3. **Windows warnt dich vermutlich** mit „Der Computer wurde durch Windows geschützt“. Das liegt daran, dass HomePit nicht signiert ist, denn ein Zertifikat kostet jedes Jahr Geld. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Lade HomePit nur von dieser Seite. Die Prüfsumme steht neben der Datei auf der [Seite der neuesten Version](https://github.com/clatronic/homepit/releases/latest).
 4. Fragt die Windows-Firewall, erlaube **private Netzwerke**. Sonst kommt dein Tablet nicht heran.
 5. Im Browser öffnet sich die Übersicht. „Auf Tablet oder Handy öffnen“ zeigt dir einen QR-Code und eine PIN. Scanne den Code oder tippe Adresse und PIN am Tablet ein.
 6. Starte den Simulator und lade einen Flug mit dem A32NX.
 
 Oben in der Übersicht zeigt „Ist alles bereit?“ in Grün, Gelb und Rot, ob noch etwas fehlt, und was du tun kannst.
+
+### Neue Versionen
+
+HomePit sieht beim Start und dann einmal am Tag bei GitHub nach, ob es eine neue Version gibt, und fragt dich dann, ob es sie installieren soll. Ohne dein Ja passiert nichts, und nie, während der Simulator läuft. In den Einstellungen kannst du das abschalten. Version 0.40 und ältere sehen noch nicht nach, von dort lädst du die neue Version einmal selbst.
 
 ## Starten und öffnen
 

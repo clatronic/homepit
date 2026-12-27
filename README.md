@@ -4,7 +4,7 @@
 
 **The Swiss Army knife for your home cockpit.** Turn your monitors into cockpit windows and control the aircraft from your tablet. Free, for Microsoft Flight Simulator 2020 and the FlyByWire A32NX.
 
-**English** · [Deutsch](README.de.md) · [Download](https://github.com/clatronic/homepit/releases/download/v0.40/homepit-setup-0.40.exe) · [Report a problem](../../issues)
+**English** · [Deutsch](README.de.md) · [Download](https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe) · [Report a problem](../../issues)
 
 HomePit does two things:
 
@@ -66,13 +66,17 @@ Also included: practising failures, landing analysis, a flight instructor for qu
 ## Install
 
 1. **Close the simulator.**
-2. Download [homepit-setup-0.40.exe](https://github.com/clatronic/homepit/releases/download/v0.40/homepit-setup-0.40.exe) (23 MB) and run it. You do not need administrator rights.
-3. **Windows will probably warn you** with “Windows protected your PC”. The reason is that HomePit is not signed, because a certificate costs money every year. Click “More info”, then “Run anyway”. Only download HomePit from this page. The checksum is on the [download page](https://github.com/clatronic/homepit/tree/download).
+2. Download [homepit-setup.exe](https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe) (23 MB) and run it. You do not need administrator rights.
+3. **Windows will probably warn you** with “Windows protected your PC”. The reason is that HomePit is not signed, because a certificate costs money every year. Click “More info”, then “Run anyway”. Only download HomePit from this page. The checksum is next to the file on the [release page](https://github.com/clatronic/homepit/releases/latest).
 4. If the Windows firewall asks, allow **private networks**. Otherwise your tablet cannot connect.
 5. The overview opens in your browser. “Open on a tablet or phone” shows a QR code and a PIN. Scan the code, or type the address and PIN on your tablet.
 6. Start the simulator and load a flight with the A32NX.
 
 At the top of the overview, “Is everything ready?” shows in green, yellow and red whether something is missing, and what to do about it.
+
+### New versions
+
+When HomePit starts, and then once a day, it asks GitHub whether there is a new version. If there is one, it asks you whether to install it. Nothing happens without your yes, and never while the simulator is running. You can turn this off in the settings. Version 0.40 and older do not check yet, so download the new version yourself once.
 
 ## Start and open HomePit
 
