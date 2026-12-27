@@ -48,7 +48,7 @@ At the top of the overview, “Is everything ready?” shows in green, yellow an
 
 ![Three monitors showing only the scenery](bilder/monitore.jpg)
 
-<sub>Three monitors side by side in the real simulator, set to “Scenery only”. Brightness of the middle one adjusted.</sub>
+<sub>Three monitors side by side in the real simulator, set to “Scenery only”. Brightness adjusted.</sub>
 
 Open “Outside”, then “View”, or press Ctrl+Alt+E on the PC.
 

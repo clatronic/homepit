@@ -48,7 +48,7 @@ Oben in der Übersicht zeigt „Ist alles bereit?“ in Grün, Gelb und Rot, ob 
 
 ![Drei Monitore, die nur die Landschaft zeigen](bilder/monitore.jpg)
 
-<sub>Drei Monitore nebeneinander im echten Simulator, eingestellt auf „Nur die Landschaft“. Helligkeit in der Mitte angeglichen.</sub>
+<sub>Drei Monitore nebeneinander im echten Simulator, eingestellt auf „Nur die Landschaft“. Helligkeit angepasst.</sub>
 
 Öffne „Draußen“, dann „Blick“, oder drück am PC Strg+Alt+E.
 
