@@ -45,7 +45,7 @@ const FROM_GO = [
   'Diesen Blick gibt es nicht.', 'Dieses Wetter lässt sich nicht merken.', 'Gemerkt.', 'Entfernt.',
   // lineup.go, report.go, update.go
   'Gib dem Aufbau zuerst einen Namen.', 'Der Name ist zu lang.', 'Mehr als acht Aufbauten gehen nicht. Lösche zuerst einen.', 'Diesen Aufbau gibt es nicht mehr.', 'Es gibt nichts mehr rückgängig zu machen.', 'Rückgängig gemacht.', 'Gelöscht.',
-  'Die neue Version ließ sich nicht prüfen. Es wurde nichts installiert.', 'Die neue Version ließ sich nicht laden. Versuche es später noch einmal.', 'Es gibt gerade keine neuere Version.',
+  'Die neue Version ließ sich nicht prüfen. Es wurde nichts installiert.', 'HomePit {0} ist da. Möchtest du jetzt aktualisieren?', 'HomePit lädt die neue Version und startet dann neu. Deine Einstellungen bleiben.', 'Die neue Version ließ sich nicht laden. Versuche es später noch einmal.', 'Es gibt gerade keine neuere Version.',
   'Beende zuerst den Simulator. Dann aktualisiert HomePit sich in Ruhe.', 'Die neue Version wird schon geladen.', 'Das Fenster steht wieder in der Liste.',
   // bare.go
   'Geht mit diesem A32NX nicht, alles andere läuft: {0}', 'Wird umgestellt, sobald der Simulator beendet ist', 'Eingerichtet', 'Eingerichtet. Du kannst den Simulator starten.', 'Aus, das Flugzeug ist im Original',

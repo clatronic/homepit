@@ -43,10 +43,14 @@ func profileInUse(dir string) bool {
 	return err == nil
 }
 
-func openPage(url string)                                      { fmt.Println("Öffne", url) }
-func tell(text string, bad bool)                               { fmt.Println(text) }
-func startLog(dir string)                                      {}
-func wait(_, _, _ func(), quit chan struct{}, _ func() string) { <-quit }
+func openPage(url string)        { fmt.Println("Öffne", url) }
+func tell(text string, bad bool) { fmt.Println(text) }
+func ask(text string) bool {
+	fmt.Println("Frage:", text)
+	return os.Getenv("FLYPAD_ANSWER") == "ja"
+}
+func startLog(dir string)                                         {}
+func wait(_, _, _ func(), quit chan struct{}, _, _ func() string) { <-quit }
 
 func systemVersion() string { return "" }
 

@@ -1,16 +1,17 @@
 package main
 
 import (
-	"crypto/ed25519"
 	"crypto/sha256"
-	"encoding/base64"
 	"encoding/hex"
-	"encoding/json"
+	"fmt"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestPrivate(t *testing.T) {
@@ -32,11 +33,10 @@ Chrome/141.0.0.0 Safari http://10.1.2.3 seen`
 }
 
 func TestUpdate(t *testing.T) {
-	public, key, _ := ed25519.GenerateKey(nil)
-	_, other, _ := ed25519.GenerateKey(nil)
 	installer := []byte("MZ pretend installer")
 	sum := sha256.Sum256(installer)
-	files := map[string][]byte{"/setup.exe": installer}
+	const place = "/repos/a/b/releases/"
+	files := map[string][]byte{place + "download/v99.1/homepit-setup.exe": installer}
 	asked := 0
 	web := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		asked++
@@ -47,20 +47,24 @@ func TestUpdate(t *testing.T) {
 		http.NotFound(w, r)
 	}))
 	defer web.Close()
-	defer func() { updateURL, updateKey = "", "" }()
+	defer func() { updateURL = "" }()
 
 	if r, err := lookForUpdate(); r != nil || err != nil || asked != 0 {
 		t.Fatal("without an address nobody is asked")
 	}
-	updateURL, updateKey = web.URL+"/homepit.json", base64.StdEncoding.EncodeToString(public)
-	put := func(r release, k ed25519.PrivateKey) {
-		data, _ := json.Marshal(r)
-		files["/homepit.json"], files["/homepit.json.sig"] = data, []byte(base64.StdEncoding.EncodeToString(ed25519.Sign(k, data))+"\n")
+	updateURL = web.URL + place + "latest"
+	good := map[string]string{"tag": "v99.1", "name": "homepit-setup.exe", "digest": "sha256:" + hex.EncodeToString(sum[:]), "state": "uploaded", "url": web.URL + place + "download/v99.1/homepit-setup.exe", "extra": ""}
+	put := func(change ...string) {
+		m := maps.Clone(good)
+		for i := 0; i < len(change); i += 2 {
+			m[change[i]] = change[i+1]
+		}
+		files[place+"latest"] = fmt.Appendf(nil, `{"tag_name":%q,"body":"**English:** x\r\n- Better.","assets":[{"name":"quelle.zip","digest":null,"state":"uploaded","size":1,"browser_download_url":"x"},{"name":%q,"digest":%q,"state":%q,"size":%d,"browser_download_url":%q}]%s}`,
+			m["tag"], m["name"], m["digest"], m["state"], len(installer), m["url"], m["extra"])
 	}
-	good := release{Version: "99.1", Notes: map[string]string{"en": "Better."}, File: web.URL + "/setup.exe", SHA256: hex.EncodeToString(sum[:]), Size: int64(len(installer))}
-	put(good, key)
+	put()
 	r, err := lookForUpdate()
-	if err != nil || r == nil || r.Version != "99.1" {
+	if err != nil || r == nil || r.Version != "99.1" || notesIn("fr", r.Notes) != "Better." {
 		t.Fatal(r, err)
 	}
 	dir := t.TempDir()
@@ -71,34 +75,35 @@ func TestUpdate(t *testing.T) {
 	if data, _ := os.ReadFile(file); string(data) != string(installer) {
 		t.Fatal("wrong file")
 	}
-
-	put(good, other)
-	if r, err := lookForUpdate(); r != nil || err != errNotOurs {
-		t.Error("a foreign signature counts")
+	for name, change := range map[string][]string{
+		"no checksum": {"digest", ""}, "another kind of checksum": {"digest", "md5:" + hex.EncodeToString(sum[:])}, "a broken checksum": {"digest", "sha256:" + strings.Repeat("x", 64)},
+		"another repository": {"url", web.URL + "/repos/c/d/releases/download/v99.1/homepit-setup.exe"}, "another host": {"url", "https://example.org" + place + "download/v99.1/homepit-setup.exe"},
+		"no https": {"url", "http://example.org/setup.exe"}, "a strange version": {"tag", "v99.1/../x"},
+	} {
+		put(change...)
+		if r, err := lookForUpdate(); r != nil || err != errNotOurs {
+			t.Error(name, "counts", r, err)
+		}
 	}
-	put(good, key)
-	files["/homepit.json"] = append(files["/homepit.json"], ' ')
-	if r, err := lookForUpdate(); r != nil || err != errNotOurs {
-		t.Error("changed news count")
+	for name, change := range map[string][]string{
+		"the same version": {"tag", "v" + version}, "an older version": {"tag", "v0.1"}, "no installer yet": {"name", "bild.png"}, "half an installer": {"state", "starter"}, "a draft": {"extra", `,"draft":true`}, "a preview": {"extra", `,"prerelease":true`},
+	} {
+		put(change...)
+		if r, err := lookForUpdate(); r != nil || err != nil {
+			t.Error(name, "is news", r, err)
+		}
 	}
-	old := good
-	old.Version = version
-	put(old, key)
-	if r, err := lookForUpdate(); r != nil || err != nil {
-		t.Error("the same version is no news")
-	}
-	plain := good
-	plain.File = "http://example.org/setup.exe"
-	put(plain, key)
-	if r, err := lookForUpdate(); r != nil || err != errNotOurs {
-		t.Error("an address without https counts")
-	}
-	files["/setup.exe"] = []byte("MZ something else!!!")
-	if _, err := loadInstaller(&good, dir); err != errNotOurs {
+	os.Remove(file)
+	files[place+"download/v99.1/homepit-setup.exe"] = []byte("MZ something else!!!")
+	if _, err := loadInstaller(r, dir); err != errNotOurs {
 		t.Error("another installer counts", err)
 	}
 	if list, _ := os.ReadDir(dir); len(list) != 0 {
 		t.Error("the wrong file is still there")
+	}
+	notes := "**[HomePit 0.40](https://x)**\r\n\r\n**Deutsch:** Die erste.\r\n- Karte mit `Flüssen`\r\n- Schneller.\r\n\r\n[Anleitung](https://x)\r\n\r\n## English\r\n- Rivers\r\n"
+	if a, b, c := notesIn("de", notes), notesIn("ja", notes), notesIn("de", "Neu"); a != "Karte mit Flüssen. Schneller." || b != "Rivers." || c != "" {
+		t.Error(a, b, c)
 	}
 	for _, c := range []struct {
 		a, b string
@@ -107,5 +112,44 @@ func TestUpdate(t *testing.T) {
 		if newer(c.a, c.b) != c.want {
 			t.Errorf("newer(%s, %s)", c.a, c.b)
 		}
+	}
+}
+
+// The pilot is asked once, after the simulator has ended, and only a yes installs anything.
+func TestAskUpdate(t *testing.T) {
+	installer := []byte("MZ pretend installer")
+	loaded := make(chan bool, 1)
+	web := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		loaded <- true
+		w.Write(installer)
+	}))
+	defer web.Close()
+	sum := sha256.Sum256(installer)
+	s := &server{dir: t.TempDir()}
+	s.desk = newDesk(s.dir, "")
+	s.update = &release{Version: "99.1", File: web.URL, SHA256: hex.EncodeToString(sum[:]), Size: int64(len(installer))}
+	s.askUpdate("99.1", time.Millisecond)
+	if len(loaded) != 0 {
+		t.Fatal("installed after a no")
+	}
+	t.Setenv("FLYPAD_ANSWER", "ja")
+	s.askUpdate("99.0", time.Millisecond)
+	running := filepath.Join(s.dir, "running")
+	os.WriteFile(running, nil, 0o644)
+	t.Setenv("FLYPAD_SIM_RUNNING", running)
+	done := make(chan bool)
+	go func() { s.askUpdate("99.1", time.Millisecond); close(done) }()
+	time.Sleep(100 * time.Millisecond)
+	if len(loaded) != 0 {
+		t.Fatal("installed during a flight, or another version")
+	}
+	os.Remove(running)
+	select {
+	case <-done:
+	case <-time.After(5 * time.Second):
+		t.Fatal("never asked")
+	}
+	if len(loaded) != 1 {
+		t.Fatal("a yes installs it")
 	}
 }

@@ -39,7 +39,7 @@ import (
 // goodNews stands in the place of a problem once the aircraft is ready.
 const goodNews = "Der A32NX ist jetzt erweitert. Du kannst den Simulator starten."
 
-const version = "0.40"
+const version = "0.41"
 const versionLine = "flypad-remote " + version
 
 //go:embed web
@@ -925,7 +925,7 @@ func main() {
 	}
 	go s.watch(30 * time.Second)
 	go s.useLater(time.Second)
-	go s.watchUpdates(20*time.Second, 24*time.Hour)
+	go s.watchUpdates(5*time.Second, 24*time.Hour)
 	go s.callouts()
 	go s.setUpLater(2 * time.Second)
 	if frameProgram() != "" && !s.desk.get().NoFrames {
@@ -933,7 +933,7 @@ func main() {
 			log.Printf("Cockpitfenster: %v", err)
 		}
 	}
-	wait(overview, func() { openPage(setupURL) }, again, s.quit, s.lang)
+	wait(overview, func() { openPage(setupURL) }, again, s.quit, s.lang, func() string { return s.updateNews()["Version"] })
 }
 
 func accessCookie(key string) *http.Cookie {

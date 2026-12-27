@@ -1448,7 +1448,7 @@
 "Blick vom Pilotensitz": "Вид с места пилота",
 "Bei „Nur die Landschaft“ verschwindet das Flugzeug, und du schaust genau vom Platz des Piloten. Umstellen geht nur bei beendetem Simulator.": "В режиме «Только пейзаж» самолёт исчезает, и вы смотрите точно с места пилота. Переключить можно только при закрытом симуляторе.",
 "Nach neuen Versionen sehen": "Проверять новые версии",
-"Einmal am Tag. HomePit sagt es dir dann, installiert wird nur, wenn du es willst.": "Раз в день. HomePit сообщит вам, а установит, только если вы захотите.",
+"Beim Start und einmal am Tag. HomePit fragt dich dann, installiert wird nur, wenn du es willst.": "При запуске и раз в день. HomePit тогда спросит вас и установит, только если вы согласны.",
 "Ordner des A32NX": "Папка A32NX",
 "Übernehmen": "Применить",
 "Leer lassen heißt: selbst suchen. Der Community-Ordner reicht auch.": "Если оставить пустым, программа найдёт её сама. Подойдёт и папка Community.",
@@ -1655,5 +1655,7 @@
 ", 1 Meter {0} der Mitte": ", 1 м {0} от середины",
 "Windows lässt HomePit den A32NX nicht ändern. Prüfe, ob sein Ordner schreibgeschützt ist oder der Ordnerschutz von Windows HomePit sperrt. HomePit versucht es jede Minute noch einmal.": "Windows не даёт HomePit изменить A32NX. Проверьте, не защищена ли его папка от записи и не блокирует ли HomePit защита папок Windows. HomePit повторяет попытку каждую минуту.",
 "Der A32NX konnte nicht erweitert werden. Ist die Festplatte voll, oder hält ein anderes Programm seine Dateien fest? HomePit versucht es jede Minute noch einmal.": "Не удалось дополнить A32NX. Диск заполнен, или его файлы заняты другой программой? HomePit повторяет попытку каждую минуту.",
-"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "Папки A32NX больше нет. Укажите новую ниже, в разделе «Ещё настройки», или очистите поле, тогда HomePit найдёт её сам."
+"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "Папки A32NX больше нет. Укажите новую ниже, в разделе «Ещё настройки», или очистите поле, тогда HomePit найдёт её сам.",
+"HomePit {0} ist da. Möchtest du jetzt aktualisieren?": "Вышла версия HomePit {0}. Обновить сейчас?",
+"HomePit lädt die neue Version und startet dann neu. Deine Einstellungen bleiben.": "HomePit загрузит новую версию и перезапустится. Ваши настройки сохранятся."
 }

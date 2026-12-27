@@ -1448,7 +1448,7 @@
 "Blick vom Pilotensitz": "View from the pilot’s seat",
 "Bei „Nur die Landschaft“ verschwindet das Flugzeug, und du schaust genau vom Platz des Piloten. Umstellen geht nur bei beendetem Simulator.": "With “Scenery only” the aircraft disappears and you look out exactly from the pilot’s seat. This can only be changed while the simulator is closed.",
 "Nach neuen Versionen sehen": "Look for new versions",
-"Einmal am Tag. HomePit sagt es dir dann, installiert wird nur, wenn du es willst.": "Once a day. HomePit then tells you, and it only installs when you want it to.",
+"Beim Start und einmal am Tag. HomePit fragt dich dann, installiert wird nur, wenn du es willst.": "At the start and once a day. HomePit then asks you, and only installs it if you want it.",
 "Ordner des A32NX": "Folder of the A32NX",
 "Übernehmen": "Use",
 "Leer lassen heißt: selbst suchen. Der Community-Ordner reicht auch.": "Leave it empty to search automatically. The Community folder is enough too.",
@@ -1655,5 +1655,7 @@
 ", 1 Meter {0} der Mitte": ", 1 metre {0} of the centre",
 "Windows lässt HomePit den A32NX nicht ändern. Prüfe, ob sein Ordner schreibgeschützt ist oder der Ordnerschutz von Windows HomePit sperrt. HomePit versucht es jede Minute noch einmal.": "Windows does not let HomePit change the A32NX. Check whether its folder is write-protected or the folder protection of Windows blocks HomePit. HomePit tries again every minute.",
 "Der A32NX konnte nicht erweitert werden. Ist die Festplatte voll, oder hält ein anderes Programm seine Dateien fest? HomePit versucht es jede Minute noch einmal.": "The A32NX could not be extended. Is the disk full, or is another program holding its files? HomePit tries again every minute.",
-"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "The folder of the A32NX no longer exists. Enter the new one below under “More settings”, or clear the field and HomePit searches by itself."
+"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "The folder of the A32NX no longer exists. Enter the new one below under “More settings”, or clear the field and HomePit searches by itself.",
+"HomePit {0} ist da. Möchtest du jetzt aktualisieren?": "HomePit {0} is here. Would you like to update now?",
+"HomePit lädt die neue Version und startet dann neu. Deine Einstellungen bleiben.": "HomePit downloads the new version and then restarts. Your settings stay."
 }

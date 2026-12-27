@@ -5,8 +5,9 @@ set -e
 cd "$(dirname "$0")/.."
 version=$(sed -n 's/^const version = "\(.*\)"$/\1/p' main.go)
 go-winres make --arch amd64 --in winres/winres.json --out rsrc
-# Without these two it never looks for newer versions, see update.go.
-CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui -X main.updateURL=$UPDATE_URL -X main.updateKey=$UPDATE_KEY" -o ../flypad-remote.exe .
+# Where it looks for newer versions, see update.go. UPDATE_URL= builds one that never looks.
+: "${UPDATE_URL=https://api.github.com/repos/clatronic/homepit/releases/latest}"
+CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui -X main.updateURL=$UPDATE_URL" -o ../flypad-remote.exe .
 (cd cockpitfenster && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o ../../Cockpitfenster.exe .)
 # The licences of Go and of all libraries in the two programs ask to be passed on.
 root=$(cd .. && pwd)

@@ -1,14 +1,13 @@
 package main
 
-// Looks once a day whether there is a newer version, says so, and installs it when the pilot asks for it. Nothing is ever
-// installed unasked. Both the news and the installer count only if they are signed with our own key.
+// Looks once a day whether there is a newer release on GitHub, says so, and installs it when the pilot asks for it. Nothing
+// is ever installed unasked. What counts is a file of our own repository over https with the size and the checksum that
+// GitHub names for it. So whoever may publish there decides what gets installed.
 //
-// The address and the key are set when the program is built, see installer/build.sh. Without them it asks nobody.
+// The address is set when the program is built, see installer/build.sh. Without it it asks nobody.
 
 import (
-	"crypto/ed25519"
 	"crypto/sha256"
-	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -24,15 +23,12 @@ import (
 	"time"
 )
 
-var (
-	updateURL string // where homepit.json lies, and beside it its signature homepit.json.sig
-	updateKey string // the public key, base64
-)
+var updateURL string // https://api.github.com/repos/<owner>/<repository>/releases/latest
 
 type release struct {
 	Version string
-	Notes   map[string]string // what is new, by language
-	File    string            // address of the installer
+	Notes   string // what is new, as it stands on GitHub
+	File    string // address of the installer
 	SHA256  string
 	Size    int64
 }
@@ -41,6 +37,7 @@ const largestInstaller = 200 << 20
 
 var (
 	versionPattern  = regexp.MustCompile(`^\d+(\.\d+){1,2}$`)
+	installerName   = regexp.MustCompile(`^homepit-setup(-[\d.]+)?\.exe$`)
 	errNotOurs      = errors.New("Die neue Version ließ sich nicht prüfen. Es wurde nichts installiert.")
 	errUpdateFailed = errors.New("Die neue Version ließ sich nicht laden. Versuche es später noch einmal.")
 )
@@ -90,58 +87,131 @@ func fetchSmall(address string) ([]byte, error) {
 	if res.StatusCode != http.StatusOK {
 		return nil, errors.New(res.Status)
 	}
-	return io.ReadAll(io.LimitReader(res.Body, 1<<16))
+	return io.ReadAll(io.LimitReader(res.Body, 1<<20))
 }
 
-// readRelease accepts only news that our key has signed.
-func readRelease(data, signature []byte, key string) (*release, error) {
-	public, err := base64.StdEncoding.DecodeString(key)
-	if err != nil || len(public) != ed25519.PublicKeySize {
+// readRelease reads the answer of GitHub about the latest release. files is where its files have to lie. nil without an error
+// means that no installer is there yet.
+func readRelease(data []byte, files string) (*release, error) {
+	var a struct {
+		Tag        string `json:"tag_name"`
+		Body       string
+		Draft      bool
+		Prerelease bool
+		Assets     []struct {
+			Name, Digest, State string
+			Size                int64
+			URL                 string `json:"browser_download_url"`
+		}
+	}
+	if json.Unmarshal(data, &a) != nil {
 		return nil, errNotOurs
 	}
-	sig, err := base64.StdEncoding.DecodeString(strings.TrimSpace(string(signature)))
-	if err != nil || !ed25519.Verify(public, data, sig) {
+	r := release{Version: strings.TrimPrefix(a.Tag, "v"), Notes: a.Body}
+	if !versionPattern.MatchString(r.Version) {
 		return nil, errNotOurs
 	}
-	var r release
-	if json.Unmarshal(data, &r) != nil || !versionPattern.MatchString(r.Version) || !safeAddress(r.File) || len(r.SHA256) != 64 || r.Size <= 0 || r.Size > largestInstaller {
-		return nil, errNotOurs
+	if a.Draft || a.Prerelease {
+		return nil, nil
 	}
-	return &r, nil
+	for _, f := range a.Assets {
+		if !installerName.MatchString(f.Name) || f.State != "uploaded" {
+			continue
+		}
+		sum, known := strings.CutPrefix(f.Digest, "sha256:")
+		if _, err := hex.DecodeString(sum); err != nil || !known || len(sum) != 64 || f.Size <= 0 || f.Size > largestInstaller || !safeAddress(f.URL) || !strings.HasPrefix(f.URL, files) {
+			return nil, errNotOurs
+		}
+		r.File, r.SHA256, r.Size = f.URL, sum, f.Size
+		return &r, nil
+	}
+	return nil, nil
 }
 
-// look asks for a newer version. nil means there is none.
+// notesIn takes the lines with a dash from the part of the notes in the language of the pilot: German or else English.
+func notesIn(l, notes string) string {
+	want := map[bool]string{true: "deutsch", false: "english"}[l == "de"]
+	var out []string
+	on := false
+	for line := range strings.Lines(notes) {
+		line = strings.TrimSpace(line)
+		head := strings.ToLower(strings.Trim(line, "#* "))
+		if strings.HasPrefix(line, "**") || strings.HasPrefix(line, "#") {
+			on = strings.HasPrefix(head, want)
+		}
+		if text, ok := strings.CutPrefix(line, "- "); on && ok && len(out) < 5 {
+			out = append(out, strings.TrimSuffix(strings.NewReplacer("**", "", "`", "").Replace(text), ".")+".")
+		}
+	}
+	return strings.Join(out, " ")
+}
+
+// lookForUpdate asks for a newer version. nil means there is none.
 func lookForUpdate() (*release, error) {
-	if updateURL == "" || updateKey == "" || !safeAddress(updateURL) {
+	if updateURL == "" || !safeAddress(updateURL) {
 		return nil, nil
 	}
 	data, err := fetchSmall(updateURL)
 	if err != nil {
 		return nil, err
 	}
-	sig, err := fetchSmall(updateURL + ".sig")
-	if err != nil {
-		return nil, err
-	}
-	r, err := readRelease(data, sig, updateKey)
-	if err != nil || !newer(r.Version, version) {
+	files := strings.TrimSuffix(strings.Replace(updateURL, "https://api.github.com/repos/", "https://github.com/", 1), "/latest") + "/download/"
+	r, err := readRelease(data, files)
+	if err != nil || r == nil || !newer(r.Version, version) {
 		return nil, err
 	}
 	return r, nil
 }
 
-// watchUpdates looks soon after the start and then once a day, unless the pilot has switched it off.
+// watchUpdates looks soon after the start and then once a day, unless the pilot has switched it off. Right after the PC has
+// started there may be no network yet, so it tries again soon.
 func (s *server) watchUpdates(first, every time.Duration) {
 	if updateURL == "" {
 		return
 	}
 	os.RemoveAll(filepath.Join(s.dir, "neue-version")) // the installer of this version has done its work
-	for wait := first; ; wait = every {
+	asked := ""
+	for wait, failed := first, 0; ; {
 		time.Sleep(wait)
+		wait = every
 		if s.desk.get().NoUpdates {
 			continue
 		}
-		s.checkUpdate()
+		if s.checkUpdate() != nil {
+			if failed++; failed <= 5 {
+				wait = min(time.Minute, every)
+			} else {
+				wait = min(time.Hour, every)
+			}
+			continue
+		}
+		failed = 0
+		if v := s.updateNews()["Version"]; v != "" && v != asked {
+			asked = v
+			go s.askUpdate(v, time.Minute)
+		}
+	}
+}
+
+// askUpdate asks once in each run whether the new version should be installed, never during a flight.
+func (s *server) askUpdate(v string, every time.Duration) {
+	for simRunning() {
+		time.Sleep(every)
+	}
+	news := s.updateNews()
+	if news["Version"] != v { // switched off, or there is another one by now
+		return
+	}
+	l := s.lang()
+	text := say(l, "HomePit {0} ist da. Möchtest du jetzt aktualisieren?", v)
+	if news["Notes"] != "" {
+		text += "\n\n" + news["Notes"]
+	}
+	if !ask(text + "\n\n" + say(l, "HomePit lädt die neue Version und startet dann neu. Deine Einstellungen bleiben.")) {
+		return
+	}
+	if err := s.installUpdate(); err != nil {
+		tell(say(s.lang(), err.Error()), true)
 	}
 }
 
@@ -165,11 +235,7 @@ func (s *server) updateNews() map[string]string {
 	if r == nil || s.desk.get().NoUpdates {
 		return nil
 	}
-	notes := r.Notes[s.lang()]
-	if notes == "" {
-		notes = r.Notes["en"]
-	}
-	return map[string]string{"Version": r.Version, "Notes": notes}
+	return map[string]string{"Version": r.Version, "Notes": notesIn(s.lang(), r.Notes)}
 }
 
 // loadInstaller puts the installer into dir and checks it before anybody may start it.

@@ -1448,7 +1448,7 @@
 "Blick vom Pilotensitz": "操縦席からの眺め",
 "Bei „Nur die Landschaft“ verschwindet das Flugzeug, und du schaust genau vom Platz des Piloten. Umstellen geht nur bei beendetem Simulator.": "「景色のみ」では機体が消え、パイロットの席からの眺めそのままになります。切り替えはシミュレーターの終了中だけできます。",
 "Nach neuen Versionen sehen": "新しいバージョンを確認",
-"Einmal am Tag. HomePit sagt es dir dann, installiert wird nur, wenn du es willst.": "1日1回です。HomePitがお知らせし、希望したときだけインストールします。",
+"Beim Start und einmal am Tag. HomePit fragt dich dann, installiert wird nur, wenn du es willst.": "起動時と1日1回です。HomePitが確認し、希望する場合だけインストールします。",
 "Ordner des A32NX": "A32NXのフォルダー",
 "Übernehmen": "適用",
 "Leer lassen heißt: selbst suchen. Der Community-Ordner reicht auch.": "空のままなら自動で探します。Communityフォルダーでも構いません。",
@@ -1655,5 +1655,7 @@
 ", 1 Meter {0} der Mitte": "、中心から{0}に1メートル",
 "Windows lässt HomePit den A32NX nicht ändern. Prüfe, ob sein Ordner schreibgeschützt ist oder der Ordnerschutz von Windows HomePit sperrt. HomePit versucht es jede Minute noch einmal.": "WindowsがHomePitによるA32NXの変更を許可していません。フォルダーが書き込み禁止になっていないか、Windowsのフォルダー保護がHomePitをブロックしていないか確認してください。HomePitは1分ごとに再試行します。",
 "Der A32NX konnte nicht erweitert werden. Ist die Festplatte voll, oder hält ein anderes Programm seine Dateien fest? HomePit versucht es jede Minute noch einmal.": "A32NXを拡張できませんでした。ディスクがいっぱいか、別のプログラムがファイルを使用していませんか？HomePitは1分ごとに再試行します。",
-"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "A32NXのフォルダーがなくなっています。下の「その他の設定」で新しいフォルダーを入力するか、欄を空にするとHomePitが自動で探します。"
+"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "A32NXのフォルダーがなくなっています。下の「その他の設定」で新しいフォルダーを入力するか、欄を空にするとHomePitが自動で探します。",
+"HomePit {0} ist da. Möchtest du jetzt aktualisieren?": "HomePit {0}が出ました。今すぐ更新しますか？",
+"HomePit lädt die neue Version und startet dann neu. Deine Einstellungen bleiben.": "HomePitは新しいバージョンをダウンロードして再起動します。設定はそのまま残ります。"
 }

@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 	"unsafe"
@@ -119,6 +120,14 @@ func tell(text string, bad bool) {
 	windows.MessageBox(0, t, c, style|windows.MB_SETFOREGROUND)
 }
 
+// ask puts a question that is answered with yes or no.
+func ask(text string) bool {
+	t, _ := windows.UTF16PtrFromString(text)
+	c, _ := windows.UTF16PtrFromString("HomePit")
+	answer, _ := windows.MessageBox(0, t, c, windows.MB_YESNO|windows.MB_ICONQUESTION|windows.MB_SETFOREGROUND|windows.MB_TOPMOST)
+	return answer == 6 // IDYES
+}
+
 var playSoundW = windows.NewLazySystemDLL("winmm.dll").NewProc("PlaySoundW")
 
 // playSound plays a WAV file from memory and returns when it is over.
@@ -143,10 +152,12 @@ func startLog(dir string) {
 }
 
 // wait keeps the program running with a symbol next to the clock.
-func wait(overview, setup, windowsAgain func(), quit chan struct{}, lang func() string) {
+func wait(overview, setup, windowsAgain func(), quit chan struct{}, lang func() string, news func() string) {
 	systray.Run(func() {
 		systray.SetIcon(trayIcon)
 		systray.SetOnTapped(overview)
+		update := systray.AddMenuItem("…", "") // a newer version
+		update.Hide()
 		first := systray.AddMenuItem("HomePit", "")
 		page := systray.AddMenuItem("PIN", "")
 		again := systray.AddMenuItem("…", "")
@@ -154,12 +165,20 @@ func wait(overview, setup, windowsAgain func(), quit chan struct{}, lang func() 
 		end := systray.AddMenuItem("…", "")
 		shown := ""
 		inWords := func() {
-			l := lang()
-			if l == shown {
+			l, version := lang(), news()
+			if l+version == shown {
 				return
 			}
-			shown = l
-			systray.SetTooltip(say(l, "HomePit läuft"))
+			shown = l + version
+			if version == "" {
+				update.Hide()
+				systray.SetTooltip(say(l, "HomePit läuft"))
+			} else {
+				text := strings.ReplaceAll(say(l, "Version {0} ist da"), "{0}", version)
+				update.SetTitle(text)
+				update.Show()
+				systray.SetTooltip("HomePit: " + text)
+			}
 			first.SetTitle(say(l, "HomePit öffnen"))
 			page.SetTitle(say(l, "Einstellungen, Adresse und PIN"))
 			again.SetTitle(say(l, "Gemerkte Fenster öffnen"))
@@ -174,6 +193,8 @@ func wait(overview, setup, windowsAgain func(), quit chan struct{}, lang func() 
 					inWords()
 				case <-first.ClickedCh:
 					overview()
+				case <-update.ClickedCh:
+					setup()
 				case <-page.ClickedCh:
 					setup()
 				case <-again.ClickedCh:

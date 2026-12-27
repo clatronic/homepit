@@ -1448,7 +1448,7 @@
 "Blick vom Pilotensitz": "从飞行员座位看",
 "Bei „Nur die Landschaft“ verschwindet das Flugzeug, und du schaust genau vom Platz des Piloten. Umstellen geht nur bei beendetem Simulator.": "选择“仅风景”时，飞机会消失，您正好从飞行员的座位看出去。只有模拟器退出后才能切换。",
 "Nach neuen Versionen sehen": "检查新版本",
-"Einmal am Tag. HomePit sagt es dir dann, installiert wird nur, wenn du es willst.": "每天一次。HomePit 会告诉您，只有您同意才会安装。",
+"Beim Start und einmal am Tag. HomePit fragt dich dann, installiert wird nur, wenn du es willst.": "启动时以及每天一次。届时 HomePit 会询问您，只有您同意才会安装。",
 "Ordner des A32NX": "A32NX 的文件夹",
 "Übernehmen": "应用",
 "Leer lassen heißt: selbst suchen. Der Community-Ordner reicht auch.": "留空表示自动查找。填写 Community 文件夹也可以。",
@@ -1655,5 +1655,7 @@
 ", 1 Meter {0} der Mitte": "，偏中线{0} 1 米",
 "Windows lässt HomePit den A32NX nicht ändern. Prüfe, ob sein Ordner schreibgeschützt ist oder der Ordnerschutz von Windows HomePit sperrt. HomePit versucht es jede Minute noch einmal.": "Windows 不允许 HomePit 修改 A32NX。请检查它的文件夹是否为只读，或 Windows 的文件夹保护是否阻止了 HomePit。HomePit 每分钟会再试一次。",
 "Der A32NX konnte nicht erweitert werden. Ist die Festplatte voll, oder hält ein anderes Programm seine Dateien fest? HomePit versucht es jede Minute noch einmal.": "无法扩展 A32NX。磁盘是否已满，或者有其他程序正在占用它的文件？HomePit 每分钟会再试一次。",
-"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "A32NX 的文件夹已不存在。请在下方的“更多设置”中输入新的文件夹，或清空该栏，HomePit 会自动查找。"
+"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "A32NX 的文件夹已不存在。请在下方的“更多设置”中输入新的文件夹，或清空该栏，HomePit 会自动查找。",
+"HomePit {0} ist da. Möchtest du jetzt aktualisieren?": "HomePit {0} 已发布。要现在更新吗？",
+"HomePit lädt die neue Version und startet dann neu. Deine Einstellungen bleiben.": "HomePit 会下载新版本，然后重新启动。您的设置会保留。"
 }

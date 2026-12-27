@@ -1448,7 +1448,7 @@
 "Blick vom Pilotensitz": "Vista dal posto di pilotaggio",
 "Bei „Nur die Landschaft“ verschwindet das Flugzeug, und du schaust genau vom Platz des Piloten. Umstellen geht nur bei beendetem Simulator.": "Con «Solo il paesaggio» l’aereo scompare e guardi esattamente dal posto del pilota. Si può cambiare solo a simulatore chiuso.",
 "Nach neuen Versionen sehen": "Cerca nuove versioni",
-"Einmal am Tag. HomePit sagt es dir dann, installiert wird nur, wenn du es willst.": "Una volta al giorno. HomePit te lo dice, ma installa solo se lo vuoi tu.",
+"Beim Start und einmal am Tag. HomePit fragt dich dann, installiert wird nur, wenn du es willst.": "All’avvio e una volta al giorno. HomePit te lo chiede e installa solo se lo vuoi.",
 "Ordner des A32NX": "Cartella dell’A32NX",
 "Übernehmen": "Applica",
 "Leer lassen heißt: selbst suchen. Der Community-Ordner reicht auch.": "Lasciare vuoto significa: cerca da solo. Basta anche la cartella Community.",
@@ -1655,5 +1655,7 @@
 ", 1 Meter {0} der Mitte": ", 1 metro {0} del centro",
 "Windows lässt HomePit den A32NX nicht ändern. Prüfe, ob sein Ordner schreibgeschützt ist oder der Ordnerschutz von Windows HomePit sperrt. HomePit versucht es jede Minute noch einmal.": "Windows non permette a HomePit di modificare l’A32NX. Controlla se la sua cartella è protetta da scrittura o se la protezione delle cartelle di Windows blocca HomePit. HomePit riprova ogni minuto.",
 "Der A32NX konnte nicht erweitert werden. Ist die Festplatte voll, oder hält ein anderes Programm seine Dateien fest? HomePit versucht es jede Minute noch einmal.": "Non è stato possibile estendere l’A32NX. Il disco è pieno o un altro programma sta usando i suoi file? HomePit riprova ogni minuto.",
-"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "La cartella dell’A32NX non esiste più. Inserisci quella nuova più sotto, in «Altre impostazioni», oppure svuota il campo e HomePit cercherà da solo."
+"Den Ordner des A32NX gibt es nicht mehr. Trag unten unter „Mehr Einstellungen“ den neuen ein, oder leere das Feld, dann sucht HomePit selbst.": "La cartella dell’A32NX non esiste più. Inserisci quella nuova più sotto, in «Altre impostazioni», oppure svuota il campo e HomePit cercherà da solo.",
+"HomePit {0} ist da. Möchtest du jetzt aktualisieren?": "È disponibile HomePit {0}. Vuoi aggiornare adesso?",
+"HomePit lädt die neue Version und startet dann neu. Deine Einstellungen bleiben.": "HomePit scarica la nuova versione e poi si riavvia. Le tue impostazioni restano."
 }
