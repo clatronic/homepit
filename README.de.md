@@ -1,14 +1,20 @@
+<p align="center"><img src="bilder/titel-de.jpg" alt="HomePit, das Schweizer Taschenmesser für dein Heimcockpit"></p>
+
 # HomePit
 
 **Das Schweizer Taschenmesser für dein Heimcockpit.** Kostenlos, für den Microsoft Flight Simulator 2020 und den A32NX von FlyByWire.
 
 [English](README.md) · **Deutsch** · [Herunterladen](../../releases/latest) · [Problem melden](../../issues)
 
-![Übersicht von HomePit auf einem Tablet](bilder/home-de.png)
-
 HomePit läuft auf deinem Simulator-PC. Dein Tablet, dein Handy oder ein zweiter PC öffnen es im Browser, dort wird nichts installiert. Deine Monitore zeigen auf Wunsch nur den Blick nach draußen, mit den Fensterrahmen deines Flugzeugs.
 
 > **Testversion.** Vieles ist im echten Simulator geprüft, manches bisher nur mit nachgestellten Daten. Was genau, steht unter [Was ist geprüft?](#was-ist-geprüft)
+
+## So sieht es aus
+
+![Kurzer Film: Übersicht, Anzeigen, Deckenpanel, Karte, Wetter und Copilot nacheinander geöffnet](bilder/film-de.gif)
+
+<sub>Die echte Oberfläche auf einem Tablet, mit einem nachgestellten Flug. Der helle Punkt ist der Finger.</sub>
 
 ## Was kann es?
 
@@ -39,6 +45,11 @@ Außerdem: Ausfälle üben, Landungen auswerten, ein Fluglehrer für Fragen, ech
 Oben in der Übersicht zeigt „Ist alles bereit?“ in Grün, Gelb und Rot, ob noch etwas fehlt, und was du tun kannst.
 
 ## Monitore einrichten
+
+![Drei Monitore mit Fensterrahmen auf der Startbahn](bilder/sim-trocken.jpg)
+![Dieselbe Stelle bei Regen, mit Tropfen auf den Scheiben](bilder/sim-regen.jpg)
+
+<sub>Drei Monitore nebeneinander im echten Simulator, trocken und bei Regen. Aufgenommen mit einer früheren Testversion.</sub>
 
 Öffne „Draußen“, dann „Blick“, oder drück am PC Strg+Alt+E.
 
@@ -89,6 +100,25 @@ Rückmeldungen dazu helfen sehr. Alle Einzelheiten stehen im [Handbuch](LIESMICH
 
 Du brauchst Go, [go-winres](https://github.com/tc-hib/go-winres) und NSIS. Dann baut `quellcode/installer/build.sh` beide Programme und den Installer.
 
+## Danke
+
+HomePit gäbe es ohne die Arbeit anderer nicht. Danke an alle, die dahinterstehen:
+
+| Projekt | Was HomePit davon hat |
+|---|---|
+| [FlyByWire Simulations](https://github.com/flybywiresim/aircraft) | den A32NX selbst. Seine Anzeigen und sein flyPad laufen in HomePit, dazu kommen die Beschriftung des Deckenpanels und vier Bilder |
+| [SimBridge](https://github.com/flybywiresim/simbridge) von FlyByWire | das MCDU im Browser |
+| [Wingman AI](https://github.com/ShipBit/wingman-ai) von ShipBit | die Sprachsteuerung |
+| [Natural Earth](https://www.naturalearthdata.com) | Länder und Küsten auf der Karte |
+| [OurAirports](https://ourairports.com/data/) | Flughäfen, Frequenzen und Funkfeuer |
+| [Mictronics](https://github.com/Mictronics/aircraft-database) | die Datenbank der Flugzeuge für echte Flüge |
+| [OpenSky Network](https://opensky-network.org) | die Flugsuche |
+| [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | die künstliche Stimme des Copiloten |
+| [YuNet](https://github.com/ShiqiYu/libfacedetection) von Shiqi Yu | die Erkennung der Kopfbewegung |
+| [NoSleep.js](https://github.com/richtr/NoSleep.js) von Rich Tibbett | dass der Bildschirm am Tablet anbleibt |
+
+Danke auch an alle, die an Go und den eingebauten Bibliotheken arbeiten. Sie stehen mit ihren Lizenzen in [LIZENZEN-DRITTER.txt](LIZENZEN-DRITTER.txt). Keines dieser Projekte hat HomePit geprüft oder steht offiziell dahinter.
+
 ## Lizenz
 
 Der Quellcode von HomePit steht unter [GPL-3.0](LICENSE). Für einige Inhalte gilt das nicht: Die Beschriftung des Deckenpanels und vier Bilder stammen aus dem A32NX von **FlyByWire Simulations** ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.de), bearbeitet). HomePit darf deshalb in dieser Form nicht verkauft werden. Alle Angaben stehen in [LIZENZEN-DRITTER.txt](LIZENZEN-DRITTER.txt).
@@ -96,5 +126,3 @@ Der Quellcode von HomePit steht unter [GPL-3.0](LICENSE). Für einige Inhalte gi
 Microsoft Flight Simulator © Microsoft Corporation. HomePit was created under Microsoft's ["Game Content Usage Rules"](https://www.xbox.com/en-US/developers/rules) using assets from Microsoft Flight Simulator, and it is not endorsed by or affiliated with Microsoft.
 
 HomePit ist kein offizielles Produkt von FlyByWire Simulations, Microsoft, Asobo Studio oder Airbus. Nur für den Simulator, nicht für die echte Fliegerei.
-
-**Danke** an FlyByWire Simulations, Natural Earth, OurAirports und Mictronics.
