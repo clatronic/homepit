@@ -32,13 +32,19 @@ Der Simulator weiß nicht, wie deine Monitore stehen. Deshalb passen die Bilder 
 
 ### So richtest du sie ein
 
-<img src="bilder/einrichten-de.png" alt="Assistent: Monitore zuordnen, messen und Werte eintragen" width="560">
+<img src="bilder/monitore-de.gif" alt="Animation: Monitore zuordnen, messen, Werte eintragen" width="820">
 
 1. Beende den Simulator. Öffne „Einrichten“, dann „Monitore“. Das Menü öffnet am PC auch Strg+Alt+E.
 2. Tippe auf „Monitore einrichten“. Sag dem Assistenten, welcher Monitor wo steht, und trag die gemessenen Werte ein. Ein Bild zeigt dir, was du messen musst.
 3. Starte den Simulator und wähle unter „Blick“, was die Monitore zeigen und auf welchem Platz du sitzt.
 
 Beim ersten Mal berechnet HomePit die Fensterrahmen aus deinem installierten Flugzeug. Das dauert ein bis zwei Minuten. Gefällt dir etwas nicht, holt „Einrichtung rückgängig machen“ deine alten Einstellungen zurück.
+
+### Den Blick wählen
+
+Ein Tipp stellt alle Monitore um, vom PC oder vom Tablet aus. Fensterrahmen, Regentropfen, Scheibenwischer und Eis schaltest du einzeln.
+
+<img src="bilder/blick-de.gif" alt="Animation: Ansicht, Platz und Effekte wählen" width="820">
 
 ### Mit dem Kopf umsehen
 
@@ -49,6 +55,10 @@ Neu ist **Headtracking**: Dreh den Kopf, und der Blick im Cockpit vom Simulator 
 
 Schalte es unter „Blick“, „Headtracking“ ein, am besten vor dem Start des Simulators. Beim ersten Mal tippst du dort auf „opentrack holen“. HomePit lädt dann eine kleine Datei des freien Programms [opentrack](https://github.com/opentrack/opentrack) von dessen Seite und prüft sie.
 
+<img src="bilder/headtracking-de.gif" alt="Animation: Headtracking einschalten, der Blick folgt dem Kopf" width="820">
+
+<sub>Die Animation zeigt gespielte Daten.</sub>
+
 ## Das Cockpit auf dem Tablet
 
 ![Kurzer Film: Übersicht, Anzeigen, Deckenpanel, Karte, Wetter und Copilot nacheinander geöffnet](bilder/film-de.gif)
@@ -57,13 +67,89 @@ Schalte es unter „Blick“, „Headtracking“ ein, am besten vor dem Start de
 
 ## Was kann es?
 
-| | |
-|---|---|
-| ![Vier Cockpit-Anzeigen](bilder/all-de.png) **Anzeigen auf dem Tablet:** PFD, ND, E/WD, SD, ISIS und FCU, dazu flyPad und MCDU zum Bedienen | ![Deckenpanel](bilder/ovh-de.png) **Deckenpanel zum Antippen:** vergrößert sich von selbst, wenn eine Taste zu klein für den Finger ist |
-| ![Auswahl des Blicks nach draußen](bilder/blick-de.jpg) **Blick nach draußen:** stellst du für alle Monitore auch vom Tablet um, mit Fensterrahmen, Regentropfen, Scheibenwischern und Eis | ![Copilot mit Checkliste](bilder/cop-de.png) **Copilot:** sagt den nächsten Schritt an, erklärt ihn und liest die Checklisten vor |
-| ![Live-Karte](bilder/map-de.png) **Live-Karte:** Route aus dem Bordcomputer, Flughäfen, Frequenzen und Rollkarten | ![Wetterauswahl](bilder/wx-de.png) **Wetter und Uhrzeit:** zehn Wetterlagen mit einem Tipp, Wind passend zur Bahn, dazu Morgen, Mittag, Abend oder Nacht |
+Tippe auf eine Funktion, dann zeigt dir eine kurze Animation, wie sie geht. Alle zeigen die echte Oberfläche mit einem nachgestellten Flug.
 
-Außerdem: alle Einstellungen speichern und mit einem Tipp zurückholen, Ausfälle üben, Landungen auswerten, ein Fluglehrer für Fragen, echte Flüge nachfliegen, Ansagen wie „V one“ und „Rotate“ vom PC und Sprachsteuerung über Wingman AI. HomePit spricht neun Sprachen, Copilot und Fluglehrer sprechen Deutsch und Englisch.
+<details open>
+<summary><b>Anzeigen auf dem Tablet:</b> PFD, ND, E/WD, SD, ISIS und FCU, dazu flyPad und MCDU zum Bedienen</summary>
+<br>
+
+<img src="bilder/anzeigen-de.gif" alt="Animation: Anzeigen auf dem Tablet" width="820">
+
+</details>
+
+<details>
+<summary><b>Deckenpanel zum Antippen:</b> ist eine Taste zu klein für den Finger, vergrößert der erste Tipp die Stelle</summary>
+<br>
+
+<img src="bilder/deckenpanel-de.gif" alt="Animation: Deckenpanel zum Antippen" width="820">
+
+</details>
+
+<details>
+<summary><b>Live-Karte:</b> Route aus dem Bordcomputer, Flughäfen, Frequenzen und Rollkarten</summary>
+<br>
+
+<img src="bilder/karte-de.gif" alt="Animation: Live-Karte" width="820">
+
+</details>
+
+<details>
+<summary><b>Wetter und Uhrzeit:</b> zehn Wetterlagen mit einem Tipp, Wind passend zur Bahn, dazu Morgen, Mittag, Abend oder Nacht</summary>
+<br>
+
+<img src="bilder/wetter-de.gif" alt="Animation: Wetter und Uhrzeit" width="820">
+
+</details>
+
+<details>
+<summary><b>Copilot:</b> sagt den nächsten Schritt an, erklärt ihn und liest die Checklisten vor</summary>
+<br>
+
+<img src="bilder/copilot-de.gif" alt="Animation: Copilot" width="820">
+
+</details>
+
+<details>
+<summary><b>Ausfälle üben:</b> vom Triebwerksfeuer bis zum Vogelschlag, sofort oder im passenden Moment</summary>
+<br>
+
+<img src="bilder/ausfaelle-de.gif" alt="Animation: Ausfälle üben" width="820">
+
+</details>
+
+<details>
+<summary><b>Landung auswerten:</b> wie weich, wo auf der Bahn, und was beim nächsten Mal besser geht</summary>
+<br>
+
+<img src="bilder/landung-de.gif" alt="Animation: Landung auswerten" width="820">
+
+</details>
+
+<details>
+<summary><b>Fluglehrer:</b> sieht deine Instrumente und beantwortet Fragen, auch ohne KI</summary>
+<br>
+
+<img src="bilder/fluglehrer-de.gif" alt="Animation: Fluglehrer" width="820">
+
+</details>
+
+<details>
+<summary><b>Echte Flüge nachfliegen:</b> Flüge von heute oder gestern suchen und selbst fliegen. Dafür brauchst du meist ein kostenloses Konto bei OpenSky. Die Animation zeigt Beispieldaten</summary>
+<br>
+
+<img src="bilder/echtefluege-de.gif" alt="Animation: Echte Flüge nachfliegen" width="820">
+
+</details>
+
+<details>
+<summary><b>Einstellungen speichern:</b> Blick, Wetter und Fenster mit einem Tipp zurückholen, auf Wunsch bei jedem neuen Flug</summary>
+<br>
+
+<img src="bilder/speichern-de.gif" alt="Animation: Einstellungen speichern" width="820">
+
+</details>
+
+Außerdem: Ansagen wie „V one“ und „Rotate“ vom PC und Sprachsteuerung über Wingman AI. HomePit spricht neun Sprachen, Copilot und Fluglehrer sprechen Deutsch und Englisch.
 
 ## Was brauchst du?
 
@@ -79,6 +165,9 @@ Außerdem: alle Einstellungen speichern und mit einem Tipp zurückholen, Ausfäl
 3. **Windows warnt dich vermutlich** mit „Der Computer wurde durch Windows geschützt“. Das liegt daran, dass HomePit nicht signiert ist, denn ein Zertifikat kostet jedes Jahr Geld. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Lade HomePit nur von dieser Seite. Die Prüfsumme steht neben der Datei auf der [Seite der neuesten Version](https://github.com/clatronic/homepit/releases/latest).
 4. Fragt die Windows-Firewall, erlaube **private Netzwerke**. Sonst kommt dein Tablet nicht heran.
 5. Im Browser öffnet sich die Übersicht. Tippe oben auf „Tablet oder Handy verbinden“, dann siehst du einen QR-Code und eine PIN. Scanne den Code oder tippe Adresse und PIN am Tablet ein.
+
+   <img src="bilder/verbinden-de.gif" alt="Animation: Tablet mit QR-Code und PIN verbinden" width="820">
+
 6. Starte den Simulator und lade einen Flug mit dem A32NX.
 
 Oben in der Übersicht zeigt „Ist alles bereit?“ in Grün, Gelb und Rot, ob noch etwas fehlt, und was du tun kannst.

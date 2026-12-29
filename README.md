@@ -32,13 +32,19 @@ The simulator does not know how your monitors stand, so the pictures often do no
 
 ### How to set them up
 
-<img src="bilder/einrichten-en.png" alt="Assistant: assign the monitors, measure and enter the values" width="560">
+<img src="bilder/monitore-en.gif" alt="Animation: assign the monitors, measure, enter the values" width="820">
 
 1. Close the simulator. Open “Set up”, then “Monitors”. On the PC, Ctrl+Alt+E also opens the menu.
 2. Tap “Set up monitors”. Tell the assistant which monitor is where and enter what you measured. A picture shows you what to measure.
 3. Start the simulator and choose under “View” what the monitors show and which seat you are in.
 
 The first time, HomePit calculates the window frames from the aircraft you have installed. This takes one to two minutes. If you do not like the result, “Undo the setup” brings back your old settings.
+
+### Choose the view
+
+One tap changes all monitors, from the PC or the tablet. Window frames, raindrops, wipers and ice each have their own switch.
+
+<img src="bilder/blick-en.gif" alt="Animation: choose view, seat and effects" width="820">
 
 ### Look around with your head
 
@@ -49,6 +55,10 @@ New: **head tracking**. Turn your head, and the view in the simulator's cockpit 
 
 Switch it on under “View”, “Headtracking”, ideally before you start the simulator. The first time, tap “Get opentrack” there. HomePit then downloads a small file of the free program [opentrack](https://github.com/opentrack/opentrack) from its page and checks it.
 
+<img src="bilder/headtracking-en.gif" alt="Animation: switch on head tracking, the view follows your head" width="820">
+
+<sub>The animation shows simulated data.</sub>
+
 ## The cockpit on your tablet
 
 ![Short film: overview, displays, overhead panel, map, weather and copilot opened one after another](bilder/film-en.gif)
@@ -57,13 +67,89 @@ Switch it on under “View”, “Headtracking”, ideally before you start the 
 
 ## What can it do?
 
-| | |
-|---|---|
-| ![Four cockpit displays](bilder/all-en.png) **Displays on your tablet:** PFD, ND, E/WD, SD, ISIS and FCU, plus a working flyPad and MCDU | ![Overhead panel](bilder/ovh-en.png) **Touch overhead panel:** zooms in by itself when a button is too small for your finger |
-| ![Choosing the view outside](bilder/blick-en.jpg) **View outside:** change it for all monitors from the tablet too, with window frames, raindrops, wipers and ice | ![Copilot with checklist](bilder/cop-en.png) **Copilot:** calls out the next step, explains it and reads the checklists |
-| ![Live map](bilder/map-en.png) **Live map:** route from the flight computer, airports, frequencies and taxi charts | ![Choosing the weather](bilder/wx-en.png) **Weather and time of day:** ten kinds of weather at a tap, with wind to match the runway, plus morning, noon, evening or night |
+Tap a feature and a short animation shows you how it works. All of them show the real interface with a simulated flight.
 
-Also included: saving all your settings and bringing them back with one tap, practising failures, landing analysis, a flight instructor for questions, flying real flights, callouts such as “V one” and “Rotate” from the PC, and voice control through Wingman AI. HomePit comes in nine languages. The copilot and the instructor speak English and German.
+<details open>
+<summary><b>Displays on your tablet:</b> PFD, ND, E/WD, SD, ISIS and FCU, plus flyPad and MCDU to operate</summary>
+<br>
+
+<img src="bilder/anzeigen-en.gif" alt="Animation: Displays on your tablet" width="820">
+
+</details>
+
+<details>
+<summary><b>Overhead panel to tap:</b> if a button is too small for your finger, the first tap zooms in</summary>
+<br>
+
+<img src="bilder/deckenpanel-en.gif" alt="Animation: Overhead panel to tap" width="820">
+
+</details>
+
+<details>
+<summary><b>Live map:</b> route from the flight computer, airports, frequencies and taxi charts</summary>
+<br>
+
+<img src="bilder/karte-en.gif" alt="Animation: Live map" width="820">
+
+</details>
+
+<details>
+<summary><b>Weather and time:</b> ten kinds of weather with one tap, wind to suit the runway, plus morning, noon, evening or night</summary>
+<br>
+
+<img src="bilder/wetter-en.gif" alt="Animation: Weather and time" width="820">
+
+</details>
+
+<details>
+<summary><b>Copilot:</b> announces the next step, explains it and reads the checklists</summary>
+<br>
+
+<img src="bilder/copilot-en.gif" alt="Animation: Copilot" width="820">
+
+</details>
+
+<details>
+<summary><b>Practise failures:</b> from engine fire to bird strike, at once or at the right moment</summary>
+<br>
+
+<img src="bilder/ausfaelle-en.gif" alt="Animation: Practise failures" width="820">
+
+</details>
+
+<details>
+<summary><b>Review your landing:</b> how soft, where on the runway, and what to improve next time</summary>
+<br>
+
+<img src="bilder/landung-en.gif" alt="Animation: Review your landing" width="820">
+
+</details>
+
+<details>
+<summary><b>Flight instructor:</b> sees your instruments and answers questions, even without AI</summary>
+<br>
+
+<img src="bilder/fluglehrer-en.gif" alt="Animation: Flight instructor" width="820">
+
+</details>
+
+<details>
+<summary><b>Fly real flights:</b> find a flight from today or yesterday and fly it yourself. You usually need a free OpenSky account. The animation shows sample data</summary>
+<br>
+
+<img src="bilder/echtefluege-en.gif" alt="Animation: Fly real flights" width="820">
+
+</details>
+
+<details>
+<summary><b>Save your settings:</b> bring back view, weather and windows with one tap, or with every new flight if you like</summary>
+<br>
+
+<img src="bilder/speichern-en.gif" alt="Animation: Save your settings" width="820">
+
+</details>
+
+Also: callouts such as “V one” and “Rotate” from the PC, and voice control through Wingman AI. HomePit comes in nine languages. The copilot and the instructor speak English and German.
 
 ## What do you need?
 
@@ -79,6 +165,9 @@ Also included: saving all your settings and bringing them back with one tap, pra
 3. **Windows will probably warn you** with “Windows protected your PC”. The reason is that HomePit is not signed, because a certificate costs money every year. Click “More info”, then “Run anyway”. Only download HomePit from this page. The checksum is next to the file on the [release page](https://github.com/clatronic/homepit/releases/latest).
 4. If the Windows firewall asks, allow **private networks**. Otherwise your tablet cannot connect.
 5. The overview opens in your browser. Tap “Connect a tablet or phone” at the top to see a QR code and a PIN. Scan the code, or type the address and PIN on your tablet.
+
+   <img src="bilder/verbinden-en.gif" alt="Animation: connect a tablet with QR code and PIN" width="820">
+
 6. Start the simulator and load a flight with the A32NX.
 
 At the top of the overview, “Is everything ready?” shows in green, yellow and red whether something is missing, and what to do about it.
