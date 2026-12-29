@@ -9,7 +9,7 @@
    "0409": {
     "identity": {
      "name": "FlyPadRemote",
-     "version": "0.41.0.0"
+     "version": "0.46.0.0"
     },
     "description": "HomePit",
     "minimum-os": "win10",
@@ -23,8 +23,8 @@
   "#1": {
    "0000": {
     "fixed": {
-     "file_version": "0.41.0.0",
-     "product_version": "0.41.0.0"
+     "file_version": "0.46.0.0",
+     "product_version": "0.46.0.0"
     },
     "info": {
      "0407": {

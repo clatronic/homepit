@@ -34,6 +34,8 @@ type options struct {
 	Seats map[string]seat `json:",omitempty"`
 	Head  int             `json:",omitempty"` // the way of following the head that was on last
 
+	Track *track `json:",omitempty"` // Headtracking, nil before the pilot has set anything
+
 	unread bool // the file is there but could not be read
 }
 

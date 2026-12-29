@@ -19,6 +19,7 @@ var texts = [][2]string{
 	{"Firewall", "Fragt später die Windows-Firewall, erlaube private Netzwerke."},
 	{"FinishTitle", "HomePit ist installiert"},
 	{"Run", "HomePit jetzt starten"},
+	{"Desktop", "Verknüpfung auf dem Desktop anlegen"},
 	{"Finish", "Du findest HomePit als Symbol neben der Uhr, dort öffnest du auch die Einstellungen. Da stellst du auch ein, ob es mit Windows startet."},
 	{"Later", "Starte den Simulator erst, wenn HomePit läuft."},
 	{"Stuck", "Die Erweiterung ließ sich nicht aus dem A32NX entfernen. Läuft der Simulator noch? Dann tippe auf „Nein“, beende ihn und deinstalliere noch einmal. Siehst du ihn nicht mehr, starte den PC neu und deinstalliere dann. Trotzdem weitermachen?"},

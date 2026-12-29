@@ -131,11 +131,11 @@ func (c startSettings) named(name string) int {
 func (c startSettings) room(name string) error {
 	switch {
 	case name == "":
-		return errors.New("Gib dem Aufbau zuerst einen Namen.")
+		return errors.New("Gib zuerst einen Namen ein.")
 	case utf8.RuneCountInString(name) > 40:
 		return errors.New("Der Name ist zu lang.")
 	case c.named(name) < 0 && len(c.Lineups) >= mostLineups:
-		return errors.New("Mehr als acht Aufbauten gehen nicht. Lösche zuerst einen.")
+		return errors.New("Mehr als acht gespeicherte Einstellungen gehen nicht. Lösche zuerst eine.")
 	}
 	return nil
 }
@@ -144,11 +144,21 @@ const mostDevices = 16
 
 // keep saves the cockpit as it is now. A name that is already there gets the new state. The PC that asks does not count: the
 // page for this is open there, and it would jump away from the overview after every tap. A tablet counts with the page before.
-func (s *server) keep(name, asks string) error {
+// Without the simulator camera and weather are not known. Then a name that is already there keeps its own.
+func (s *server) keep(name, asks, camera string, weather *startWeather) error {
 	name = lineupName(name)
 	now := lineup{Name: name, Look: s.look(), Lang: s.lang(), Devices: slices.DeleteFunc(s.hub.open(), func(d device) bool { return d.ID == asks && d.Kind == "pc" })}
 	return s.desk.change(func(v *settings) error {
 		now.Camera, now.Weather = v.Start.Camera, v.Start.Weather
+		if i := v.Start.named(name); i >= 0 {
+			now.Camera, now.Weather = v.Start.Lineups[i].Camera, v.Start.Lineups[i].Weather
+		}
+		if camera != "" {
+			now.Camera = camera
+		}
+		if weather != nil {
+			now.Weather = weather
+		}
 		for _, w := range v.Windows {
 			now.Windows = append(now.Windows, *w)
 		}
@@ -171,8 +181,8 @@ func (s *server) keep(name, asks string) error {
 				}
 			}
 		}
-		v.Start.Lineups[i], v.Start.Active = now, name
-		return nil
+		v.Start.Lineups[i], v.Start.Active, v.Start.Camera, v.Start.Weather = now, name, now.Camera, now.Weather
+		return v.Start.check()
 	})
 }
 
@@ -202,7 +212,7 @@ func (s *server) take(name string) error {
 	err := s.desk.change(func(v *settings) error {
 		i := slices.IndexFunc(v.Start.Lineups, func(l lineup) bool { return l.Name == name })
 		if i < 0 {
-			return errors.New("Diesen Aufbau gibt es nicht mehr.")
+			return errors.New("Diese Einstellung gibt es nicht mehr.")
 		}
 		l := v.Start.Lineups[i]
 		v.Start.Active, v.Start.Camera, v.Start.Weather = name, l.Camera, l.Weather

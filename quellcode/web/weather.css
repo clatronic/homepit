@@ -16,6 +16,16 @@ dl { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; }
 dl div { display: flex; gap: 8px; }
 dt { color: var(--soft); }
 dd { margin: 0; font-variant-numeric: tabular-nums; }
+#hours { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+#hours button { padding: 0 0 8px; overflow: hidden; font-weight: 600; }
+#hours button::before { content: ''; display: block; height: 26px; margin-bottom: 6px; background: var(--sky); }
+#hours small { display: block; min-height: 20px; color: var(--soft); font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.clock { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+.clock label { display: flex; align-items: center; gap: 8px; margin-left: 14px; color: var(--soft); }
+.clock input { font: inherit; color: var(--text); color-scheme: dark; min-height: 44px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.clock input:disabled { opacity: .45; }
+#timeNote { margin: 8px 0 0; color: var(--soft); font-size: 14px; }
+#timeNote.bad { color: var(--bad); }
 #hint { max-width: 1200px; margin: 0 auto 16px; }
 #hint:empty { display: none; }
 #hint.bad { padding: 12px 16px; border: 1px solid var(--bad); border-radius: 8px; background: #4a2229; }
@@ -42,4 +52,6 @@ footer { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 1
 #go { background: var(--pick); border-color: var(--pick); color: #06202e; font-weight: 600; }
 @media (max-width: 1000px) { #presets { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 760px) { #presets { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
-@media (max-width: 600px) { main { padding: 12px; } #tune fieldset { flex: 1 1 100%; } .seg button { flex: 1; padding: 8px 4px; } #ref { width: 100%; } #summary { flex-basis: 100%; } #live, #go { flex: 1; } }
+@media (max-width: 600px) { main { padding: 12px; } #tune fieldset { flex: 1 1 100%; } #hours { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; } .clock label { margin-left: 0; } .clock > * { flex: 1 1 40%; } .clock input { flex: 1; min-width: 0; } .seg button { flex: 1; padding: 8px 4px; } #ref { width: 100%; } #summary { flex-basis: 100%; } #live, #go { flex: 1; } }
+#detail.done { color: #6fe093; }
+#detail.bad { color: #ffb3ac; }

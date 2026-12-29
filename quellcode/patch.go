@@ -148,20 +148,23 @@ func applyIf(really bool, pkg string, want files) (bool, error) {
 	if !really {
 		return true, nil
 	}
-	write := func(files map[string][]byte) error {
-		for name, data := range files {
-			if err := writeFile(filepath.Join(pkg, filepath.FromSlash(name)), data); err != nil {
-				return err
-			}
+	var done []string
+	for name, data := range next {
+		if err = writeFile(filepath.Join(pkg, filepath.FromSlash(name)), data); err != nil {
+			break
 		}
-		return nil
+		done = append(done, name)
 	}
-	err = write(next)
 	if err == nil {
 		err = writeFile(layoutPath, newLayout)
 	}
 	if err != nil {
-		write(old) // layout.json still has the old sizes
+		// layout.json still has the old sizes, so every file goes back. One that is stuck must not keep the others from it.
+		for _, name := range done {
+			if e := writeFile(filepath.Join(pkg, filepath.FromSlash(name)), old[name]); e != nil {
+				err = errors.Join(err, fmt.Errorf("zurück zum Original: %w", e))
+			}
+		}
 		return false, err
 	}
 	return true, nil

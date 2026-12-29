@@ -41,6 +41,7 @@ func main() {
 	title := flag.String("lackierung", "", "intern")
 	table := flag.String("tisch", "", "intern")
 	sim2020 := flag.String("simulator", "", "nur zum Testen: Ordner mit Community und Official")
+	leave := flag.Bool("abmelden", false, "intern: Headtracking aus Windows austragen, beim Deinstallieren")
 	flag.Parse()
 	if exe, err := os.Executable(); err == nil && headCamera(exe) {
 		runHeadCamera(*film, *quiet)
@@ -59,6 +60,10 @@ func main() {
 		base = os.TempDir()
 	}
 	dir := filepath.Join(base, "FlyPadRemote")
+	if *leave {
+		forgetTrack(filepath.Join(dir, "trackir"))
+		return
+	}
 	os.MkdirAll(dir, 0o755)
 	name, _ := windows.UTF16PtrFromString("CockpitfensterLaeuft")
 	h, err := windows.CreateMutex(nil, false, name)
@@ -77,10 +82,10 @@ func main() {
 	if f, err := os.Create(filepath.Join(dir, "cockpitfenster.txt")); err == nil {
 		log.SetOutput(io.Writer(f))
 	}
-	closePages()
 
 	o := &overlay{dir: dir, plane: cockpit.Plain, press: map[string]func(*overlay){}, opt: loadOptions(dir), do: make(chan func(*overlay), 16)}
 	o.head.film = *film
+	defer tracker.quit()
 	sim := &simulator{base: *remote, dir: dir, news: func(f flight) { o.do <- func(o *overlay) { o.remote = f; o.board() } }}
 	o.paused, o.freeZoom = sim.paused, sim.freeZoom
 	o.press["wheel"] = func(*overlay) { sim.zoomBack() }
@@ -114,44 +119,74 @@ func main() {
 			o.fixed = append(o.fixed, d)
 		}
 	}
-	systray.Run(func() {
-		systray.SetIcon(trayIcon)
-		systray.SetTooltip("HomePit")
-		sliders := systray.AddMenuItem(in(menuSettings), "")
-		monitors := systray.AddMenuItem(in(menuScreens), "")
-		align := systray.AddMenuItem(in(menuAlign), "")
-		view := systray.AddMenuItem(in(menuView), "")
-		systray.AddSeparator()
-		on := systray.AddMenuItemCheckbox(in(menuFrames), "", o.opt.on("frames"))
-		rain := systray.AddMenuItemCheckbox(in(menuRain), "", false)
-		systray.AddSeparator()
-		end := systray.AddMenuItem(in(menuEnd), "")
+	ended := make(chan struct{}, 1)
+	run := systray.Run
+	if *quiet {
+		run = func(ready, _ func()) { ready(); <-ended }
+	}
+	o.press["end"] = func(*overlay) { // HomePit ends
+		if *quiet {
+			select {
+			case ended <- struct{}{}:
+			default:
+			}
+		}
+	}
+	run(func() {
+		// HomePit already has a symbol next to the clock when it starts this program. Two of them with different menus confuse.
+		var sliders, monitors *systray.MenuItem
+		ticks := func(*overlay) {}
+		if !*quiet {
+			systray.SetIcon(trayIcon)
+			systray.SetTooltip("HomePit")
+			sliders = systray.AddMenuItem(in(menuSettings), "")
+			monitors = systray.AddMenuItem(in(menuScreens), "")
+			align := systray.AddMenuItem(in(menuAlign), "")
+			view := systray.AddMenuItem(in(menuView), "")
+			systray.AddSeparator()
+			on := systray.AddMenuItemCheckbox(in(menuFrames), "", o.opt.on("frames"))
+			rain := systray.AddMenuItemCheckbox(in(menuRain), "", false)
+			systray.AddSeparator()
+			end := systray.AddMenuItem(in(menuEnd), "")
 
-		tick := func(m *systray.MenuItem, v bool) {
-			if v {
-				m.Check()
-			} else {
-				m.Uncheck()
-			}
-		}
-		o.named = func() { // after another language
-			for m, text := range map[*systray.MenuItem]string{sliders: menuSettings, monitors: menuScreens, align: menuAlign, view: menuView, on: menuFrames, rain: menuRain, end: menuEnd} {
-				m.SetTitle(in(text))
-			}
-		}
-		go func() { // the language may also be chosen in the rest of HomePit
-			for shown := language(dir, windowsLanguage()); ; {
-				time.Sleep(2 * time.Second)
-				if l := language(dir, windowsLanguage()); l != shown {
-					shown = l
-					o.named()
+			tick := func(m *systray.MenuItem, v bool) {
+				if v {
+					m.Check()
+				} else {
+					m.Uncheck()
 				}
 			}
-		}()
+			o.named = func() { // after another language
+				for m, text := range map[*systray.MenuItem]string{sliders: menuSettings, monitors: menuScreens, align: menuAlign, view: menuView, on: menuFrames, rain: menuRain, end: menuEnd} {
+					m.SetTitle(in(text))
+				}
+			}
+			go func() { // the language may also be chosen in the rest of HomePit
+				for shown := language(dir, windowsLanguage()); ; {
+					time.Sleep(2 * time.Second)
+					if l := language(dir, windowsLanguage()); l != shown {
+						shown = l
+						o.named()
+					}
+				}
+			}()
+			ticks = func(o *overlay) { tick(on, o.visible); tick(rain, o.rain > 0) }
+			each := func(m *systray.MenuItem, f func(*overlay)) {
+				go func() {
+					for range m.ClickedCh {
+						o.do <- f
+					}
+				}()
+			}
+			each(on, func(o *overlay) { o.toggleFrames() })
+			each(view, func(o *overlay) { o.turn(!o.sim.Outside) })
+			each(align, (*overlay).toggleAlign)
+			each(rain, func(o *overlay) { o.toggleRain() })
+			go func() { <-end.ClickedCh; systray.Quit() }()
+		}
 		saved, failed, tried := o.opt.copy(), o.opt.copy(), time.Time{}
 		o.changed = func(o *overlay) {
-			tick(on, o.visible)
-			tick(rain, o.rain > 0)
+			ticks(o)
 			if !reflect.DeepEqual(saved, o.opt) && o.rough.IsZero() { // not at every step of a slider
 				if time.Since(tried) < 30*time.Second && reflect.DeepEqual(failed, o.opt) { // saving waits for a locked file
 					return
@@ -165,18 +200,6 @@ func main() {
 				}
 			}
 		}
-		each := func(m *systray.MenuItem, f func(*overlay)) {
-			go func() {
-				for range m.ClickedCh {
-					o.do <- f
-				}
-			}()
-		}
-		each(on, func(o *overlay) { o.toggleFrames() })
-		each(view, func(o *overlay) { o.turn(!o.sim.Outside) })
-		each(align, (*overlay).toggleAlign)
-		each(rain, func(o *overlay) { o.toggleRain() })
-		go func() { <-end.ClickedCh; systray.Quit() }()
 		address, err := control(func(v wish) state {
 			back := make(chan state, 1)
 			o.do <- func(o *overlay) { back <- o.wish(v) }
@@ -198,29 +221,38 @@ func main() {
 		if err != nil {
 			cache = os.TempDir()
 		}
-		open := func(name string, w, h int) {
+		open := func(name, view string, w, h int) {
 			where, number := make(chan display, 1), make(chan int, 1)
 			o.do <- func(o *overlay) { o.page++; number <- o.page; where <- o.front() }
-			openPage(fmt.Sprintf("%s%s#%d", address, name, <-number), filepath.Join(cache, "FlyPadRemote"), <-where, w, h)
+			on, n := <-where, <-number
+			old := pages()
+			allowFront.Call(uintptr(^uint32(0))) // any program, here the browser
+			go comeForward(old)
+			if (flypad{*remote, dir}).menu(view, on) == nil { // the same menu as everywhere, with this page in it
+				return
+			}
+			openPage(fmt.Sprintf("%s%s#%d", address, name, n), filepath.Join(cache, "FlyPadRemote"), on, w, h)
 		}
-		show := func() { open("", 900, 860) }
-		o.setup = func() { open("aufbau", 860, 1000) }
+		show := func() { open("", "win", 900, 860) }
+		o.setup = func() { open("aufbau", "win-aufbau", 860, 1000) }
 		first := o.opt.Desk == nil
 		o.sliders = show
 		go o.run()
 		go sim.run()
 		go o.spot.run()
-		systray.SetOnTapped(func() { go show() })
-		go func() {
-			for range sliders.ClickedCh {
-				show()
-			}
-		}()
-		go func() {
-			for range monitors.ClickedCh {
-				o.setup()
-			}
-		}()
+		if !*quiet {
+			systray.SetOnTapped(func() { go show() })
+			go func() {
+				for range sliders.ClickedCh {
+					show()
+				}
+			}()
+			go func() {
+				for range monitors.ClickedCh {
+					o.setup()
+				}
+			}()
+		}
 		if *test != "" {
 			log.Print(address)
 		}

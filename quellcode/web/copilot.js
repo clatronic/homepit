@@ -453,12 +453,12 @@
     return `<ul>${rows}</ul>${current && list.length ? `<p class="intro" style="margin-top:20px">${list.map((m) => `<strong>${esc(m[0])}</strong> ${esc(m[1])}`).join('<br>')}</p>` : ''}`;
   }
   function toolsHtml() {
-    const voice = !settings.voice ? T`Stimme aus` : unlocked ? T`Stimme an` : T`Stimme einschalten`;
+    const voice = !settings.voice ? T`Stimme: aus` : unlocked ? T`Stimme: an` : T`Stimme einschalten`;
     return button('voice', voice, !settings.voice || !unlocked ? 'off' : '')
-      + button('headset', settings.headset ? T`Klang: wie im Headset` : T`Klang: klar`)
+      + button('headset', settings.headset ? T`Stimmklang: wie im Headset` : T`Stimmklang: klar`)
       + button('status', T`Was passiert gerade?`)
       + button('explain', settings.explain ? T`Erklärungen: an` : T`Erklärungen: aus`)
-      + (LANG === 'en' ? '' : button('lang', german() ? T`Checklisten: deutsch` : T`Checklisten: englisch`));
+      + (LANG === 'en' ? '' : button('lang', german() ? T`Checklisten-Sprache: Deutsch` : T`Checklisten-Sprache: Englisch`));
   }
   let said = '';
   function render() {

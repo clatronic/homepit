@@ -129,27 +129,23 @@ func (s *server) start(w http.ResponseWriter, r *http.Request) {
 		case "save":
 			before := s.snapshot(false)
 			// What is not known right now stays as it was saved before.
-			err = s.desk.change(func(v *settings) error {
-				next := v.Start
-				if m.Camera != "" {
-					next.Camera = m.Camera
-				}
-				if m.Weather != nil {
-					next.Weather = m.Weather
-				}
-				if err := next.check(); err != nil {
-					return err
-				}
-				if m.Name != "" {
-					if err := next.room(lineupName(m.Name)); err != nil {
+			if m.Name != "" {
+				err = s.keep(m.Name, m.Device, m.Camera, m.Weather)
+			} else {
+				err = s.desk.change(func(v *settings) error {
+					next := v.Start
+					if m.Camera != "" {
+						next.Camera = m.Camera
+					}
+					if m.Weather != nil {
+						next.Weather = m.Weather
+					}
+					if err := next.check(); err != nil {
 						return err
 					}
-				}
-				v.Start = next
-				return nil
-			})
-			if err == nil && m.Name != "" {
-				err = s.keep(m.Name, m.Device)
+					v.Start = next
+					return nil
+				})
 			}
 			if err == nil {
 				s.note(before)

@@ -26,6 +26,20 @@ func autostartFile() string {
 	return filepath.Join(dir, "FlyPadRemote", "autostart")
 }
 
+func desktopFile() string { return filepath.Join(filepath.Dir(autostartFile()), "desktop") }
+
+func canDesktop() bool { return true }
+
+func onDesktop() bool { _, err := os.Stat(desktopFile()); return err == nil }
+
+func setDesktop(on bool) error {
+	if on {
+		return os.WriteFile(desktopFile(), nil, 0o600)
+	}
+	os.Remove(desktopFile())
+	return nil
+}
+
 func autostart() bool { _, err := os.Stat(autostartFile()); return err == nil }
 
 func setAutostart(on bool) error {
@@ -49,8 +63,8 @@ func ask(text string) bool {
 	fmt.Println("Frage:", text)
 	return os.Getenv("FLYPAD_ANSWER") == "ja"
 }
-func startLog(dir string)                                         {}
-func wait(_, _, _ func(), quit chan struct{}, _, _ func() string) { <-quit }
+func startLog(dir string)                                                   {}
+func wait(_, _, _ func(), quit chan struct{}, _, _ func() string, _ func()) { <-quit }
 
 func systemVersion() string { return "" }
 

@@ -77,6 +77,16 @@ func newCoach(dir string) *coach {
 	return c
 }
 
+// drop ends the streams of all pages. Those that may still come in open them again by themselves.
+func (c *coach) drop() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	for page := range c.pages {
+		delete(c.pages, page)
+		close(page)
+	}
+}
+
 // tell sends one event to every page. The caller holds the lock.
 func (c *coach) tell(m msg) {
 	data, _ := json.Marshal(m)

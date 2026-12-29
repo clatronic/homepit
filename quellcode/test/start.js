@@ -81,12 +81,12 @@ const env = { ...process.env, XDG_CONFIG_HOME: path.join(home, 'cfg'), APPDATA: 
     const has = (sel, t, p = page) => p.waitForFunction(([s, x]) => document.querySelector(s).textContent.includes(x), [sel, t]);
     const state = (id) => `[data-id=${id}] .state`;
     await has('#hint', 'Warte auf den Simulator');
-    await has('[data-id=camera] .value', 'Noch nichts gemerkt');
+    await has('[data-id=camera] .value', 'Noch nichts gespeichert');
     assert(await page.isDisabled('#go'));
 
     // first flight: nothing saved, so nothing happens. The pilot sets up view and weather and keeps them.
     load({ GAMESTATE: 'ingame' });
-    await has('#hint', 'tippe unten auf „Merken“');
+    await has('#hint', 'tippe unten auf „Speichern“');
     await sleep(4500);
     assert.deepEqual(log, []);
     await open(shell, 'Blick');
@@ -102,11 +102,11 @@ const env = { ...process.env, XDG_CONFIG_HOME: path.join(home, 'cfg'), APPDATA: 
     await wx.click('[data-id=cross]');
     await wx.click('#go');
     await has('#hint', 'Zuletzt eingestellt: Seitenwind üben', wx);
-    await open(shell, 'Vorbereiten');
+    await open(shell, 'Gespeichert');
     await has('#nowText', 'Jetzt: Cockpit über alle Monitore, Mitte · Seitenwind üben, normal');
     await page.click('#save');
     await has('#hint', 'Gemerkt.');
-    await has('#list', 'Mein Aufbau');
+    await has('#list', 'Mein Cockpit');
     await has('[data-id=weather] .value', 'Seitenwind üben, normal');
     await page.click('#auto');
     await page.waitForFunction(() => document.getElementById('auto').checked && !document.getElementById('auto').disabled);

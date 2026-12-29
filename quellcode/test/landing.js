@@ -151,7 +151,7 @@ assert.match(COACH.answer('Wie war meine Landung?', {}, {}), /noch keine Landung
     }
 
     // the instructor knows it, too
-    await open(shell, 'Lehrer');
+    await open(shell, 'Fluglehrer');
     const coach = await frameOf(shell, 'coach');
     await coach.click('#chips button:text-is("Wie war meine Landung?")');
     await has('#log', 'Saubere Landung', coach);

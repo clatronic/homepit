@@ -32,14 +32,34 @@ VIAddVersionKey "LegalCopyright" "GPL-3.0"
 !define MUI_WELCOMEPAGE_TEXT "$(Welcome)$\r$\n$\r$\n$(Before)$\r$\n$\r$\n$(Firewall)"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\flypad-remote.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "$(Run)"
+!define MUI_FINISHPAGE_SHOWREADME ""
+!define MUI_FINISHPAGE_SHOWREADME_NOTCHECKED
+!define MUI_FINISHPAGE_SHOWREADME_TEXT "$(Desktop)"
+!define MUI_FINISHPAGE_SHOWREADME_FUNCTION LinkDesktop
 !define MUI_FINISHPAGE_TEXT "$(Finish)$\r$\n$\r$\n$(Later)"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
+!define MUI_PAGE_CUSTOMFUNCTION_SHOW ShowDesktop
+!define MUI_PAGE_CUSTOMFUNCTION_LEAVE LeaveDesktop
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !include "worte.nsh" ; the texts in all languages, made by build.sh
+
+; The box for the desktop shows how it is now, and unticking it takes the link away.
+Function ShowDesktop
+  IfFileExists "$DESKTOP\HomePit.lnk" 0 +2
+    SendMessage $mui.FinishPage.ShowReadme ${BM_SETCHECK} ${BST_CHECKED} 0
+FunctionEnd
+Function LinkDesktop
+  CreateShortcut "$DESKTOP\HomePit.lnk" "$INSTDIR\flypad-remote.exe"
+FunctionEnd
+Function LeaveDesktop
+  SendMessage $mui.FinishPage.ShowReadme ${BM_GETCHECK} 0 0 $0
+  IntCmp $0 ${BST_CHECKED} +2
+    Delete "$DESKTOP\HomePit.lnk"
+FunctionEnd
 
 !macro StopRunning
   !define OLDER older${__COUNTER__} ; used more than once in a section
@@ -56,15 +76,26 @@ VIAddVersionKey "LegalCopyright" "GPL-3.0"
   Sleep 700
 !macroend
 
+; The folder can be one the pilot already had, so only a folder with our own source goes.
+!macro DropSource
+  !define FOREIGN foreign${__COUNTER__}
+  IfFileExists "$INSTDIR\quellcode\patch.go" 0 ${FOREIGN}
+  IfFileExists "$INSTDIR\quellcode\simlink.go" 0 ${FOREIGN}
+    RMDir /r "$INSTDIR\quellcode"
+  ${FOREIGN}:
+  !undef FOREIGN
+!macroend
+
 Section
   !insertmacro StopRunning
   SetOutPath "$INSTDIR"
-  RMDir /r "$INSTDIR\quellcode" ; older versions brought it along, now it is a file of its own
+  !insertmacro DropSource ; older versions brought it along, now it is a file of its own
   File "..\..\flypad-remote.exe"
   File "..\..\Cockpitfenster.exe"
   File "..\..\LIESMICH.md"
   File "..\..\LICENSE"
   File "..\cockpitfenster\kopf\LICENSE-YuNet.txt"
+  Delete "$INSTDIR\LICENSE-opentrack.txt" ; 0.42 and 0.43 brought it along
   File "..\..\LIZENZEN-DRITTER.txt"
   Delete "$SMPROGRAMS\flyPad Remote.lnk" ; its name until 0.35
   CreateShortcut "$SMPROGRAMS\HomePit.lnk" "$INSTDIR\flypad-remote.exe"
@@ -108,14 +139,19 @@ Section "Uninstall"
       MessageBox MB_ICONEXCLAMATION|MB_OK "$(Left)" /SD IDOK
   original:
   !insertmacro StopRunning
+  ; Headtracking has told Windows where the simulator finds it.
+  nsExec::Exec '"$INSTDIR\Cockpitfenster.exe" -abmelden'
+  Pop $0
   DeleteRegValue HKCU "${RUN}" "FlyPadRemote"
   Delete "$SMPROGRAMS\HomePit.lnk"
-  RMDir /r "$INSTDIR\quellcode"
+  Delete "$DESKTOP\HomePit.lnk"
+  !insertmacro DropSource
   Delete "$INSTDIR\flypad-remote.exe"
   Delete "$INSTDIR\Cockpitfenster.exe"
   Delete "$INSTDIR\LIESMICH.md"
   Delete "$INSTDIR\LICENSE"
   Delete "$INSTDIR\LICENSE-YuNet.txt"
+  Delete "$INSTDIR\LICENSE-opentrack.txt"
   Delete "$INSTDIR\LIZENZEN-DRITTER.txt"
   Delete "$INSTDIR\Entfernen.exe"
   RMDir "$INSTDIR"

@@ -41,7 +41,7 @@
   let asked = 0;
 
   const parts = {};
-  for (const [id, name] of [['camera', T`Blick`], ['weather', T`Wetter`], ['monitors', T`Monitore`], ['windows', T`Fenster am PC`], ['pages', T`Tablet und Handy`]]) {
+  for (const [id, name] of [['camera', T`Ansicht`], ['weather', T`Wetter`], ['monitors', T`Monitore`], ['windows', T`Fenster am PC`], ['pages', T`Tablet und Handy`]]) {
     const box = document.createElement('div');
     box.className = 'part';
     box.dataset.id = id;
@@ -106,21 +106,21 @@
     parts.camera.box.classList.toggle('mid', seat === 'mid');
     parts.camera.box.classList.toggle('flip', part === 'right');
     const active = saved.Lineups.find((l) => l.Name === saved.Active);
-    const look = active && active.HasLook && (active.Look || T`Blick gemerkt`); // the text is missing in another language
-    card('camera', look && On.camera ? look : saved.Camera ? viewName(saved.Camera) : T`Noch nichts gemerkt`, `<svg viewBox="0 0 210 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PICTURE[view] || PICTURE.cockpit}</svg>`,
-      On.camera, !!(saved.Camera || look), saved.Camera || look ? outcome('camera') : [T`Wähle ihn auf der Seite „Blick“ und tippe unten auf „Merken“.`, '']);
-    card('weather', saved.Weather ? weatherName(saved.Weather) : T`Noch nichts gemerkt`, weatherPicture(saved.Weather),
-      On.weather, !!saved.Weather, saved.Weather ? outcome('weather') : [T`Stell es auf der Seite „Wetter“ ein und tippe unten auf „Merken“.`, '']);
+    const look = active && active.HasLook && (active.Look || T`Ansicht gespeichert`); // the text is missing in another language
+    card('camera', look && On.camera ? look : saved.Camera ? viewName(saved.Camera) : T`Noch nichts gespeichert`, `<svg viewBox="0 0 210 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PICTURE[view] || PICTURE.cockpit}</svg>`,
+      On.camera, !!(saved.Camera || look), saved.Camera || look ? outcome('camera') : [T`Wähle sie unter „Blick“ und tippe unten auf „Speichern“.`, '']);
+    card('weather', saved.Weather ? weatherName(saved.Weather) : T`Noch nichts gespeichert`, weatherPicture(saved.Weather),
+      On.weather, !!saved.Weather, saved.Weather ? outcome('weather') : [T`Stell es auf der Seite „Wetter“ ein und tippe unten auf „Speichern“.`, '']);
     const ready = saved.Monitors === 'ok';
     card('monitors', saved.Monitors ? (saved.Setup === 'Cockpitfenster' ? '' : said(saved.Setup)) : T`Noch nicht eingerichtet`, MONITORS, On.monitors, !!saved.Monitors,
-      !saved.Monitors ? [T`Richte sie auf der Seite „Blick“ unter „Monitore“ ein.`, ''] : ready ? [T`Im Simulator eingerichtet`, 'ok']
+      !saved.Monitors ? [T`Richte sie unter „Einrichten“, „Monitore“ ein.`, ''] : ready ? [T`Im Simulator eingerichtet`, 'ok']
         : saved.Running ? [T`Passt nicht mehr. Beende den Simulator und tippe dann hier auf den großen Knopf.`, 'bad'] : [T`Wird vor dem Start des Simulators eingerichtet`, '']);
     card('windows', saved.Windows ? `${saved.Windows} ${saved.Windows === 1 ? T`Ansicht` : T`Ansichten`}` : T`Noch keine Fenster`, WINDOWS, On.windows, saved.Windows > 0,
       saved.Windows ? [T`Geschlossene gehen wieder auf`, ''] : [T`Leg sie am PC in den Einstellungen von HomePit an.`, '']);
 
     const pages = active ? active.Devices || [] : [];
-    card('pages', pages.length ? pages.map(pageName).join(', ') : T`Noch nichts gemerkt`, TABLET, On.pages, pages.length > 0,
-      pages.length ? [T`Jedes Gerät öffnet wieder seine Seite`, ''] : [T`Öffne auf jedem Gerät die Seite, die dort stehen soll, und tippe hier unten auf „Merken“.`, '']);
+    card('pages', pages.length ? pages.map(pageName).join(', ') : T`Noch nichts gespeichert`, TABLET, On.pages, pages.length > 0,
+      pages.length ? [T`Jedes Gerät öffnet wieder seine Seite`, ''] : [T`Öffne auf jedem Gerät die Seite, die dort stehen soll, und tippe hier unten auf „Speichern“.`, '']);
     drawLineups(active);
 
     const plan = (saved.Camera && On.camera) || (saved.Weather && On.weather);
@@ -128,13 +128,16 @@
     const windows = saved.Windows > 0 && On.windows;
     const working = busy || tapped || (online && run && run.state === 'busy');
     $('go').disabled = working || !(prepare || active || (online && (plan || windows)));
-    $('goText').textContent = working ? T`Moment …` : prepare ? T`Monitore vorbereiten` : T`Cockpit einrichten`;
+    $('goText').textContent = working ? T`Moment …` : prepare ? T`Monitore vorbereiten` : active ? T`„${active.Name}“ anwenden` : T`Jetzt anwenden`;
     $('auto').checked = saved.Auto;
     $('auto').disabled = busy;
 
     const camera = online ? currentCamera() : null;
     const w = online ? currentWeather() : null;
-    $('save').disabled = busy;
+    nameSays();
+    $('renew').hidden = !active;
+    $('renew').disabled = busy;
+    $('renew').textContent = active ? T`„${active.Name}“ mit dem jetzigen Stand überschreiben` : '';
     $('undo').hidden = !saved.Undo;
     $('undo').disabled = busy;
     const now = [camera && (saved.Look || viewName(camera)), w && weatherName(w)].filter(Boolean).join(' · ');
@@ -144,15 +147,13 @@
   }
 
   let drawn = '';
-  let typed = false; // the name is the pilot's until it is saved
+  let kept = ''; // the name just saved, said next to the button until the pilot types again
   function drawLineups(active) {
     $('lineups').hidden = !saved.Lineups.length;
     $('what').textContent = active ? T`Das gehört zu „${active.Name}“` : T`Das wird eingestellt`;
     const key = JSON.stringify([saved.Lineups, saved.Active, busy, tapped]);
     if (key === drawn) return;
     drawn = key;
-    if (!typed && document.activeElement !== $('name')) $('name').value = active ? active.Name : '';
-    nameSays();
     $('list').textContent = '';
     for (const l of saved.Lineups) {
       const box = document.createElement('div');
@@ -175,9 +176,11 @@
   }
   function nameSays() {
     const name = $('name').value.trim().toLowerCase();
-    $('over').textContent = saved && saved.Lineups.some((l) => l.Name.toLowerCase() === name) ? T`Ersetzt den alten Stand unter diesem Namen.` : T`Mit einem anderen Namen legst du einen weiteren Aufbau an.`;
+    const some = saved && saved.Lineups.length > 0;
+    $('save').disabled = busy || (some && !name); // only the first one gets a name by itself
+    $('over').textContent = kept ? T`„${kept}“ ist gespeichert.` : !name ? (some ? T`Gib einen neuen Namen ein, dann kommt eine weitere dazu.` : '') : saved && saved.Lineups.some((l) => l.Name.toLowerCase() === name) ? T`Ersetzt den alten Stand unter diesem Namen.` : '';
   }
-  $('name').oninput = () => { typed = true; nameSays(); };
+  $('name').oninput = () => { kept = ''; nameSays(); };
   $('undo').onclick = () => ask({ Do: 'undo', Device: device });
 
   function fade() { // good news makes room for the state again
@@ -195,8 +198,8 @@
       text = saved && saved.Auto && !nothing ? T`Lade einen Flug. Sobald du im Cockpit sitzt, stellt sich alles von selbst ein.` : T`Warte auf den Simulator. Lade einen Flug mit dem FlyByWire A32NX.`;
       if (saved && !saved.Running && saved.Monitors === 'ok') text = T`Die Monitore sind bereit. ${text}`;
     }
-    else if (nothing) text = T`Stell Blick und Wetter so ein, wie du sie magst, und tippe unten auf „Merken“.`;
-    else if (tapped || (run && run.state === 'busy')) text = T`Richte das Cockpit ein …`;
+    else if (nothing) text = T`Stell Blick und Wetter so ein, wie du sie magst, und tippe unten auf „Speichern“.`;
+    else if (tapped || (run && run.state === 'busy')) text = T`Stelle alles ein …`;
     else if (run && run.state === 'done') {
       bad = ['camera', 'weather'].some((k) => run[k] && !/^(ok|ramp|replaced)$/.test(run[k]));
       text = bad ? T`Nicht alles hat geklappt. Was fehlt, steht unten.` : run.auto ? T`Neuer Flug: Dein Cockpit ist eingerichtet.` : T`Dein Cockpit ist eingerichtet.`;
@@ -228,12 +231,21 @@
   $('keep').onsubmit = (e) => {
     e.preventDefault();
     $('name').blur();
-    ask({ Do: 'save', Name: $('name').value.trim() || T`Mein Aufbau`, Device: device, Camera: currentCamera() || '', Weather: currentWeather() }).then((next) => { if (next && !next.Bad) { typed = false; drawn = ''; render(); } });
+    keep($('name').value.trim() || T`Mein Cockpit`);
   };
+  function keep(name) {
+    ask({ Do: 'save', Name: name, Device: device, Camera: currentCamera() || '', Weather: currentWeather() }).then((next) => {
+      if (!next || next.Bad) return;
+      kept = name;
+      $('name').value = '';
+      render();
+    });
+  }
+  $('renew').onclick = () => keep(saved.Active);
   const device = localStorage.getItem('homepit-device') || '';
   $('go').onclick = () => go(saved.Lineups.find((l) => l.Name === saved.Active));
   async function go(lineup) {
-    if (lineup) typed = false;
+    kept = '';
     if (lineup) saved = { ...saved, Camera: lineup.Camera, Weather: lineup.Weather };
     const waits = online && ((saved.Camera && saved.On.camera) || (saved.Weather && saved.On.weather));
     const before = run;

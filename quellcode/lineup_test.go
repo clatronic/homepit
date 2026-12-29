@@ -37,11 +37,11 @@ func TestLineupWindows(t *testing.T) {
 	set(func(v *settings) {
 		v.Windows, v.NextID = []*window{{ID: 1, View: "pfd"}, {ID: 2, View: "nd"}}, 2
 	})
-	if err := s.keep("  Zu   zweit ", ""); err != nil {
+	if err := s.keep("  Zu   zweit ", "", "", nil); err != nil {
 		t.Fatal(err)
 	}
 	set(func(v *settings) { v.Windows = v.Windows[:1] })
-	if err := s.keep("Allein", ""); err != nil {
+	if err := s.keep("Allein", "", "", nil); err != nil {
 		t.Fatal(err)
 	}
 	set(func(v *settings) { v.Windows, v.NextID = append(v.Windows, &window{ID: 3, View: "map"}), 3 })
@@ -80,21 +80,21 @@ func TestLineupKeeps(t *testing.T) {
 		v.Start.Lineups = []lineup{{Name: "A", Devices: []device{{ID: "tablet-1", Kind: "tablet", View: "map"}}}}
 		return nil
 	})
-	if err := s.keep("A", ""); err != nil {
+	if err := s.keep("A", "", "", nil); err != nil {
 		t.Fatal(err)
 	}
 	if d := s.desk.get().Start.Lineups[0].Devices; len(d) != 1 || d[0].View != "map" {
 		t.Fatalf("devices %v", d)
 	}
 	for i := range 7 {
-		if err := s.keep(fmt.Sprint("N", i), ""); err != nil {
+		if err := s.keep(fmt.Sprint("N", i), "", "", nil); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if s.keep("zu viel", "") == nil {
+	if s.keep("zu viel", "", "", nil) == nil {
 		t.Fatal("more than eight")
 	}
-	if err := s.keep("N3", ""); err != nil {
+	if err := s.keep("N3", "", "", nil); err != nil {
 		t.Fatal("saving again must work: ", err)
 	}
 }

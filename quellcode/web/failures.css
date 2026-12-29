@@ -37,3 +37,9 @@ button:disabled { opacity: .45; cursor: default; }
 .item.planned { border-color: var(--wait); }
 .item.planned small { color: var(--wait); }
 @media (max-width: 600px) { #count { flex-basis: 100%; } #go { flex: 1; } }
+summary { cursor: pointer; padding: 8px 0; }
+summary h2 { display: inline; }
+summary small { display: block; color: var(--soft); font-size: 15px; }
+#fix { border-color: var(--pick); color: var(--pick); font-weight: 600; }
+details .head { margin-top: 8px; }
+#search { flex: 1 1 240px; max-width: 420px; }

@@ -103,6 +103,30 @@ details[open] summary { margin-bottom: 8px; }
 .tip button { margin-top: 8px; }
 .c { fill: #7fd5ff; } .l { fill: #7fd5ff; opacity: .14; } .h { fill: #e8c39e; }
 .hot { margin-top: 2px; }
+@media (pointer: coarse) { .feature .hot { display: none; } } /* keys are of no use on a tablet */
+@media (max-width: 480px) { #tabs button { font-size: 14px; padding: 8px 3px; } }
+#track section > .feature:first-child { padding: 0; }
+#track .step.done { align-items: center; }
+#track .step:last-child { padding-bottom: 0; }
+.nudge { display: grid; grid-template-columns: 1fr 56px 56px; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.nudge output { display: block; }
+#track kbd { white-space: normal; }
+.key kbd { white-space: normal; }
+.nudge button { padding: 0; font-size: 20px; }
+#project { color: #7fd5ff; }
+#apps { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+#apps div { display: grid; grid-template-columns: 72px 1fr; gap: 12px; margin-top: 6px; }
+#apps small { display: block; }
+#apps p { margin: 8px 0 0; font-size: 14px; }
+#fits.now, #rest { padding: 10px 12px; border: 1px solid var(--pick); border-radius: 8px; color: var(--text); }
+#rest button { display: block; width: 100%; margin-top: 10px; }
+#scene { display: block; width: 100%; border-radius: 8px; background: #101622; }
+#scene text { fill: var(--soft); font-size: 14px; }
+#scene .c { fill: #7388ad; }
+#scene .l { fill: var(--pick); opacity: .3; }
+#turned { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin: 10px 0 0; }
+#turned b { color: var(--text); font-variant-numeric: tabular-nums; }
+#turned .view b { color: var(--pick); }
 #deck { display: block; width: 100%; max-width: 440px; margin: 0 auto 10px; }
 #deck .hull { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
 #deck .pane { fill: none; stroke: var(--soft); stroke-width: 4; stroke-linecap: round; }
@@ -116,7 +140,7 @@ details[open] summary { margin-bottom: 8px; }
 <header><h1>HomePit</h1><p id="link"></p><select id="lang" aria-label="Sprache"></select><button class="plain" id="out"></button></header>
 <p id="gone" role="alert" hidden>Das Programm antwortet nicht. Starte HomePit am PC neu.</p>
 <p id="other" role="alert" hidden>Es sind andere Monitore angeschlossen als beim Einrichten. Öffne „Monitore“ und richte sie neu ein.</p>
-<div class="seg" id="tabs" role="tablist"><button role="tab" value="look">Blick</button><button role="tab" value="sheet">Funktionen</button><button role="tab" value="desk">Monitore</button><button role="tab" value="help">Hilfe</button></div>
+<div class="seg" id="tabs" role="tablist"><button role="tab" value="look">Blick</button><button role="tab" value="sheet">Effekte</button><button role="tab" value="track">Headtracking</button><button role="tab" value="desk">Monitore</button><button role="tab" value="help">Hilfe</button></div>
 <div id="sheet">
 <section id="where">
 <div class="seg place" role="group" aria-label="Monitor"><button value="">Alle</button><button value="links2" hidden>Ganz links</button><button value="links">Links</button><button value="mitte">Mitte</button><button value="rechts">Rechts</button><button value="rechts2" hidden>Ganz rechts</button></div>
@@ -169,6 +193,54 @@ details[open] summary { margin-bottom: 8px; }
 <div class="row"><button class="plain" id="reset"></button><button class="plain" id="again">Alles zurücksetzen</button></div></details>
 </section>
 </div>
+<div id="track" class="narrow">
+<section>
+<div class="feature"><label class="top"><div><b>Headtracking</b><small>Dreh den Kopf, und der Blick im Cockpit vom Simulator dreht sich mit. Für eine Person.</small><small class="hot"><kbd id="trackKey"></kbd></small></div><input type="checkbox" role="switch" id="trackOn"></label></div>
+<p id="rest"><span>Headtracking geht nur im „Cockpit“ und macht deshalb gerade Pause.</span><button class="plain" type="button">Zum Cockpit wechseln</button></p>
+</section>
+<div id="tracking">
+<section id="fetch">
+<h2 style="margin-top:0">Es fehlt noch eine Datei</h2>
+<p style="margin:0">Sie verbindet Headtracking mit dem Simulator und gehört zum freien Programm opentrack. HomePit holt sie einmal für dich.</p>
+<div class="row"><button class="plain" type="button" id="opentrack" style="grid-column:1/3"></button></div>
+<p id="fetchFault" role="status"></p>
+<p style="margin:10px 0 0"><small style="display:block">Geladen wird nur NPClient64.dll (20 KB) von github.com/opentrack, der Seite des Projekts. HomePit prüft, ob es genau die richtige Datei ist.</small></p>
+<p style="margin:8px 0 0"><small style="display:block">Die Datei meldet sich beim Simulator wie ein TrackIR. Das ist ein Kaufprodukt einer anderen Firma. HomePit gehört nicht dazu.</small></p>
+<p style="margin:8px 0 0"><a id="project" href="https://github.com/opentrack/opentrack" target="_blank" rel="noreferrer">Das Projekt opentrack ansehen</a></p>
+</section>
+<section>
+<h2 style="margin-top:0">Was sieht deinen Kopf?</h2>
+<div class="seg" id="eye" role="group" aria-label="Was sieht deinen Kopf?"><button type="button" value="1">Handy</button><button type="button" value="2">Webcam</button></div>
+<div id="apps"><b>Die App fürs Handy</b>
+<div><span>iPhone</span><small>Im App Store ist die App noch nicht.</small></div>
+<div><span>Android</span><small>Die App ist noch in Arbeit.</small></div>
+<p>Am genauesten sind Handys, die Tiefe messen, zum Beispiel iPhones mit Face ID. Ohne Tiefenmessung arbeitet das Handy wie eine normale Webcam.</p></div>
+<div class="steps" id="trackSteps"></div>
+</section>
+<section>
+<h2 style="margin-top:0">So folgt der Blick</h2>
+<svg id="scene" viewBox="0 0 480 190" aria-hidden="true"></svg>
+<p id="turned"><span>Dein Kopf: <b></b></span><span class="view">Blick im Cockpit: <b></b></span></p>
+<div class="row"><button class="plain" type="button" id="centre" style="grid-column:1/3">Mitte setzen</button></div>
+<p style="margin-top:8px"><small style="display:block">Schau geradeaus auf den mittleren Monitor und drücke dann. Das ist ab jetzt dein Blick nach vorn. In der App auf dem Handy geht es auch, dort hast du 3 oder 6 Sekunden Zeit zum Hinsetzen.</small><kbd id="centreKey"></kbd></p>
+</section>
+<section>
+<h2 style="margin-top:0">Wo sitzt du im Cockpit?</h2>
+<p style="margin:0 0 10px">Rück deinen Platz zurecht, bis der Blick passt. HomePit merkt ihn sich.</p>
+<div id="sit"></div>
+<p style="margin-top:10px"><kbd id="sitKey"></kbd></p>
+<div class="row"><button class="plain" type="button" id="stand" style="grid-column:1/3">Platz zurücksetzen</button></div>
+</section>
+<section>
+<h2 style="margin-top:0">Einstellen</h2>
+<label style="margin-top:0"><span>Wie weit dreht sich der Blick?<output id="farOut"></output></span><input type="range" id="far" min="50" max="150" step="5"><small><span>weniger</span><span>weiter</span></small></label>
+<p style="margin:4px 0 0"><small style="display:block">Der Blick dreht sich weiter als dein Kopf. So siehst du zur Seite und hast die Monitore trotzdem im Auge.</small></p>
+<label><span>Wie ruhig ist das Bild?<output id="calmOut"></output></span><input type="range" id="calm" min="50" max="200" step="10"><small><span>folgt schneller</span><span>ruhiger</span></small></label>
+<div class="feature" style="margin-top:12px;border-top:1px solid var(--line)"><label class="top"><div><b>Vorbeugen</b><small>Beug dich vor, und du kommst den Instrumenten näher.</small></div><input type="checkbox" role="switch" id="lean"></label></div>
+<div class="row" style="margin-top:0"><button class="plain" type="button" id="usual" style="grid-column:1/3">Empfohlene Werte</button></div>
+</section>
+</div>
+</div>
 <div id="desk" class="narrow">
 <section>
 <h2 style="margin-top:0">Monitore</h2>
@@ -192,7 +264,7 @@ details[open] summary { margin-bottom: 8px; }
 </div>
 <div id="help" class="narrow">
 <section><details open><summary>Erster Start, Schritt für Schritt</summary><div class="steps"></div></details></section>
-<section><details><summary>Umschalter: Tasten am PC</summary>
+<section><details id="allKeys"><summary>Tasten am PC</summary>
 <p style="margin-top:0">Halte Strg und Alt gedrückt und tippe dann den Buchstaben. Das geht auch mitten im Flug, ohne dieses Menü.</p>
 <div id="keys"></div>
 <p>Alles davon findest du auch hier im Menü. Am Tablet oder Handy brauchst du die Tasten nicht.</p></details></section>
@@ -205,6 +277,7 @@ details[open] summary { margin-bottom: 8px; }
 'use strict';
 words(document.documentElement);
 if (window.parent !== window) window.parent.postMessage({ flypad: 'online' }, location.origin); // inside flyPad Remote
+const inside = window.parent !== window; // the bar of HomePit then leads to each part, so this page needs no tabs of its own
 const $ = (id) => document.getElementById(id);
 const SLIDERS = [['Near', T`Abstand`, 'cm', T`weiter weg`, T`näher dran`], ['High', T`Höhe`, 'cm', T`tiefer`, T`höher`], ['Side', T`Seite`, 'cm', T`nach links`, T`nach rechts`], ['Turn', T`Blickrichtung`, '°', T`nach links`, T`nach rechts`], ['Light', T`Helligkeit`, '%', T`dunkler`, T`heller`]];
 let state, place = '', busy = false, next = null, held = 0;
@@ -236,11 +309,11 @@ function show() {
     drawFeatures();
   const sim = state.Sim;
   $('link').textContent = !sim.Linked ? T`HomePit startet noch.` : !sim.Sim ? T`Warte auf den Simulator.` : [viewNow() ? nameOf(viewNow()) : T`Kabinenfenster`, sim.Rain && T`Regen`].filter(Boolean).join(', ');
-  $('out').hidden = !sim.Sim || !$('look').hidden; // it has them all
+  $('out').hidden = !sim.Sim || $('sheet').hidden; // only the effects need another view to be seen
   $('out').textContent = T`Wechseln zu „${nameOf(viewNow() === state.Choice.view ? USUAL : state.Choice.view)}“`;
   $('other').hidden = !state.Missing;
   $('setup').hash = $('plan').hash = $('beam').hash = location.hash;
-  drawChair(); drawHelp();
+  drawChair(); drawHelp(); drawTrack();
 }
 const rows = {};
 const NAMES = { links2: T`ganz links`, links: T`links`, mitte: T`in der Mitte`, rechts: T`rechts`, rechts2: T`ganz rechts` };
@@ -254,8 +327,9 @@ function drawFeatures() {
   const many = Object.values(state.Own).some(o => o.Choice || o.Level);
   $('whom').textContent = place ? T`Gilt nur für den Monitor ${NAMES[place]}. Was du hier nicht änderst, bleibt wie bei allen.` : T`Gilt für alle Monitore. Wähle einen Monitor, um ihn anders einzustellen.`;
   const kind = kindOf(state.Choice.view), inside = kindOf(viewNow()) === COCKPIT;
-  $('fits').textContent = inside ? T`Im Cockpit zeigt der Simulator Fenster und Wetter selbst. Was du hier einstellst, siehst du bei „Nur die Landschaft“ und „Landschaft mit Fensterrahmen“.` : T`Unter „Blick“ ist „Nur die Landschaft“ gewählt. Einstellungen für die Fensterrahmen erscheinen hier, sobald du dort „Landschaft mit Fensterrahmen“ wählst.`;
+  $('fits').textContent = inside ? T`Das wirkt gerade nicht, denn du siehst das Cockpit vom Simulator. Zu sehen sind die Effekte bei „Nur die Landschaft“ und „Landschaft mit Fensterrahmen“.` : T`Unter „Blick“ ist „Nur die Landschaft“ gewählt. Einstellungen für die Fensterrahmen erscheinen hier, sobald du dort „Landschaft mit Fensterrahmen“ wählst.`;
   $('fits').hidden = kind === FRAMES && !inside;
+  $('fits').classList.toggle('now', inside);
   $('same').hidden = place ? !state.Own[place] : !many;
   $('same').textContent = place ? T`Wieder wie alle Monitore einstellen` : T`Alle Monitore gleich einstellen`;
   for (const f of state.Features) {
@@ -306,7 +380,7 @@ function drawFeatures() {
     r.below.hidden = !mode || !!place && !full;
     if (r.seg) for (const b of r.seg.children) b.setAttribute('aria-pressed', Number(b.value) === mode);
     if (r.laptop) r.laptop.hidden = mode !== 1;
-    if (r.level) { r.level.value = level; r.out.textContent = `${count(level)} ${f.Level.Unit}`; }
+    if (r.level) { r.level.value = level; r.out.textContent = level === f.Level.Usual ? `${count(level)} ${f.Level.Unit} (${T`normal`})` : `${count(level)} ${f.Level.Unit}`; }
   }
   for (const box of document.querySelectorAll('[data-group]')) box.hidden = ![...box.querySelectorAll('.feature')].some(r => !r.hidden);
 }
@@ -389,7 +463,10 @@ const KEYS = [
   ['F', T`Rahmen und Effekte ein oder aus`, T`Zum Beispiel, wenn du kurz das ganze Bild vom Simulator sehen willst.`],
   ['J', T`Rahmen mit der Maus ausrichten`, T`Ziehen verschiebt, das Mausrad holt näher heran. Noch einmal drücken beendet es.`],
   ['R', T`Regentropfen ein oder aus`, T`Schaltet um, was auf den Scheiben zu sehen ist. Am Wetter im Simulator ändert sich nichts.`],
-  ['K', T`Kopfbewegung ein oder aus`, T`Nur, wenn du eine Kamera dafür benutzt. Neu einmessen kannst du unter „Funktionen“ mit „Mitte setzen“.`]];
+  ['H', T`Headtracking ein oder aus`, T`Aus schaut der Blick wieder geradeaus.`],
+  ['M', T`Headtracking: Mitte setzen`, T`Schau dabei geradeaus auf den mittleren Monitor.`],
+  [T`Bild auf`, T`Headtracking: höher sitzen`, T`Mit Strg+Alt+Bild ab geht es wieder tiefer.`],
+  ['K', T`Kopfbewegung ein oder aus`, T`Nur, wenn du eine Kamera dafür benutzt. Neu einmessen kannst du unter „Effekte“ mit „Mitte setzen“.`]];
 const MODES = [
   [T`Ich habe ein Cockpit mit echten Fensterrahmen.`, T`Nimm „Nur die Landschaft“. Dein eigenes Cockpit ist der Rahmen, die Monitore zeigen nur, was draußen ist.`],
   [T`Meine Monitore stehen auf dem Schreibtisch.`, T`Nimm „Landschaft mit Fensterrahmen“. Dann sieht es aus wie die Fenster im Flugzeug, mit Regen, Eis und Wischern.`],
@@ -404,11 +481,13 @@ const BUILDS = [
   [TOP([[240, 26, 104, 0], [150, 50, 90, -52], [330, 50, 90, 52], [116, 106, 60, -104], [364, 106, 60, 104]], 84), T`Vier oder fünf Monitore`, T`Die äußeren stehen neben dir, für den Blick aus den Seitenfenstern. Mehr als fünf schafft der Simulator nicht. Jeder weitere kostet Bilder pro Sekunde.`, T`Monitore einrichten`, './aufbau'],
   [TOP([[240, 16, 250, 0]], 108), T`Beamer`, T`Ein großes Bild wirkt am echtesten, weil es weiter weg ist. Gut auch für zwei Personen. Es geht mit einer Leinwand oder mit mehreren im Winkel.`, T`Beamer einrichten`, './beamer']];
 const FAULTS = [
+  [T`Der Blick folgt meinem Kopf nicht.`, T`Öffne „Headtracking“. Dort steht, welcher Schritt fehlt.`],
+  [T`Der Blick im Cockpit ist verstellt, auch ohne Headtracking.`, T`Drücke im Simulator Strg+Leertaste. Dann schaut er wieder geradeaus.`],
   [T`Oben steht „Warte auf den Simulator“.`, T`Das ist normal, bis ein Flug läuft. Im Hauptmenü vom Simulator gibt es noch nichts zu sehen.`],
   [T`Die Bilder passen an den Rändern nicht zusammen.`, T`Prüfe unter „Monitore“ die Größen und den Abstand. Siehst du unter „Blick“ den Knopf „Normaler Zoom“, drücke ihn zuerst.`],
   [T`Ein Fenster liegt auf dem falschen Monitor.`, T`Drücke unter „Monitore“ auf „Links und rechts tauschen“. Hilft das nicht, richte die Monitore dort neu ein.`],
   [T`Ein Rahmen verdeckt ein Menü vom Simulator.`, T`Beweg die Maus, dann tritt er zurück. Oder schalte mit Strg+Alt+F alles kurz aus.`],
-  [T`Es läuft langsam.`, T`Weniger oder kleinere Monitore helfen am meisten. Schalte sonst unter „Funktionen“ aus, was du nicht brauchst.`]];
+  [T`Es läuft langsam.`, T`Weniger oder kleinere Monitore helfen am meisten. Schalte sonst unter „Effekte“ aus, was du nicht brauchst.`]];
 function drawHelp() {
   if (!$('keys').children.length) {
     const tip = ([a, b]) => el('div', { className: 'tip' }, el('b', { textContent: a }), el('small', { textContent: b }));
@@ -419,7 +498,7 @@ function drawHelp() {
   }
   let now = true; // the first open step is the next one to do
   const marks = STEPS.map(s => { const done = !!s.done(), m = done ? 'done' : now ? 'now' : ''; now = now && done; return m; });
-  for (const box of document.querySelectorAll('.steps')) {
+  for (const box of document.querySelectorAll('.steps:not(#trackSteps)')) {
     if (!box.children.length) box.append(...STEPS.map(s => el('div', {}, el('i', {}), el('div', {}, el('b', { textContent: s.name }), el('small', { textContent: s.text }), s.go ? go(...s.go) : ''))));
     [...box.children].forEach((row, i) => { row.className = `step ${marks[i]}`; row.firstChild.textContent = marks[i] === 'done' ? '✓' : i + 1; const b = row.querySelector('button'); if (b) b.hidden = marks[i] === 'done' || STEPS[i].go[1] === 'look' && box.closest('#start'); });
   }
@@ -450,6 +529,7 @@ $('same').onclick = () => {
 function tab(name) {
   for (const b of $('tabs').children) if ($(b.value)) { b.setAttribute('aria-selected', b.value === name); b.setAttribute('aria-pressed', b.value === name); $(b.value).hidden = b.value !== name; }
   if (name === 'desk') askUndo();
+  if (inside) window.parent.postMessage({ at: name }, location.origin);
   if (state) show();
 }
 // What the assistant has written into the simulator can be taken back.
@@ -466,7 +546,13 @@ async function askUndo(what) {
 }
 $('undo').querySelector('button').onclick = () => askUndo({ Do: 'undo' });
 $('tabs').onclick = (e) => { if (e.target.value) tab(e.target.value); };
-tab(['look', 'sheet', 'desk', 'help'].includes(location.search.slice(1)) ? location.search.slice(1) : 'look');
+if (inside) {
+  $('tabs').hidden = true;
+  addEventListener('message', (e) => { if (e.origin !== location.origin || !e.data?.tab) return; if (e.data.tab === 'keys') showKeys(); else if ($(e.data.tab)) { if ($(e.data.tab).hidden) scrollTo(0, 0); tab(e.data.tab); } });
+}
+function showKeys() { tab('help'); $('allKeys').open = true; $('allKeys').scrollIntoView(); }
+tab(['look', 'sheet', 'track', 'desk', 'help'].includes(location.search.slice(1)) ? location.search.slice(1) : 'look');
+if (location.search === '?keys') showKeys();
 if (location.search === '?look') $('sliders').closest('details').open = true; // the assistant sends people to the sliders
 // Only the newest wish counts, a slider is faster than the drawing.
 async function send(wish) {
@@ -475,7 +561,7 @@ async function send(wish) {
       const o = { ...next?.Own };
       for (const p in wish.Own) o[p] = { Choice: { ...o[p]?.Choice, ...wish.Own[p].Choice }, Level: { ...o[p]?.Level, ...wish.Own[p].Level } };
       next = { ...next, Own: o };
-    } else next = { ...next, [k]: k === 'Choice' || k === 'Level' ? { ...next?.[k], ...wish[k] } : wish[k] };
+    } else next = { ...next, [k]: k === 'Choice' || k === 'Level' || k === 'Track' ? { ...next?.[k], ...wish[k] } : wish[k] };
   }
   if (busy) return;
   busy = true;
@@ -502,6 +588,65 @@ async function ask(how) {
   }
 }
 let lost = 0;
+// Headtracking: the head turns the view in the simulator's own cockpit.
+const EYES = [
+  [[T`App „HomePit Headtracking“ öffnen`, T`Handy und PC müssen im selben WLAN sein.`, T`Handy gefunden`], [T`Handy vor dich stellen`, T`Es steht fest beim mittleren Monitor, die Kamera auf der Vorderseite schaut dich an.`, T`Dein Gesicht wird erkannt`]],
+  [[T`Webcam anschließen`, T`Stell sie auf den mittleren Monitor.`, T`Webcam gefunden`], [T`Setz dich vor die Webcam`, T`Dein Gesicht muss ganz im Bild sein. Licht von vorn hilft.`, T`Dein Gesicht wird erkannt`]]];
+const PLUG = { off: [T`Simulator starten`, T`Lade einen Flug, dann verbindet sich Headtracking von selbst.`], late: [T`Simulator einmal neu starten`, T`Er lief schon, bevor Headtracking eingeschaltet war. Beim nächsten Mal geht es von selbst.`] };
+function drawTrack() {
+  const t = state.Track, rests = state.Sim.Sim && kindOf(viewNow()) !== COCKPIT;
+  $('trackKey').textContent = T`Taste am PC: ${said('Strg+Alt+H')}`; $('centreKey').textContent = T`Taste am PC: ${said('Strg+Alt+M')}`;
+  $('trackOn').checked = t.On; $('tracking').hidden = !t.On; $('rest').hidden = !t.On || !rests;
+  for (const b of $('eye').children) b.setAttribute('aria-pressed', Number(b.value) === t.Eye);
+  const done = [t.Found, t.Found && t.Face, t.Plug === 'ok'], steps = [...EYES[t.Eye - 1], [...PLUG[t.Plug] || PLUG.off, T`Mit dem Simulator verbunden`]], now = done.indexOf(false);
+  if (t.Note && !done[0]) steps[0] = [steps[0][0], said(t.Note), steps[0][2]];
+  const key = JSON.stringify([t.Eye, t.Plug, t.Note, done]);
+  if ($('trackSteps').dataset.key !== key) {
+    $('trackSteps').dataset.key = key;
+    $('trackSteps').replaceChildren(...steps.map(([name, text, good], i) => el('div', { className: `step ${done[i] ? 'done' : i === now ? 'now' : ''}` }, el('i', { textContent: done[i] ? '✓' : i + 1 }), el('div', {}, el('b', { textContent: done[i] ? good : name }), done[i] ? '' : el('small', { textContent: text })))));
+  }
+  $('fetch').hidden = !t.Need;
+  $('opentrack').disabled = t.Busy; $('opentrack').textContent = t.Busy ? T`Wird geholt …` : T`opentrack holen`;
+  $('fetchFault').hidden = !t.Fault || t.Busy; $('fetchFault').textContent = t.Fault ? said(t.Fault) : '';
+  $('apps').hidden = t.Eye !== 1;
+  $('centre').disabled = !done[1];
+  $('far').value = t.Far; $('farOut').textContent = `${count(t.Far)} %`;
+  $('calm').value = t.Calm; $('calmOut').textContent = `${count(t.Calm)} %`;
+  $('lean').checked = t.Lean; $('usual').disabled = t.Far === 100 && t.Calm === 100 && t.Lean;
+  $('sitKey').textContent = T`Tasten am PC: Strg+Alt+Bild auf für höher, Strg+Alt+Bild ab für tiefer`;
+  for (const [key, , less, more] of SEAT) $(`sit${key}`).textContent = t[key] ? `${Math.abs(t[key])} cm ${t[key] > 0 ? more : less}` : T`normal`;
+  $('stand').disabled = !SEAT.some(([key]) => t[key]);
+  if (!done[1]) drawTurn();
+}
+// The place in the cockpit, a centimetre with each tap.
+const SEAT = [['High', T`Höhe`, T`tiefer`, T`höher`], ['Ahead', T`Vor und zurück`, T`zurück`, T`vor`], ['Right', T`Seite`, T`nach links`, T`nach rechts`]];
+for (const [key, name, less, more] of SEAT) {
+  const step = (by, sign, text) => { const b = el('button', { type: 'button', className: 'plain', textContent: sign, onclick: () => track({ [key]: Math.max(-30, Math.min(30, state.Track[key] + by)) }) }); b.setAttribute('aria-label', `${name}, ${text}`); return b; };
+  $('sit').append(el('div', { className: 'nudge' }, el('div', {}, el('b', { textContent: name }), el('output', { id: `sit${key}` })), step(-1, '−', less), step(1, '+', more)));
+}
+$('stand').onclick = () => track({ High: 0, Ahead: 0, Right: 0 });
+const side = (v) => { const n = Math.round(Math.abs(v)); return !n ? T`geradeaus` : v > 0 ? T`${n}° nach rechts` : T`${n}° nach links`; };
+function drawTurn(turn) {
+  const seen = !!turn, { Head: head, View: view } = turn || { Head: 0, View: 0 };
+  $('scene').innerHTML = `${seen ? `<polygon class="l" points="240,140 180,-60 300,-60" transform="rotate(${view} 240 140)"/>` : ''}${BAR(240, 50, 130, 0)}${BAR(136, 80, 94, -58)}${BAR(344, 80, 94, 58)}<g transform="rotate(${head} 240 140) translate(240 140) scale(1.7) translate(-240 -140)" opacity="${seen ? 1 : .35}">${HEAD(240, 140)}</g>`;
+  const [a, b] = $('turned').querySelectorAll('b');
+  a.textContent = seen ? side(head) : T`nicht zu sehen`; b.textContent = side(view);
+}
+const track = (wish) => { held = Date.now(); Object.assign(state.Track, wish); show(); send({ Track: wish }); };
+$('trackOn').onchange = () => track({ On: $('trackOn').checked });
+$('rest').querySelector('button').onclick = () => look(USUAL);
+$('eye').onclick = (e) => { if (e.target.value) track({ Eye: Number(e.target.value) }); };
+$('far').oninput = () => track({ Far: Number($('far').value) });
+$('calm').oninput = () => track({ Calm: Number($('calm').value) });
+$('lean').onchange = () => track({ Lean: $('lean').checked });
+$('usual').onclick = () => track({ Far: 100, Calm: 100, Lean: true });
+$('opentrack').onclick = () => { state.Track.Busy = true; show(); send({ Press: 'opentrack' }); };
+$('centre').onclick = () => send({ Press: 'centre' });
+// The picture moves with the head, only while it is on the page.
+setInterval(async () => {
+  if ($('track').hidden || !state?.Track.On || !state.Track.Found || !state.Track.Face) return;
+  try { drawTurn(await (await fetch('kopf')).json()); } catch {}
+}, 100);
 for (const seg of document.querySelectorAll('.place')) seg.onclick = (e) => { if (e.target.value !== undefined && state) { place = e.target.value; show(); } };
 $('out').onclick = () => look(viewNow() === state.Choice.view ? USUAL : state.Choice.view);
 for (const b of $('chair').children) b.onclick = () => { const p = place; place = ''; pick('chair', Number(b.value)); place = p; show(); };
@@ -510,6 +655,7 @@ $('swap').querySelector('button').onclick = () => askUndo({ Do: 'swap' });
 $('reset').onclick = () => { held = 0; if (place) delete state.Each[place]; else state.All = { ...NONE }; show(); send({ All: state.All, Each: state.Each, Of: state.Of }); };
 $('again').onclick = () => { held = 0; state.Each = {}; state.All = { ...NONE }; show(); send({ All: state.All, Each: state.Each, Of: state.Of }); };
 const LANGS = { de: 'Deutsch', en: 'English', fr: 'Français', es: 'Español', pt: 'Português', it: 'Italiano', ru: 'Русский', zh: '简体中文', ja: '日本語' }; // each in its own language
+if (window.parent !== window) $('lang').hidden = document.querySelector('header h1').hidden = true; // HomePit around it has both
 for (const l in LANGS) $('lang').add(new Option(LANGS[l], l, false, l === LANG));
 $('lang').onchange = async () => { await ask({ method: 'POST', body: JSON.stringify({ Lang: $('lang').value }) }); try { history.replaceState(null, '', `./?${document.querySelector('#tabs [aria-selected=true]').value}${location.hash}`); } catch {} if (window.parent !== window) window.parent.postMessage({ language: true }, location.origin); setTimeout(() => location.reload(), window.parent !== window ? 400 : 0); };
 ask();

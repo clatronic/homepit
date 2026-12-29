@@ -2,6 +2,7 @@ package main
 
 import (
 	_ "embed"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -23,6 +24,52 @@ var trayIcon []byte
 
 const runKey = `Software\Microsoft\Windows\CurrentVersion\Run`
 const runName = "FlyPadRemote" // the installer uses the same name
+
+const linkName = "HomePit.lnk"
+
+// desktopLinks are the link that the installer puts into the start menu and the one on the desktop.
+func desktopLinks() (menu, desktop string) {
+	programs, err := windows.KnownFolderPath(windows.FOLDERID_Programs, 0)
+	if err != nil {
+		return "", ""
+	}
+	on, err := windows.KnownFolderPath(windows.FOLDERID_Desktop, 0)
+	if err != nil {
+		return "", ""
+	}
+	return filepath.Join(programs, linkName), filepath.Join(on, linkName)
+}
+
+func onDesktop() bool {
+	_, link := desktopLinks()
+	_, err := os.Stat(link)
+	return link != "" && err == nil
+}
+
+// canDesktop tells whether there is a link to put on the desktop. A program that was not installed has none.
+func canDesktop() bool {
+	menu, _ := desktopLinks()
+	_, err := os.Stat(menu)
+	return menu != "" && err == nil
+}
+
+func setDesktop(on bool) error {
+	menu, link := desktopLinks()
+	if link == "" {
+		return errors.New("Das hat nicht geklappt.")
+	}
+	if !on {
+		if err := os.Remove(link); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		return nil
+	}
+	data, err := os.ReadFile(menu)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(link, data, 0o644)
+}
 
 func autostartCommand() (string, error) {
 	exe, err := os.Executable()
@@ -152,7 +199,7 @@ func startLog(dir string) {
 }
 
 // wait keeps the program running with a symbol next to the clock.
-func wait(overview, setup, windowsAgain func(), quit chan struct{}, lang func() string, news func() string) {
+func wait(overview, setup, windowsAgain func(), quit chan struct{}, lang, news func() string, bye func()) {
 	systray.Run(func() {
 		systray.SetIcon(trayIcon)
 		systray.SetOnTapped(overview)
@@ -200,6 +247,7 @@ func wait(overview, setup, windowsAgain func(), quit chan struct{}, lang func() 
 				case <-again.ClickedCh:
 					windowsAgain()
 				case <-end.ClickedCh:
+					bye()
 					systray.Quit()
 				case <-quit:
 					systray.Quit()

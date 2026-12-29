@@ -47,7 +47,7 @@ const base = `http://localhost:${port}`;
     await open(page, 'PFD');
     await page.frameLocator('iframe[data-view="pfd1"]').locator('body.on').waitFor({ timeout: 15000 });
     assert(await value('pfd1', 'window.__flypad.values.size') > 50);
-    for (const label of ['Overhead', 'Karte', 'Flüge']) { await open(page, label); await sleep(900); }
+    for (const label of ['Overhead', 'Karte', 'Echte Flüge']) { await open(page, label); await sleep(900); }
     for (const k of received.keys()) received.set(k, 0);
     await sleep(1500);
     const busy = [...received.values()].filter((n) => n > 5).length;
@@ -105,12 +105,12 @@ const base = `http://localhost:${port}`;
       await p.waitForSelector('.tiles button');
       await sleep(300);
       await p.screenshot({ path: path.join(shots, `${name}-start.png`) });
-      if (name === 'handy-hoch') { await p.click('[aria-label="Was ist das hier?"]'); await p.screenshot({ path: path.join(shots, 'hilfe.png') }); await p.click('text=Verstanden'); }
+      if (name === 'handy-hoch') { await p.click('[aria-label="Hilfe zu dieser Seite"]'); await p.screenshot({ path: path.join(shots, 'hilfe.png') }); await p.click('text=Verstanden'); }
       assert.equal(await p.evaluate(() => { const h = document.getElementById('home'); return h.scrollWidth > h.clientWidth; }), false, `${name}: nothing is cut off`);
       await p.click('.tiles [data-view=map]');
       await p.waitForSelector('#views button');
-      for (const group of ['Draußen', 'Üben', 'Flug', 'Bedienen', 'Anzeigen']) {
-        await p.click(`#groups button:text-is("${group}")`);
+      for (const group of ['Blick', 'Einrichten', 'Üben', 'Flug', 'Bedienen', 'Anzeigen']) {
+        await p.click(`#groups button:has(span:text-is("${group}"))`);
         const bad = await p.evaluate(() => [...document.querySelectorAll('#bar button')].filter((b) => { const r = b.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 || b.scrollWidth > b.clientWidth + 1; }).map((b) => b.textContent));
         assert.deepEqual(bad, [], `${name}, ${group}`);
         if (group === 'Üben' || group === 'Anzeigen') { await sleep(700); await p.screenshot({ path: path.join(shots, `${name}-${group}.png`) }); }

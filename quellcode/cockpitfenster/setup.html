@@ -116,7 +116,7 @@ td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weig
 <h2 class="n">Eintragen</h2>
 <p id="step" class="note" role="status"></p>
 <p>HomePit trägt Zoom und Winkel ein, sobald der Simulator beendet ist, und merkt sich die alten Einstellungen.</p>
-<div class="row"><button class="main" id="save">Eintragen</button><a class="plain" id="back" href="./">Zum Menü</a></div>
+<div class="row"><button class="main" id="save">Eintragen</button><a class="plain" id="back" href="./?desk">Zurück zu „Monitore“</a></div>
 </section>
 <section id="tune">
 <h2 class="n">Feinabstimmung</h2>
@@ -133,6 +133,10 @@ td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weig
 'use strict';
 words(document.documentElement);
 if (window.parent !== window) window.parent.postMessage({ flypad: 'online' }, location.origin); // inside flyPad Remote
+if (window.parent !== window) { // the bar of HomePit leads to the other parts
+  window.parent.postMessage({ at: 'desk' }, location.origin);
+  addEventListener('message', (e) => { const to = e.data?.tab; if (e.origin === location.origin && to && (to !== 'desk' || e.data.again)) location.href = `./${to === 'look' ? '' : `?${to}`}${location.hash}`; });
+}
 const $ = (id) => document.getElementById(id);
 const PLACES = [['FarLeft', T`Ganz links`, 'F'], ['Left', T`Links`, 'A'], ['Middle', T`Mitte`, 'B'], ['Right', T`Rechts`, 'C'], ['FarRight', T`Ganz rechts`, 'G']];
 const INNER = { FarLeft: 'Left', FarRight: 'Right', Left: 'Middle', Right: 'Middle' }; // towards the middle
@@ -243,7 +247,7 @@ function build() {
     const label = (beam ? CANVAS : MONITOR)[key], prop = 'Fine' + key;
     if (!desk[key].Name) continue;
     const l = document.createElement('label');
-    l.innerHTML = `<span>${label}<output></output></span><input type="range" min="-15" max="15" step="0.5"><small>${T`links weiter nach innen, rechts weiter nach außen`}</small>`;
+    l.innerHTML = `<span>${label}<output></output></span><input type="range" min="-15" max="15" step="0.5"><small>${T`Regler nach links: Bild weiter nach innen. Regler nach rechts: weiter nach außen.`}</small>`;
     const i = l.querySelector('input'), show = () => { l.querySelector('output').textContent = `${desk[prop] > 0 ? '+' : ''}${num(desk[prop])}°`; };
     i.value = desk[prop]; show();
     i.oninput = () => { desk[prop] = Number(i.value); show(); change(); };
@@ -382,7 +386,7 @@ function show() {
   if (p.Short) $('step').textContent += T` Ganz außen kann der Simulator nicht weit genug zur Seite schauen, dort passt der Übergang nicht. Mit weniger Zoom oder einem kleineren Monitor daneben geht es.`;
   $('step').className = 'note' + (saving ? '' : failed ? ' bad' : touched ? '' : state.Error ? ' bad' : state.Done ? ' good' : '');
   $('save').disabled = saving;
-  $('back').href = './' + location.hash; $('other').href = 'beamer' + location.hash; $('look').hash = location.hash;
+  $('back').href = './?desk' + location.hash; $('other').href = 'beamer' + location.hash; $('look').hash = location.hash;
 }
 function change() {
   touched = true; failed = ''; draw(); show(); ping(150);

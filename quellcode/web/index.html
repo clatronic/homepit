@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="HomePit">
 <link rel="manifest" href="/_app/manifest.json" crossorigin="use-credentials">
+<link rel="icon" type="image/png" href="/_app/icon.png">
 <link rel="apple-touch-icon" href="/_app/icon.png">
 <meta name="google" content="notranslate">
 <title>HomePit</title>
@@ -15,42 +16,53 @@
 html { scrollbar-color: #46567a transparent; }
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, sans-serif; color: #fff; touch-action: manipulation; }
 #app { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-#alert { flex: none; display: block; width: 100%; height: 30px; border: 0; padding: 0 12px; background: #000; color: #6f7c93; font: 600 14px/30px system-ui, sans-serif; letter-spacing: .02em; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#top { flex: none; display: flex; background: #000; }
+#top .icon { flex: none; width: 48px; height: 40px; border: 0; padding: 0; background: none; color: #a9b6cc; cursor: pointer; }
+#top .icon svg { width: 22px; height: 22px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#top .icon[aria-expanded=true], #top .icon:hover { color: #7fd5ff; }
+#top .icon:focus-visible { outline: 2px solid #7fd5ff; outline-offset: -2px; }
+#alert { flex: 1; min-width: 0; display: block; height: 40px; border: 0; padding: 0 12px; background: #000; color: #6f7c93; font: 600 14px/40px system-ui, sans-serif; letter-spacing: .02em; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #alert.red { background: #a80000; color: #fff; }
 #alert.amber { background: #e68000; color: #000; }
 #alert.new { animation: new 1s steps(2, jump-none) infinite; }
 @keyframes new { to { filter: brightness(.6); } }
 @media (prefers-reduced-motion: reduce) { #alert.new { animation: none; } }
 /* Without the bar only a real warning may cover the picture. */
-.nobar #alert { position: absolute; z-index: 2; left: 0; top: 0; }
+.nobar #top { position: absolute; z-index: 2; left: 0; right: 0; top: 0; background: none; }
+.nobar #top .icon { display: none; }
 .nobar #alert:not(.red):not(.amber) { display: none; }
 #main { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; position: relative; }
 #stage.stale iframe { opacity: .3; }
 #stage { position: relative; flex: 1; min-height: 0; min-width: 0; overflow: hidden; }
 .frame { position: absolute; border: 0; transform-origin: 0 0; background: #000; }
 .frame.off { visibility: hidden; }
-/* Five groups, and next to them the views of the open group. */
+/* The groups, each with a picture and its name, and next to them the views of the open group. */
 #bar { display: flex; flex-direction: column-reverse; background: #10151f; flex: none; }
 #groups, #views { display: flex; min-width: 0; min-height: 0; overflow: auto; scrollbar-width: none; }
 #groups { background: #0a0e15; }
-#bar button { flex: 1; min-width: 0; min-height: 44px; border: 0; padding: 0 2px; background: none; color: #a9b6cc; font: 600 14px system-ui, sans-serif; }
+#views:empty { display: none; }
+#bar button { flex: 1 1 0; min-width: 0; min-height: 48px; border: 0; padding: 0 2px; background: none; color: #a9b6cc; font: 600 14px/1.200 system-ui, sans-serif; cursor: pointer; }
+#groups button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 56px; font-size: 13px; }
+#bar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 #bar button[aria-pressed=true] { background: #202a3c; color: #fff; box-shadow: inset 0 3px #7fd5ff; }
 #groups button[aria-current=true] { background: #10151f; color: #7fd5ff; }
-#bar small { display: block; font-size: 11px; font-weight: 500; line-height: 1.1; opacity: .75; }
+#bar small { display: block; font-size: 12px; font-weight: 500; line-height: 1.1; opacity: .8; }
 #bar button:active { background: #2a3750; }
 #bar button:focus-visible, #open:focus-visible, #alert:focus-visible { outline: 2px solid #7fd5ff; outline-offset: -2px; }
-#bar .icon { flex: 0 0 auto; width: 40px; padding: 0; }
-#bar .icon svg { width: 22px; height: 22px; vertical-align: middle; }
-#home svg, #help svg, #bar svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#home svg, #help svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* Both seats are there to see, the one in use is filled. */
+.seats { flex: none; display: flex; align-self: center; margin: 4px 8px; border: 1px solid #3b4a66; border-radius: 10px; overflow: hidden; }
+#bar .seats button { flex: 1 0 auto; min-height: 40px; padding: 0 12px; font-size: 14px; }
+#bar .seats button[aria-pressed=true] { background: #7fd5ff; color: #06202e; box-shadow: none; }
 #open { display: none; position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border: 0; background: rgba(36, 49, 74, .6); color: #fff; font-size: 18px; border-radius: 8px 0 0 0; z-index: 2; }
 .nobar #bar { display: none; }
 .nobar #open { display: block; }
-@media (max-width: 600px) { #groups button, #views button { flex: 1 0 auto; padding: 0 7px; } #groups button { padding: 0 3px; font-size: 13px; } #groups, #views { flex-wrap: wrap; } #groups .icon { flex: 0 0 auto; width: 30px; padding: 0; } }
-@media (max-width: 360px) { #bar button { font-size: 13px; padding: 0 4px; } }
-@media (min-width: 900px) { #bar { flex-flow: row wrap-reverse; } #groups { flex: 0 0 auto; } #views { flex: 1 0 auto; } #groups button, #views button { flex: 1 0 auto; padding: 0 9px; } #views button { max-width: 200px; } }
+@media (max-width: 600px) { #groups button { flex: 1 0 auto; min-height: 54px; padding: 0 1px; font-size: 11px; letter-spacing: -.01em; } #views { flex-wrap: wrap; } #views button { flex: 1 0 auto; padding: 0 8px; } .seats { flex: 1 0 auto; } }
+@media (max-width: 360px) { #bar #views button { min-height: 40px; padding: 0 5px; font-size: 13px; } }
+@media (min-width: 1000px) { #bar { flex-flow: row; } #groups { flex: 0 0 auto; } #groups button { flex: none; width: 70px; font-size: 12.5px; } #views { flex: 1 1 auto; } #views > button { flex: 1 0 auto; max-width: 180px; padding: 0 6px; font-size: 13px; } .seats { margin: 4px 6px; } #bar .seats button { padding: 0 9px; font-size: 13px; } }
 /* Wide screens keep the full height for the picture. */
-@media (min-aspect-ratio: 3/2) { #bar button[aria-pressed=true] { box-shadow: inset 3px 0 #7fd5ff; } #app { flex-direction: row-reverse; } #bar { flex-flow: row; } #groups, #views { flex: none; flex-flow: column nowrap; min-width: 94px; } #views:empty { display: none; } #groups button, #views button, #bar .icon { flex: none; width: 100%; padding: 0 8px; } #groups .hide { margin-top: auto; } #open { top: 0; bottom: auto; } }
-@media (min-aspect-ratio: 3/2) and (max-height: 480px) { #groups { min-width: 74px; } #views { display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 40px); grid-auto-columns: minmax(74px, max-content); min-width: 0; } #bar button { padding: 0 5px; } #bar button { min-height: 40px; font-size: 13px; } }
+@media (min-aspect-ratio: 3/2) { #bar button[aria-pressed=true] { box-shadow: inset 3px 0 #7fd5ff; } #app { flex-direction: row-reverse; } #bar { flex-flow: row; } #groups, #views { flex: none; flex-flow: column nowrap; width: 92px; } #views { width: 112px; } #groups button, #views button { flex: none; width: 100%; max-width: none; } .seats { flex: none; flex-direction: column; align-self: stretch; } #open { top: 0; bottom: auto; } }
+@media (min-aspect-ratio: 3/2) and (max-height: 480px) { #groups button { min-height: 0; flex: 1 1 0; } #groups svg { display: none; } #groups { width: 80px; } #views { width: auto; display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 44px); grid-auto-columns: minmax(84px, max-content); } #bar #views > button { min-height: 44px; font-size: 13px; padding: 0 6px; } .seats { flex-direction: row; margin: 2px 4px; } #bar .seats button { min-height: 38px; padding: 0 4px; font-size: 12px; } }
 /* Below the picture, so it never covers a button. */
 #note { flex: none; background: #202a3c; border-top: 1px solid #3b4a66; padding: 9px 16px; font-size: 15px; line-height: 1.35; text-align: center; }
 #note:empty { display: none; }
@@ -60,14 +72,23 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-f
 #home > div { max-width: 1240px; margin: 0 auto; padding: 20px 16px 32px; }
 #home header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
 #home header img { width: 52px; height: 52px; border-radius: 12px; }
+#home header .link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; padding: 4px 14px 4px 10px; border: 1px solid #3b4a66; border-radius: 10px; background: #202a3c; color: #fff; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+#home header .link:hover { background: #2a3750; }
+#home header .link svg { flex: none; width: 24px; height: 24px; color: #7fd5ff; }
+#home header .link strong { color: #7fd5ff; font-variant-numeric: tabular-nums; }
+#home header .old { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; font-size: 16px; color: #fff; }
+#home header .address strong { padding: 2px 10px; border-radius: 8px; background: #10151f; color: #7fd5ff; font-variant-numeric: tabular-nums; user-select: all; }
 #home header select { margin-left: auto; min-height: 44px; padding: 6px 10px; border: 1px solid #3b4a66; border-radius: 8px; background: #202a3c; color: #fff; font: inherit; font-size: 16px; }
+#home header div { flex: 1; min-width: 0; }
+@media (max-width: 600px) { #home header { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 0 12px; } #home header img { width: 44px; height: 44px; } #home header div { display: contents; } #home header .link { grid-area: 2 / 1 / 3 / 4; margin-top: 12px; } #home header select { grid-area: 1 / 3; } }
 #home h1 { font-size: 26px; line-height: 1.2; margin: 0; }
 #home header p { margin: 2px 0 0; color: #a9b6cc; font-size: 15px; line-height: 1.4; }
+#home > div > section:empty { display: none; }
 #home h2 { font-size: 19px; line-height: 1.3; margin: 24px 0 0; }
 #home h2 + p { margin: 2px 0 10px; color: #a9b6cc; font-size: 15px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
 .tiles > div { position: relative; display: grid; }
-.tiles button:not(.star) { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; align-items: center; min-height: 76px; padding: 12px 48px 12px 14px; text-align: left; font: inherit; color: #fff; background: #202a3c; border: 1px solid #3b4a66; border-radius: 12px; cursor: pointer; }
+.tiles button:not(.star) { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; align-items: center; min-height: 76px; padding: 12px 48px 12px 14px; text-align: left; font: inherit; color: #fff; background: #202a3c; border: 1px solid #28344a; border-radius: 12px; cursor: pointer; }
 .tiles button:not(.star):hover { background: #2a3750; }
 .tiles button:not(.star):active { background: #35466a; }
 .tiles button:not(.star) svg { grid-row: 1 / 3; width: 44px; height: 44px; padding: 9px; box-sizing: border-box; border-radius: 10px; background: #10151f; color: #7fd5ff; }
@@ -76,8 +97,18 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-f
 .star:hover { color: #fff; }
 #home .star[aria-pressed=true] { color: #7fd5ff; }
 .star[aria-pressed=true] path { fill: currentColor; }
+@media (max-width: 480px) { .tiles { gap: 8px; } .tiles button:not(.star) { min-height: 66px; padding-top: 9px; padding-bottom: 9px; } }
+/* All is well: one line. A tap shows the four parts again. */
+#ready.short { padding: 0; }
+#ready summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 16px; font-size: 17px; font-weight: 600; color: #7be0a3; cursor: pointer; list-style: none; }
+#ready summary::-webkit-details-marker { display: none; }
+#ready summary::after { content: ''; width: 9px; height: 9px; margin: -4px 4px 0 auto; border: solid #a9b6cc; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#ready details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+#ready summary svg { flex: none; width: 28px; height: 28px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: #7be0a3; color: #0b2917; stroke-width: 2.8; }
+#ready summary small { font-size: 14px; font-weight: 500; color: #a9b6cc; }
+#ready details .checks { padding: 4px 16px 16px; }
 /* Ready to fly? Each state has a sign of its own, not only a colour. */
-#ready { margin: 0 0 20px; padding: 14px 16px 16px; border: 1px solid #3b4a66; border-radius: 12px; background: #202a3c; }
+#ready { margin: 0 0 20px; padding: 14px 16px 16px; border: 1px solid #28344a; border-radius: 12px; background: #202a3c; }
 #ready[hidden] { display: none; }
 #home #ready h2 { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; margin: 0 0 12px; }
 #ready h2 span { font-size: 16px; font-weight: 600; color: #7be0a3; }
@@ -97,6 +128,11 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-f
 .checks b { font-size: 15px; font-weight: 600; color: #a9b6cc; }
 .checks strong { font-size: 16px; line-height: 1.3; }
 .checks span { grid-column: 2; margin-top: 3px; color: #a9b6cc; font-size: 14px; line-height: 1.35; }
+#lineups .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+#lineups .title button { margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #7fd5ff; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+#lineups .title + p { margin: 0 0 10px; color: #a9b6cc; font-size: 15px; }
+#lineups h2 { margin: 0; }
+#home .title + p.ok { color: #7be0a3; } #home .title + p.bad { color: #ffb3ac; }
 .lineups { display: flex; flex-wrap: wrap; gap: 10px; }
 .lineups button { min-height: 48px; padding: 8px 20px; border: 1px solid #7fd5ff; border-radius: 12px; background: #202a3c; color: #7fd5ff; font: 600 17px system-ui, sans-serif; cursor: pointer; overflow-wrap: anywhere; }
 .lineups button[aria-pressed=true] { background: #7fd5ff; color: #06202e; }
@@ -110,8 +146,8 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-f
 .update span { color: #a9b6cc; font-size: 15px; line-height: 1.4; }
 .hint { margin: 0 0 14px; padding: 12px 16px; border: 1px solid #ffb84d; border-radius: 12px; background: rgba(255, 184, 77, .12); font-size: 16px; line-height: 1.45; }
 .hint:empty { display: none; }
-#connect { margin: 20px 0 6px; background: #202a3c; border: 1px solid #7fd5ff; border-radius: 12px; }
-#connect summary { padding: 14px 16px; font-size: 18px; font-weight: 600; cursor: pointer; }
+#connect { margin: 0 0 14px; background: #202a3c; border: 1px solid #7fd5ff; border-radius: 12px; }
+#home #connect h2 { margin: 0; padding: 14px 16px; }
 #connect > div { display: flex; flex-wrap: wrap; gap: 16px 28px; padding: 0 16px 16px; }
 #connect ol { flex: 1 1 340px; margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; font-size: 16px; line-height: 1.4; }
 #connect li { counter-increment: step; padding-left: 38px; position: relative; }
@@ -128,12 +164,13 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-f
 #help p { margin: 0 0 12px; color: #a9b6cc; }
 #help ul { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 8px; }
 #help button { width: 100%; min-height: 46px; border: 0; border-radius: 8px; background: #7fd5ff; color: #06202e; font: 600 16px system-ui, sans-serif; cursor: pointer; }
+#help button.plain { margin-bottom: 10px; background: none; border: 1px solid #7fd5ff; color: #7fd5ff; }
 </style>
 </head>
 <body>
 <div id="app">
 <div id="main">
-<button id="alert" type="button" aria-live="polite">Keine Daten vom Simulator</button>
+<div id="top"><button id="alert" type="button" aria-live="polite">Keine Daten vom Simulator</button><button id="what" class="icon" type="button" aria-label="Hilfe zu dieser Seite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 2M12 16.8v.1"/></svg></button><button id="large" class="icon" type="button" aria-label="Groß zeigen, ohne Leiste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div id="stage"><div id="home" hidden></div><div id="help" role="dialog" hidden></div></div>
 <div id="note" role="status">Verbinde mit dem PC …</div>
 </div>
@@ -161,8 +198,10 @@ const frames = new Map();
 const states = new Map();
 let view = 'home'; // the overview, nothing is loaded there
 let side = 1;
+let wish = ''; // the part that the page behind several views shall show, until it says that it does
+const first = {}; // a view opens on this page once
 
-const keyOf = (id) => (views[id].sides ? id + side : id);
+const keyOf = (id) => views[id].frame || (views[id].sides ? id + side : id);
 const shown = () => (view === 'all' ? panel : view === 'home' ? [] : [view]);
 const exists = (id) => id === 'home' || !!views[id];
 
@@ -173,7 +212,8 @@ function frame(id) {
     f.className = 'frame off';
     f.title = views[id].label;
     f.allow = 'fullscreen';
-    f.src = views[id].src(side);
+    f.src = first[id] || views[id].src(side);
+    delete first[id];
     if (id === 'pad') f.id = 'pad';
     f.dataset.view = key;
     f.onload = () => {
@@ -219,7 +259,7 @@ function tell() {
   const on = new Set(shown().map(keyOf));
   for (const [key, f] of frames) {
     f.classList.toggle('off', !on.has(key));
-    if (f.contentWindow) f.contentWindow.postMessage({ hidden: !on.has(key) }, location.origin);
+    if (f.contentWindow) f.contentWindow.postMessage({ hidden: !on.has(key), tab: views[view]?.frame === key && wish || undefined }, location.origin);
   }
   showNote();
 }
@@ -227,11 +267,11 @@ function tell() {
 function showNote() {
   const list = shown().map(keyOf).filter((k) => k !== 'mcdu' && k !== 'set').map((k) => states.get(k) ?? 'start');
   const worst = list.find((s) => s !== 'online');
-  const before = !!note.textContent;
+  const before = note.offsetHeight;
   note.textContent = !worst ? '' : worst === 'start' ? T`Verbinde mit dem PC …` : text[worst] ?? worst;
   // The last picture of an instrument must not pass for the present one.
   stage.classList.toggle('stale', (worst === 'disconnected' || worst === 'offline') && shown().some((id) => ['pfd', 'nd', 'ewd', 'sd', 'isis', 'fcu'].includes(id)));
-  if (before !== !!note.textContent) fit();
+  if (before !== note.offsetHeight) fit(); // a longer text takes a second line on a phone
 }
 
 function button(row, label, action) {
@@ -243,14 +283,6 @@ function button(row, label, action) {
   return b;
 }
 
-const icon = (row, svg, name, action) => {
-  const b = button(row, '', action);
-  b.className = 'icon';
-  b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>`;
-  b.setAttribute('aria-label', name);
-  b.title = name;
-  return b;
-};
 const usable = (g) => g.ids.filter((id) => !views[id].optional);
 
 // --- Overview and help --------------------------------------------------------------------------------------------------
@@ -262,7 +294,8 @@ const make = (tag, text, parent) => {
   if (parent) parent.append(e);
   return e;
 };
-let connect = null; // address, PIN and problem, only this PC gets them
+let linking = false; // the steps for another device are open
+let connect = null; // address and problem, on the PC itself also PIN and code
 function drawHome() {
   home.textContent = '';
   const all = make('div', '', home);
@@ -271,9 +304,18 @@ function drawHome() {
   header.firstChild.alt = '';
   const title = make('div', '', header);
   make('h1', 'HomePit', title);
-  make('p', T`Tippe auf das, was du sehen oder bedienen willst. Das Haus in der Leiste bringt dich hierher zurück.`, title);
+  if (connect?.URL) { // the way for another device, a tap shows PIN and code
+    const at = make('button', '', title);
+    at.type = 'button';
+    at.className = 'link';
+    at.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="M18 9h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2M7 16h3"/></svg>';
+    const words = make('span', T`Tablet oder Handy verbinden:` + ' ', at);
+    make('strong', connect.URL, words);
+    at.setAttribute('aria-expanded', linking);
+    at.onclick = () => { linking = !linking; drawHome(); };
+  }
   if (connect) {
-    // Every page of every device takes this language, only the PC chooses it.
+    // Every page of every device takes this language.
     const choice = make('select', '', header);
     choice.setAttribute('aria-label', T`Sprache`);
     for (const [id, name] of connect.Langs) make('option', name, choice).value = id;
@@ -292,16 +334,13 @@ function drawHome() {
     box.onclick = () => show('set');
   }
   make('section', '', all).id = 'ready';
-  // What the pilot has set up goes first. Before that the way to a tablet is more use than empty places.
+  if (linking) all.insertBefore(drawConnect(all), document.getElementById('ready'));
   make('section', '', all).id = 'lineups';
-  const filled = favourites().length > 0;
-  if (filled) make('section', '', all).id = 'stars';
-  drawConnect(all);
-  if (!filled) make('section', '', all).id = 'stars';
+  make('section', '', all).id = 'stars';
   for (const g of groups) {
     const ids = usable(g);
     if (!ids.length) continue;
-    make('h2', g.name, all);
+    make('h2', g.name, all).dataset.group = groups.indexOf(g);
     make('p', g.text, all);
     tiles(ids, all);
   }
@@ -350,14 +389,15 @@ const often = () => Object.keys(opened).filter((id) => there(id) && opened[id] >
 const favourites = () => (stars.some(there) ? stars.filter(there) : often());
 function drawStars() {
   const box = document.getElementById('stars');
-  const mine = stars.some(there);
   const list = favourites();
+  if (!list.length) return; // an empty shelf helps nobody, the help tells of the star
   make('h2', T`Favoriten`, box);
-  make('p', mine ? T`Was du mit dem Stern angeheftet hast` : list.length ? T`Das öffnest du hier am häufigsten. Mit dem Stern heftest du selbst etwas an.` : T`Noch leer. Tippe unten bei einer Funktion auf den Stern, dann steht sie hier oben.`, box);
-  if (list.length) tiles(list, box);
+  make('p', stars.some(there) ? T`Was du mit dem Stern angeheftet hast` : T`Das öffnest du hier am häufigsten. Mit dem Stern heftest du selbst etwas an.`, box);
+  tiles(list, box);
 }
 
 // Is everything ready to fly? The PC knows, lineup.go.
+let unfolded = false;
 let check = null;
 let gone = false; // the PC does not answer
 const CHECKS = {
@@ -372,9 +412,9 @@ const CHECKS = {
     problem: ['bad', T`Es gibt ein Problem`, T`Schau am PC auf die Übersicht von HomePit, dort steht, was fehlt.`, 'set'],
   },
   Monitors: {
-    name: T`Monitore`, ok: ['good', T`Eingerichtet`], none: ['none', T`Noch nicht eingerichtet`, T`Richte sie auf der Seite „Blick“ unter „Monitore“ ein.`, 'win'],
-    undone: ['bad', T`Noch nicht ganz`, T`Richte sie auf der Seite „Blick“ unter „Monitore“ ein.`, 'win'],
-    missing: ['bad', T`Passen nicht mehr`, T`Prüfe, ob alle Monitore an sind. Sonst richte sie auf der Seite „Blick“ neu ein.`, 'win'],
+    name: T`Monitore`, ok: ['good', T`Eingerichtet`], none: ['none', T`Noch nicht eingerichtet`, T`Tippe hier, dann führt dich ein Assistent durch.`, 'desk'],
+    undone: ['bad', T`Noch nicht ganz`, T`Tippe hier, dann führt dich ein Assistent durch.`, 'desk'],
+    missing: ['bad', T`Passen nicht mehr`, T`Prüfe, ob alle Monitore an sind. Sonst tippe hier und richte sie neu ein.`, 'desk'],
     pending: ['wait', T`Werden gleich eingerichtet`, T`Beende den Simulator, dann geschieht es von selbst.`],
   },
 };
@@ -387,9 +427,7 @@ async function lookUp() {
     if (now && JSON.stringify(now) !== JSON.stringify(connect)) {
       connect = now;
       const y = home.scrollTop;
-      const open = document.getElementById('connect')?.open;
       drawHome();
-      if (open !== undefined && document.getElementById('connect')) document.getElementById('connect').open = open;
       home.scrollTop = y;
     }
   }
@@ -405,19 +443,29 @@ function drawReady() {
   box.hidden = !check && !gone;
   if (gone) make('p', text.disconnected, box);
   if (!check) return;
-  const devices = check.Devices || (connect ? 0 : 1); // on a tablet at least this one is there
+  const devices = check.Devices || (connect?.Here ? 0 : 1); // on a tablet at least this one is there
   const rows = Object.entries(CHECKS).filter(([id]) => id !== 'Monitors' || check.Frames).map(([id, c]) => {
     const [level, state, todo, to] = c[check[id]] || c.off || c.none;
     return { id, name: c.name, level, state, todo: id === 'Plane' && check.Problem ? said(check.Problem) : id === 'Monitors' && check.Say ? check.Say : todo, to };
   });
   rows.push({ id: 'Devices', name: T`Tablet und Handy`, ...(devices ? { level: 'good', state: devices === 1 ? T`1 Gerät verbunden` : T`${devices} Geräte verbunden` }
-    : { level: 'none', state: T`Noch keins verbunden`, todo: T`Wie das geht, steht gleich hier unten.`, to: 'connect' }) });
-  // Once a device is there, the steps fold up. The pilot can open them again at any time.
-  if (connect && check.Devices && !localStorage.getItem('homepit-connect')) { localStorage.setItem('homepit-connect', 'done'); document.getElementById('connect').open = false; }
+    : { level: 'none', state: T`Noch keins verbunden`, todo: T`Tippe hier, dann steht da, wie es geht.`, to: 'connect' }) });
   const worst = ['bad', 'wait'].find((l) => rows.some((r) => r.level === l));
-  const head = make('h2', T`Ist alles bereit?`, box);
-  make('span', worst === 'bad' ? T`Noch nicht ganz` : worst ? T`Gleich, es fehlt noch etwas` : T`Ja, du kannst fliegen`, head).className = worst || 'good';
-  const list = make('div', '', box);
+  box.classList.toggle('short', !worst);
+  let list;
+  if (!worst) {
+    const fold = make('details', '', box);
+    fold.open = unfolded;
+    fold.ontoggle = () => { unfolded = fold.open; };
+    const line = make('summary', '', fold);
+    line.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    make('span', T`Alles bereit, du kannst fliegen`, line);
+    list = make('div', '', fold);
+  } else {
+    const head = make('h2', T`Ist alles bereit?`, box);
+    make('span', worst === 'bad' ? T`Noch nicht ganz` : T`Gleich, es fehlt noch etwas`, head).className = worst;
+    list = make('div', '', box);
+  }
   list.className = 'checks';
   const MARK = { good: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', wait: '<path d="M12 7v5.5l3.5 2"/>', bad: '<path d="M12 6v7.5M12 17.5v.1"/>', none: '<path d="M7 12h10"/>' };
   for (const r of rows) {
@@ -432,9 +480,9 @@ function drawReady() {
       e.type = 'button';
       e.onclick = () => {
         if (r.to !== 'connect') { show(r.to); return; }
-        const c = document.getElementById('connect');
-        c.open = true;
-        c.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        linking = true;
+        drawHome();
+        document.getElementById('connect').scrollIntoView({ block: 'start', behavior: 'smooth' });
       };
     }
   }
@@ -451,8 +499,14 @@ function drawLineups(busy, answer) {
   if (!box) return;
   box.textContent = '';
   if (!lineups?.Lineups.length) return;
-  make('h2', T`Dein Aufbau`, box);
-  const line = make('p', answer?.text || T`Ein Tipp stellt Monitore, Wetter, Fenster und Tablets so ein, wie du sie gemerkt hast.`, box);
+  const title = make('div', '', box);
+  title.className = 'title';
+  make('h2', T`Gespeicherte Einstellungen`, title);
+  const edit = make('button', T`Verwalten`, title);
+  edit.type = 'button';
+  edit.setAttribute('aria-label', T`Gespeicherte Einstellungen verwalten`);
+  edit.onclick = () => show('start');
+  const line = make('p', answer?.text || T`Ein Tipp stellt Monitore, Wetter, Fenster und Tablets so ein, wie du sie gespeichert hast.`, box);
   line.setAttribute('role', 'status');
   if (answer) line.className = answer.bad ? 'bad' : 'ok';
   const row = make('div', '', box);
@@ -465,17 +519,19 @@ function drawLineups(busy, answer) {
     b.onclick = async () => {
       const mine = ++taps;
       drawLineups(l.Name);
-      const before = JSON.stringify(run);
+      clearTimeout(turning);
+      const before = runs;
       const next = await fetch('/start', { method: 'POST', body: JSON.stringify({ Do: 'go', Name: l.Name, Device: device }) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       if (next) lineups = next;
       drawLineups('', !next ? { text: T`Keine Verbindung zum PC. Läuft HomePit dort noch?`, bad: true } : next.Bad ? { text: said(next.Say), bad: true }
         : { text: online ? T`Richte das Cockpit ein …` : next.Auto ? T`„${l.Name}“ ist gewählt. Blick und Wetter kommen, sobald du einen Flug geladen hast.` : T`„${l.Name}“ ist gewählt. Tippe noch einmal darauf, sobald du im Cockpit sitzt, dann kommen Blick und Wetter.` });
       if (online && next && !next.Bad) {
         // The simulator says how it went. An older one that says nothing gets some time.
-        for (let i = 0; i < 100 && (JSON.stringify(run) === before && i < 30 || run?.state === 'busy'); i++) await new Promise((r) => setTimeout(r, 200));
+        for (let i = 0; i < 100 && (runs === before && i < 30 || run?.state === 'busy'); i++) await new Promise((r) => setTimeout(r, 200));
         if (mine !== taps) return; // the pilot has chosen another one meanwhile
-        const bad = run?.state === 'done' && ['camera', 'weather'].some((k) => run[k] && !/^(ok|ramp|replaced)$/.test(run[k]));
-        drawLineups('', bad ? { text: T`Nicht alles hat geklappt. Was fehlt, steht unter „Vorbereiten“.`, bad } : { text: T`„${l.Name}“ ist eingestellt.` });
+        const bad = ['camera', 'weather'].some((k) => run?.[k] && !/^(ok|ramp|replaced)$/.test(run[k]));
+        const asked = lineups.On.camera && l.Camera || lineups.On.weather && l.Weather;
+        drawLineups('', asked && runs === before ? { text: T`Der Simulator läuft noch mit der alten Erweiterung. Beende ihn und starte ihn neu.`, bad: true } : bad ? { text: T`Nicht alles hat geklappt. Was fehlt, steht unter „Gespeicherte Einstellungen“.`, bad } : { text: T`„${l.Name}“ ist eingestellt.` });
       }
       if (next && !next.Bad) turnMine(l);
     };
@@ -484,9 +540,11 @@ function drawLineups(busy, answer) {
 const device = localStorage.getItem('homepit-device') || Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
 localStorage.setItem('homepit-device', device);
 // The page that asked for it goes to its own view last, so the answer can be read.
+let turning = 0;
 function turnMine(l) {
   const mine = l.Devices?.find((d) => d.ID === device);
-  if (mine && lineups.On.pages) setTimeout(() => { if (view === 'home' || view === 'start') turn(mine.View); }, 2500);
+  clearTimeout(turning); // only the last choice counts
+  if (mine && lineups.On.pages) turning = setTimeout(() => { if (view === 'home' || view === 'start') turn(mine.View); }, 2500);
 }
 function turn(wanted) {
   const [id, ...more] = wanted.split('-');
@@ -497,6 +555,7 @@ function turn(wanted) {
 }
 let taps = 0;
 let run = null; // what the simulator makes of a lineup
+let runs = 0; // how often it has said so
 // The PC knows which view is open where. The overview and the page that saves it all do not count.
 let page = localStorage.getItem('homepit-page') || '';
 const pageLink = watchPage();
@@ -532,6 +591,7 @@ function watchPage() {
       }
       if (m.t !== 'gd' || m.e !== 'FLYPAD_START') return;
       run = m.d;
+      runs++;
       if (run.state === 'busy' && run.camera !== 'busy' && run.weather !== 'busy') run.state = 'done'; // see start.js
     };
     ws.onclose = () => setTimeout(() => { signedOut(); open(); }, 2000);
@@ -540,22 +600,20 @@ function watchPage() {
   return (m) => { if (JSON.stringify(m) !== JSON.stringify(last)) { last = m; send(); } };
 }
 function drawConnect(parent) {
-  const box = make('details', '', parent);
+  const box = make('section', '', parent);
   box.id = 'connect';
-  make('summary', connect ? T`Auf Tablet oder Handy öffnen` : T`Noch ein Gerät verbinden`, box);
-  box.open = connect ? !['closed', 'done'].includes(localStorage.getItem('homepit-connect')) : false;
-  box.ontoggle = () => { if (connect && !(box.open && !localStorage.getItem('homepit-connect')) && !(!box.open && localStorage.getItem('homepit-connect') === 'done')) localStorage.setItem('homepit-connect', box.open ? 'open' : 'closed'); };
+  make('h2', connect?.Here ? T`Auf Tablet oder Handy öffnen` : T`Noch ein Gerät verbinden`, box);
   const body = make('div', '', box);
   if (connect && !connect.URL) {
     make('p', T`Keine Netzwerkadresse gefunden. Ist der PC mit deinem Netzwerk verbunden?`, body);
-    return;
+    return box;
   }
   const steps = make('ol', '', body);
   make('li', T`Verbinde das Gerät mit demselben WLAN wie den PC.`, steps);
-  make('strong', connect ? connect.URL : location.origin, make('li', T`Öffne dort den Browser und tippe oben in die Adresszeile:`, steps));
-  if (!connect) {
+  make('strong', connect?.URL || location.origin, make('li', T`Öffne dort den Browser und tippe oben in die Adresszeile:`, steps));
+  if (!connect?.Here) {
     make('li', T`Gib die PIN ein. Sie steht nur am PC: Klick dort auf das Symbol von HomePit neben der Uhr.`, steps);
-    return;
+    return box;
   }
   const pin = make('strong', connect.PIN.replace(/(...)/, '$1 '), make('li', T`Gib diese PIN ein. Das ist je Gerät nur einmal nötig:`, steps));
   pin.className = 'pin';
@@ -565,6 +623,7 @@ function drawConnect(parent) {
   make('figcaption', T`Oder ohne Tippen: Scanne den Code mit der Kamera.`, code);
   if (connect.Name) make('p', T`Geht die Adresse nicht, versuche ${connect.Name}.`, body);
   make('p', T`PIN und Code öffnen dein Cockpit. Gib sie nicht weiter.`, body);
+  return box;
 }
 let online = false;
 function drawHint() {
@@ -574,10 +633,11 @@ function drawHint() {
 }
 const homeHelp = {
   name: T`So funktioniert HomePit`, text: T`HomePit bringt dein Cockpit auf Tablets, Handys und weitere Monitore.`,
-  help: [T`Auf der Übersicht siehst du alles, was HomePit kann. Ein Tipp öffnet es, der Stern heftet es ganz oben an.`, T`In der Leiste wählst du erst den Bereich, zum Beispiel „Anzeigen“, dann die Ansicht. Das Haus führt immer zur Übersicht zurück.`, T`Die Zeile ganz oben zeigt Störungen vom Flugzeug. Rot heißt sofort handeln, Orange heißt bald ansehen.`, T`Das Kreuz blendet die Leiste aus, dann ist mehr Platz. Der Knopf mit den drei Strichen holt sie zurück.`, T`Jedes Gerät zeigt seine eigene Ansicht. So steht auf dem Tablet die Fluglage und auf dem Handy der Copilot.`],
+  help: [T`Die Leiste führt überall hin: erst der Bereich, zum Beispiel „Anzeigen“, dann die Ansicht. Das Haus bringt dich zur Übersicht zurück.`, T`Der Stern an einer Kachel heftet sie ganz oben an.`, T`Die Zeile ganz oben zeigt Störungen vom Flugzeug. Rot heißt sofort handeln, Orange heißt bald ansehen.`, T`Die vier Ecken oben rechts zeigen eine Ansicht groß, ohne Leiste. Der Knopf mit den drei Strichen holt sie zurück.`, T`Jedes Gerät zeigt seine eigene Ansicht. So steht auf dem Tablet die Fluglage und auf dem Handy der Copilot.`],
 };
 function toggleHelp(on) {
   help.hidden = !on;
+  document.getElementById('what').setAttribute('aria-expanded', !!on);
   if (!on) return;
   const v = view === 'home' ? homeHelp : views[view];
   help.textContent = '';
@@ -586,6 +646,20 @@ function toggleHelp(on) {
   make('p', v.text, help);
   const list = make('ul', '', help);
   for (const line of v.help) make('li', line, list);
+  // The page behind "Blick" has a longer help with pictures, and the list of all keys.
+  const longer = (text, tab) => {
+    const more = make('button', text, help);
+    more.type = 'button';
+    more.className = 'plain';
+    more.onclick = () => {
+      toggleHelp(false);
+      if (!views[view]?.frame) show('win');
+      wish = tab; // also a page that still loads gets there
+      tell();
+    };
+  };
+  if (v.more) longer(T`Mehr Hilfe mit Bildern`, 'help');
+  if (!views.win.optional) longer(T`Alle Tasten am PC`, 'keys');
   const close = make('button', T`Verstanden`, help);
   close.type = 'button';
   close.onclick = () => toggleHelp(false);
@@ -594,24 +668,47 @@ function toggleHelp(on) {
 }
 addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleHelp(false); });
 
+// Some languages have long words. All areas stay in sight, so on a narrow screen their names get smaller.
+function fitBar() {
+  for (const row of bar.children) {
+    const all = row.querySelectorAll('button');
+    for (const size of ['', 12, 11, 10, 9, 8]) {
+      for (const b of all) b.style.fontSize = size && `${size}px`;
+      if (row.scrollWidth <= row.clientWidth && [...all].every((b) => b.scrollWidth <= b.clientWidth)) break;
+    }
+  }
+}
 let group = null; // the one whose views the bar shows
+function browse(g) {
+  if (view !== 'home') show('home');
+  group = g;
+  show();
+  home.querySelector(`[data-group="${groups.indexOf(g)}"]`)?.scrollIntoView({ block: 'start' });
+}
 function show(next) {
   if (next && next !== view) toggleHelp(false);
   if (next && next !== view && views[next]) { opened[next] = (opened[next] || 0) + 1; localStorage.setItem('homepit-opened', JSON.stringify(opened)); }
   const back = next === 'home' && view !== 'home';
-  if (next) view = next;
+  if (next === view && views[view]?.frame && frames.get(keyOf(view))?.contentWindow) frames.get(keyOf(view)).contentWindow.postMessage({ tab: views[view].tab, again: true }, location.origin);
+  if (next) { view = next; wish = views[view]?.frame ? views[view].tab : ''; }
   if (next) group = groups.find((g) => g.label && g.ids.includes(view)) || null;
   if (group && next) group.last = view;
   localStorage.setItem('flypad-remote-view', view);
   location.replace(`#${view}${side === 2 ? '-fo' : ''}${document.body.classList.contains('nobar') ? '-pur' : ''}`);
   const [groupRow, viewRow] = bar.children;
   groupRow.textContent = viewRow.textContent = '';
-  icon(groupRow, '<path d="M3 11l9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>', T`Übersicht`, () => show('home')).setAttribute('aria-current', view === 'home');
+  const item = (name, svg, action, on) => {
+    const b = button(groupRow, '', action);
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>`;
+    make('span', name, b);
+    b.setAttribute('aria-current', on);
+  };
+  item(T`Übersicht`, '<path d="M3 11l9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>', () => { show('home'); home.scrollTop = 0; }, view === 'home' && !group);
   for (const g of groups) {
     const ids = usable(g);
-    if (!ids.length || !g.label) continue;
-    // A group goes back to the view that was last used there. The first time the pilot picks one, so nothing heavy starts unasked.
-    button(groupRow, g.label, () => { group = g; if (ids.length === 1) show(ids[0]); else if (g.last) show(g.last); else show(); }).setAttribute('aria-current', g === group);
+    if (!ids.length) continue;
+    // A group goes back to the view that was last used there. The first time the overview shows what is in it, so nothing heavy starts unasked.
+    item(g.label, g.icon, () => { if (ids.length === 1 || ids.includes(g.last)) show(ids.length === 1 ? ids[0] : g.last); else browse(g); }, g === group);
     if (g !== group) continue;
     for (const id of ids) {
       const b = button(viewRow, views[id].label, () => show(id));
@@ -620,12 +717,14 @@ function show(next) {
       b.setAttribute('aria-pressed', view === id);
     }
   }
-  if (group && (view === 'all' || views[view]?.sides)) button(viewRow, side === 1 ? T`Captain` : T`Copilot`, () => { side = 3 - side; show(); }).setAttribute('aria-label', side === 1 ? T`Anzeigen vom Captain, Tippen wechselt zum Copiloten` : T`Anzeigen vom Copiloten, Tippen wechselt zum Captain`);
-  if (group && (view === 'all' || views[view]?.sides)) viewRow.lastChild.className = 'side';
-  if (!views.set.optional) icon(groupRow, views.set.icon, views.set.name, () => show('set')).setAttribute('aria-current', view === 'set');
-  icon(groupRow, '<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 2M12 16.8v.1"/>', T`Was ist das hier?`, () => toggleHelp(help.hidden));
-  const hide = icon(groupRow, '<path d="M6 6l12 12M18 6L6 18"/>', T`Leiste ausblenden`, () => { document.body.classList.add('nobar'); show(); });
-  hide.classList.add('hide');
+  if (group && (view === 'all' || views[view]?.sides)) {
+    const seats = make('div', '', viewRow);
+    seats.className = 'seats';
+    seats.setAttribute('role', 'group');
+    seats.setAttribute('aria-label', T`Anzeigen von welchem Platz?`);
+    for (const [n, name] of [[1, T`Captain`], [2, T`Copilot`]]) button(seats, name, () => { side = n; show(); }).setAttribute('aria-pressed', side === n);
+  }
+  fitBar();
   const pressed = viewRow.querySelector('[aria-pressed=true]');
   if (pressed) pressed.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   home.hidden = view !== 'home';
@@ -635,8 +734,13 @@ function show(next) {
   if (back) { drawHome(); lookUp(); readLineups(); }
 }
 
+for (const b of document.querySelectorAll('#top .icon')) b.title = b.getAttribute('aria-label'); // by now in the pilot's language
+document.getElementById('what').onclick = () => toggleHelp(help.hidden);
+document.getElementById('large').onclick = () => { document.body.classList.add('nobar'); show(); };
 document.getElementById('open').onclick = () => { document.body.classList.remove('nobar'); show(); };
 const wanted = location.hash.slice(1).split('-');
+if (wanted[0] === 'win' && /^(aufbau|beamer|planer)$/.test(wanted[1])) first[wanted[0] = 'desk'] = `/fenster/${wanted[1]}`;
+if (wanted[0] === 'connect') { linking = true; wanted[0] = 'home'; } // from the settings page in a tab of its own
 for (const id of [localStorage.getItem('flypad-remote-view'), wanted[0]]) if (exists(id)) view = id;
 document.getElementById('alert').onclick = () => show('ewd');
 if (wanted.includes('fo')) side = 2;
@@ -651,6 +755,16 @@ addEventListener('hashchange', () => {
   show(id);
 });
 
+// The menu in a window of its own, see menu.go. When a newer one has opened, this one closes.
+const menu = Number(new URLSearchParams(location.search).get('menu')) || 0;
+if (menu) {
+  document.title = 'HomePit Menu'; // Cockpitfenster knows it by this name and keeps it above the frames
+  setInterval(async () => {
+    const newest = Number(await fetch('/setup/menu').then((r) => (r.ok ? r.text() : 0)).catch(() => 0));
+    if (newest > menu) close();
+  }, 1000);
+}
+
 // A window on the PC that HomePit opened itself. It tells the program where it lies, so it comes back there.
 const own = Number(new URLSearchParams(location.search).get('win')) || 0;
 if (own) {
@@ -662,7 +776,8 @@ if (own) {
   const post = (m, extra) => fetch('/window', { method: 'POST', body: JSON.stringify({ id: own, ...m }), ...extra });
   const place = () => {
     const full = matchMedia('(display-mode: fullscreen)').matches;
-    const at = full ? { x: (screen.availLeft || 0) + 40, y: (screen.availTop || 0) + 40, w: 0, h: 0 } : { x: screenX, y: screenY, w: outerWidth, h: outerHeight };
+    // Full screen starts at the corner of its monitor. screen.availLeft is not used, it can be 0 on every monitor.
+    const at = full ? { x: screenX + 40, y: screenY + 40, w: 0, h: 0 } : { x: screenX, y: screenY, w: outerWidth, h: outerHeight };
     return { ...at, full, view: location.hash.slice(1) };
   };
   let last = null;
@@ -689,10 +804,20 @@ addEventListener('resize', () => {
   const typing = pad && pad.contentDocument && /^(INPUT|TEXTAREA)$/.test(pad.contentDocument.activeElement?.tagName || '');
   if (typing && innerWidth === width) return;
   width = innerWidth;
+  fitBar();
   fit();
 });
 addEventListener('message', (e) => {
   if (e.origin === location.origin && e.data?.language) { localStorage.removeItem('flypad-remote-starts'); location.reload(); return; }
+  if (e.origin === location.origin && e.data?.show === 'connect') { linking = true; show('home'); document.getElementById('connect')?.scrollIntoView({ block: 'start' }); return; }
+  if (e.origin === location.origin && e.data?.at) { // the page behind "Blick" says what it shows
+    if (!views[view]?.frame || e.source !== frames.get(keyOf(view))?.contentWindow) return;
+    if (e.data.at === (wish === 'keys' ? 'help' : wish || views[view].tab)) wish = '';
+    else if (wish) tell();
+    else { const id = Object.keys(views).find((k) => views[k].frame && views[k].tab === e.data.at); if (id) show(id); }
+    return;
+  }
+  if (e.origin === location.origin && there(e.data?.show)) show(e.data.show); // a button on the settings page
   if (e.origin === location.origin && e.data?.lineup) { lineups = e.data.lineup.all; turnMine(e.data.lineup.now); }
   if (e.origin !== location.origin || !e.data || !e.data.flypad) return;
   for (const [key, f] of frames) if (f.contentWindow === e.source) states.set(key, e.data.flypad);
@@ -707,8 +832,9 @@ async function signedOut() {
 // A phone short of memory closes the page and loads it again, over and over. After three starts in a minute nothing heavy
 // is opened by itself any more.
 const starts = JSON.parse(localStorage.getItem('flypad-remote-starts') || '[]').filter((t) => Date.now() - t < 60000);
-localStorage.setItem('flypad-remote-starts', JSON.stringify([...starts, Date.now()]));
-const restarting = !own && starts.length >= 3;
+// A window that HomePit opens on the PC is no such start.
+if (!own && !menu) localStorage.setItem('flypad-remote-starts', JSON.stringify([...starts, Date.now()]));
+const restarting = !own && !menu && starts.length >= 3;
 if (restarting) view = 'home';
 document.addEventListener('click', awake.tap, true);
 watchAlerts(({ online: on, level, titles, isNew, known }) => {
@@ -734,7 +860,7 @@ watchAlerts(({ online: on, level, titles, isNew, known }) => {
     views.cam.optional = true;
     if (view === 'cam') view = 'win';
   }
-  // Settings, address and PIN are only there on the PC itself.
+  // Every device shows the same menu. Only the PC itself gets PIN and code, see main.go.
   connect = await fetch('/setup/connect').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (connect) views.set.optional = false;
   else if (view === 'set') view = 'home';

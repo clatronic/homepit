@@ -908,7 +908,7 @@ func (a *assistant) connectWingman() (string, error) {
 	}
 	if err := ask("GET", "/configs", nil, nil, &profiles); err != nil {
 		log.Printf("Wingman AI: %v", err)
-		return "", fmt.Errorf("Wingman AI antwortet nicht. Starte es zuerst auf diesem PC und drück dann noch einmal.")
+		return "", fmt.Errorf("Wingman AI antwortet nicht. Starte es zuerst am PC und drück dann noch einmal.")
 	}
 	var profile struct{ Name string }
 	if json.Unmarshal(profiles.Current, &profile) != nil || profile.Name == "" {

@@ -31,6 +31,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"rsc.io/qr"
@@ -39,7 +40,7 @@ import (
 // goodNews stands in the place of a problem once the aircraft is ready.
 const goodNews = "Der A32NX ist jetzt erweitert. Du kannst den Simulator starten."
 
-const version = "0.41"
+const version = "0.46"
 const versionLine = "flypad-remote " + version
 
 //go:embed web
@@ -225,10 +226,12 @@ func simBridge(lang func() string) http.Handler {
 // server is what the pages and the settings share. The settings can change key, PIN and aircraft while it runs.
 type server struct {
 	hub   *hub
+	coach *coach
 	desk  *desk
 	dir   string // settings folder
 	port  int
-	short bool // port 80 works too
+	short bool         // port 80 works too
+	menu  atomic.Int64 // the number of the newest window with the menu, see menu.go
 	quit  chan struct{}
 
 	mu       sync.Mutex
@@ -454,9 +457,6 @@ func (s *server) handler() (http.Handler, error) {
 	guard := &pinGuard{}
 	visits := &visitLog{}
 	suffix := fmt.Sprintf(":%d", port)
-	if s.short {
-		suffix = "" // port 80 needs no number behind the address
-	}
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
@@ -475,7 +475,8 @@ func (s *server) handler() (http.Handler, error) {
 	mux.HandleFunc("/start", s.start)
 	mux.HandleFunc("/ready", s.ready)
 	mux.Handle("/flights/", newFlights(s.dir))
-	mux.Handle("/coach/", newCoach(s.dir))
+	s.coach = newCoach(s.dir)
+	mux.Handle("/coach/", s.coach)
 	mux.Handle("/landings/", newLandings(s.dir, h))
 	mux.Handle("/taxi/", &taxiCharts{dial: dialSim, seen: map[string]seenChart{}})
 	mcdu := simBridge(s.lang)
@@ -518,6 +519,60 @@ func (s *server) handler() (http.Handler, error) {
 		aircraft.ServeHTTP(w, r)
 	})
 
+	// The overview and the settings are the same everywhere. Only the PC itself gets what opens the cockpit to others.
+	connect := func(w http.ResponseWriter, here bool) {
+		key, pin := s.secrets()
+		var a address
+		if list := addressesOf(suffix, key); len(list) > 0 {
+			a = list[0]
+		}
+		s.mu.Lock()
+		problem := s.problem
+		s.mu.Unlock()
+		v := map[string]any{"Here": here, "URL": a.URL, "Name": nameAddress(suffix), "Problem": problem, "Good": problem == goodNews, "Langs": languageNames, "Update": s.updateNews()}
+		if here {
+			v["PIN"], v["QR"] = pin, a.QR
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Cache-Control", "no-store")
+		json.NewEncoder(w).Encode(v)
+	}
+	settings := func(w http.ResponseWriter, here bool) {
+		key, pin := s.secrets()
+		list := addressesOf(suffix, key)
+		short := ""
+		if s.short && len(list) > 0 {
+			short = strings.TrimSuffix(list[0].URL, suffix) // port 80 needs no number behind the address
+		}
+		sim, _ := h.status()
+		devices := h.others()
+		s.mu.Lock()
+		folder, problem, seat := s.folder, s.problem, s.seat
+		s.mu.Unlock()
+		open := "/?k=" + key
+		if !here {
+			pin, folder, open = "", "", "/"
+			for i := range list {
+				list[i].Link, list[i].QR = "", ""
+			}
+		}
+		set := s.desk.get()
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Header().Set("X-Frame-Options", "SAMEORIGIN")
+		setup.Execute(w, map[string]any{"Here": here, "Open": open, "Version": version, "Mark": mark, "Folder": folder, "Problem": problem, "Good": problem == goodNews, "Autostart": autostart(), "CanDesktop": canDesktop(), "Desktop": onDesktop(), "Port": port, "Manual": set.Manual, "CanFrame": frameProgram() != "", "Frames": !set.NoFrames, "Bare": !set.NoSeat, "Seat": seat, "SeatClass": seatClass(seat), "Silent": set.Silent, "Headset": set.Headset, "Assistant": s.assistant.state(), "Windows": s.rows(), "Views": s.viewRows(), "Lang": s.lang(), "Langs": languageNames, "Addresses": list, "Short": short, "PIN": pin, "Name": nameAddress(suffix), "Sim": sim, "Devices": devices, "Update": s.updateNews(), "CanUpdate": updateURL != "", "Updates": !set.NoUpdates})
+	}
+	mux.HandleFunc("GET /setup", func(w http.ResponseWriter, _ *http.Request) { settings(w, false) })
+	mux.HandleFunc("GET /setup/connect", func(w http.ResponseWriter, _ *http.Request) { connect(w, false) })
+	mux.HandleFunc("GET /setup/version", func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, versionLine) })
+	mux.HandleFunc("/setup/do", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost || !sameOrigin(r) {
+			http.Error(w, "forbidden", http.StatusForbidden)
+			return
+		}
+		s.do(w, r, false)
+	})
+
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/agent" {
 			// Only the simulator on this PC. A web page sends its http(s) origin, or "null" from a frame in a sandbox. Nobody knows
@@ -528,6 +583,10 @@ func (s *server) handler() (http.Handler, error) {
 				return
 			}
 			h.serve(w, r, true)
+			return
+		}
+		if r.URL.Path == "/setup/proof" { // before the PIN, it gives nothing away
+			s.proof(w, r)
 			return
 		}
 		if r.URL.Path == "/mcp" {
@@ -566,31 +625,16 @@ func (s *server) handler() (http.Handler, error) {
 				http.Error(w, "forbidden", http.StatusForbidden)
 				return
 			}
-			s.do(w, r)
+			s.do(w, r, true)
 			return
-		case r.URL.Path == "/setup/connect": // for the overview on this PC
-			var a address
-			if list := addressesOf(suffix, key); len(list) > 0 {
-				a = list[0]
-			}
-			s.mu.Lock()
-			problem := s.problem
-			s.mu.Unlock()
-			w.Header().Set("Content-Type", "application/json")
-			w.Header().Set("Cache-Control", "no-store")
-			json.NewEncoder(w).Encode(map[string]any{"URL": a.URL, "QR": a.QR, "PIN": pin, "Name": nameAddress(suffix), "Problem": problem, "Good": problem == goodNews, "Langs": languageNames, "Update": s.updateNews()})
+		case r.URL.Path == "/setup/menu":
+			s.menuWindow(w, r)
+			return
+		case r.URL.Path == "/setup/connect":
+			connect(w, true)
 			return
 		case r.URL.Path == "/setup":
-			list := addressesOf(suffix, key)
-			sim, _ := h.status()
-			devices := h.others()
-			s.mu.Lock()
-			folder, problem, seat := s.folder, s.problem, s.seat
-			s.mu.Unlock()
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			w.Header().Set("Cache-Control", "no-store")
-			w.Header().Set("X-Frame-Options", "SAMEORIGIN")
-			setup.Execute(w, map[string]any{"Version": version, "Mark": mark, "Coach": "/?k=" + key + "#coach", "View": "/?k=" + key + "#win", "Folder": folder, "Problem": problem, "Good": problem == goodNews, "Autostart": autostart(), "Port": port, "Manual": s.desk.get().Manual, "CanFrame": frameProgram() != "", "Frames": !s.desk.get().NoFrames, "Bare": !s.desk.get().NoSeat, "Seat": seat, "SeatClass": seatClass(seat), "Silent": s.desk.get().Silent, "Headset": s.desk.get().Headset, "Assistant": s.assistant.state(), "Windows": s.rows(), "Views": s.viewRows(), "Lang": s.lang(), "Langs": languageNames, "Addresses": list, "PIN": pin, "Name": nameAddress(suffix), "Sim": sim, "Devices": devices, "Visits": visits.recent(), "Update": s.updateNews(), "CanUpdate": updateURL != "", "Updates": !s.desk.get().NoUpdates})
+			settings(w, true)
 			return
 		}
 		allow := func() {
@@ -691,9 +735,12 @@ func fail(text string, values ...string) {
 	os.Exit(1)
 }
 
+// stay keeps a request that carries our key from being sent on to another address.
+func stay(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+
 // runningVersion asks the program that holds the port what it is.
 func runningVersion(base string) string {
-	client := http.Client{Timeout: 20 * time.Second} // one that has just been started may still extend the aircraft
+	client := http.Client{Timeout: 20 * time.Second, CheckRedirect: stay} // one that has just been started may still extend the aircraft
 	res, err := client.Get(base + "/setup/version")
 	if err != nil {
 		return ""
@@ -717,7 +764,7 @@ func quitRunning(base, dir string, closing bool) bool {
 		return false
 	}
 	req.Header.Set("X-FlyPad-Key", strings.TrimSpace(string(key)))
-	client := http.Client{Timeout: 3 * time.Second}
+	client := http.Client{Timeout: 3 * time.Second, CheckRedirect: stay}
 	if closing {
 		req.Header.Set("X-FlyPad-Close", "1")
 		client.Timeout = 12 * time.Second
@@ -764,10 +811,7 @@ func main() {
 	s.hub.start = func() any { return s.desk.get().Start.plan() }
 	setupURL := s.base() + "/setup"
 	// The overview says how to open it on other devices, and the settings are one of its views on this PC.
-	overview := func() {
-		key, _ := s.secrets()
-		openPage(s.base() + "/?k=" + key + "#home")
-	}
+	overview := func() { s.openMenu("home", mainDisplay()) }
 
 	if *quit {
 		quitRunning(s.base(), dir, *closing)
@@ -813,7 +857,8 @@ func main() {
 				_, err := os.Stat(filepath.Join(p, filepath.FromSlash(name)))
 				return errors.Is(err, fs.ErrNotExist)
 			})
-			changed, _, err := extend(true, dir, p, func(bool) map[string]string { return files }, false, -1)
+			changed, failed, err := extend(true, dir, p, func(bool) map[string]string { return files }, false, -1)
+			err = cmp.Or(err, failed) // the model could not be brought back, its originals are still kept
 			if err != nil {
 				text += fmt.Sprintf("%s: %v\n", p, err)
 				bad = true
@@ -867,7 +912,7 @@ func main() {
 		case version:
 			if !*auto && !*noBrowser {
 				if s.key, err = loadSecret("key.txt", regexp.MustCompile(`^\S{12,}$`), newKey); err == nil {
-					overview()
+					askMenu(s.base(), s.key, "home")
 				}
 			}
 			return
@@ -912,7 +957,7 @@ func main() {
 		go serve(short, handler)
 	}
 	go func() { fail("{0}", serve(ln, handler).Error()) }()
-	log.Printf("HomePit %s läuft. Adresse, PIN und QR-Code: %s", version, setupURL)
+	log.Printf("HomePit %s läuft. Einstellungen: %s", version, setupURL)
 	if !*auto && !*noBrowser {
 		overview()
 	}
@@ -933,7 +978,9 @@ func main() {
 			log.Printf("Cockpitfenster: %v", err)
 		}
 	}
-	wait(overview, func() { openPage(setupURL) }, again, s.quit, s.lang, func() string { return s.updateNews()["Version"] })
+	// Its symbol next to the clock is gone, so it ends with this one. Not when another version takes over, that starts it anew.
+	bye := func() { s.askFrames("state", []byte(`{"Press":"end"}`)) }
+	wait(overview, func() { s.openMenu("set", mainDisplay()) }, again, s.quit, s.lang, func() string { return s.updateNews()["Version"] }, bye)
 }
 
 func accessCookie(key string) *http.Cookie {

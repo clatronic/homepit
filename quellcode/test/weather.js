@@ -65,6 +65,24 @@ const near = (a, b, what, by = 0.02) => assert(Math.abs(a - b) <= by * Math.max(
     await falling(8, 1, 1, 'Schnee');
     await falling(2, 0, 9, 'keiner');
 
+    // the time of day: Frankfurt at the end of June, two hours ahead of UTC
+    for (const v of [['E:ZULU TIME', 45000], ['E:LOCAL TIME', 52200], ['E:ZULU DAY OF YEAR', 172], ['PLANE LATITUDE', 50.03], ['PLANE LONGITUDE', 8.57]]) sim.stdin.write(`${JSON.stringify(v)}\n`);
+    await page.waitForFunction(() => document.getElementById('nowTime').textContent === '14:30 am Flugzeug, 12:30 UTC');
+    const shown = await page.$$eval('#hours small', (l) => l.map((e) => { const [h, m] = e.textContent.split(':').map(Number); return h * 60 + m; }));
+    [5 * 60 + 45, 13 * 60 + 28, 21 * 60 + 8, 21 * 60 + 58, 60 + 28].forEach((m, i) => assert(Math.abs(shown[i] - m) <= 6, `sun ${i}: ${shown[i]} instead of ${m}`)); // sunrise 5:15, sunset 21:38
+    const sets = () => log.filter((l) => l[0] === 'set' && l[1].startsWith('K:ZULU')).map((l) => l[2]);
+    await page.tap('#hours button:nth-child(2)');
+    await page.waitForSelector('text=Stelle die Uhr');
+    for (let i = 0; sets().length < 2 && i < 40; i++) await sleep(50);
+    assert.equal(sets()[0] * 60 + sets()[1], shown[1] - 120);
+    sim.stdin.write(`${JSON.stringify(['E:ZULU TIME', (shown[1] - 120) * 60 + 3])}\n${JSON.stringify(['E:LOCAL TIME', shown[1] * 60 + 3])}\n`);
+    await page.waitForSelector('text=Die Uhr steht jetzt auf 13:');
+    await page.fill('#exact', '01:05'); // the day before in UTC
+    await page.tap('#setTime');
+    for (let i = 0; sets().length < 4 && i < 40; i++) await sleep(50);
+    assert.deepEqual(sets().slice(2), [23, 5]);
+    await page.waitForSelector('text=hat die Uhrzeit nicht angenommen');
+
     // from live weather: a preset takes over first, then our values, on the ground at once
     await card('rain');
     await shell.screenshot({ path: path.join(dir, 'wetter.png') });

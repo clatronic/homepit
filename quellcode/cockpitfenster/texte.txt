@@ -26,7 +26,9 @@ Der Abstand muss zwischen 30 und {0} cm liegen.
 Der Blick nach draußen ließ sich nicht einrichten: {0}
 Der Hauptschalter für alles, was HomePit über das Bild vom Simulator legt.
 Der Mittelpfosten steht in der Mitte, die beiden Frontscheiben links und rechts davon.
+Der PC erreicht GitHub nicht.
 Der Rahmen leuchtet mit jedem Blitz auf, in Wolken und Nebel auch mit den Blinklichtern des Flugzeugs (Strobes).
+Die Datei ließ sich nicht speichern.
 Die Einstellungen des Simulators sehen anders aus als erwartet.
 Die Einstellungen des Simulators wurden nicht gefunden.
 Die Feinabstimmung geht bis 120 Grad.
@@ -50,6 +52,7 @@ Die Rahmen kommen von dem Flugzeug, das du gerade fliegst.
 Die Rahmen leuchten so hell, wie die Lichter an Panel, Decke und Anzeigen eingestellt sind.
 Die Rahmen verschieben sich, wenn du dich bewegst. Eine Webcam sieht, wo dein Kopf ist, an diesem PC oder an einem Laptop.
 Die Winkel stehen nicht in den Einstellungen des Simulators.
+Die geladene Datei ist nicht die richtige.
 Diese Fassung von HomePit kennt mehrere Monitore noch nicht.
 Diese Fassung von HomePit kennt nur drei Monitore.
 Diesen Aufbau kennt das Programm nicht.
@@ -63,7 +66,6 @@ Ein eingerichteter Monitor fehlt.
 Eingetragen.
 Eis und Beschlag
 Es muss 0.24 oder neuer sein.
-Strg+Alt+J: fertig
 Fallen auf die Scheibe, wenn es im Simulator regnet.
 Fenster
 Fensterrahmen
@@ -71,10 +73,12 @@ Fertig, die Fenster sind angelegt.
 Fluglage, Navigation und Systemanzeige (PFD, ND, ECAM) spiegeln sich nachts schwach in der Scheibe.
 Für den Blick nach draußen braucht es noch eine Kamera.
 Ganz außen geht erst ein Monitor, wenn daneben schon einer steht.
+GitHub gibt die Datei gerade nicht heraus.
 Großes Fenster
 Hol dir zuerst eine neuere.
-Hol es mit Umschalt+Windows+Pfeiltaste auf den mittleren Monitor und beende den Simulator danach einmal.
 Hol es mit Umschalt+Windows+Pfeiltaste auf den Monitor, den du hier eingerichtet hast, und beende den Simulator danach einmal.
+Hol es mit Umschalt+Windows+Pfeiltaste auf den mittleren Monitor und beende den Simulator danach einmal.
+HomePit hat sie verworfen.
 HomePit läuft nicht.
 HomePit läuft schon. Du findest es unten rechts neben der Uhr.
 Immer
@@ -114,6 +118,7 @@ Ohne Instrumente
 Ohne Rahmen
 Ohne: {0}
 Platz: {0}
+Prüfe das Internet und versuche es noch einmal.
 Prüfe, ob beides in Zentimetern eingetragen ist.
 Rahmen ausrichten (Strg+Alt+J)
 Rahmen und Effekte zeigen
@@ -130,17 +135,20 @@ Scheibenwischer
 Schlieren, Ränder von Tropfen und Insekten auf der Scheibe.
 Schmutz und Insekten
 Schnell
+Sieh nach, ob dein Virenschutz sie blockiert.
 Solange ein Menü offen ist
 Solange er läuft, überschreibt er diese Einstellungen.
 Spiegelung der Instrumente
 Starte es, dann trägt der Assistent alles ein.
 Starte ihn einmal, beende ihn wieder und tippe dann noch einmal auf „Eintragen“.
 Stimmung
+Strg+Alt+J: fertig
 Strg+Alt+{0}
 Stärke
 Suche im WLAN nach der Kopfkamera.
 Tag
 Versuch es noch einmal.
+Versuche es später noch einmal.
 Vom Sitz
 Von welchem Platz?
 Vorgemerkt.

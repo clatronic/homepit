@@ -50,6 +50,7 @@ const (
 	popup                                                      = 0x80000000
 	wmHotKey                                                   = 0x312
 	keyFrames, keyRain, keySliders, keyView, keyHead, keyAlign = 1, 2, 3, 4, 5, 6
+	keyTrack, keyCentre, keyHigher, keyLower                   = 7, 8, 9, 10
 )
 
 type rect struct{ left, top, right, bottom int32 }
@@ -427,6 +428,7 @@ func (o *overlay) board() {
 		o.look(true)
 	}
 	o.follow()
+	o.followTrack()
 }
 
 // framesFor returns the frames for a mode of "plane". last are those that show until now.
@@ -650,6 +652,9 @@ func (o *overlay) wish(v wish) state {
 		o.fx.flash, o.fx.up = -1, math.NaN() // both are placed anew
 	}
 	o.followHead()
+	if v.Track != nil {
+		o.changeTrack(func(t *track) { *t = t.with(v.Track) })
+	}
 	if f := o.press[v.Press]; f != nil {
 		f(o)
 	}
@@ -695,6 +700,7 @@ func (o *overlay) wish(v wish) state {
 	}
 	s := state{options: o.opt.copy(), Visible: o.visible, Rain: o.rain > 0, Sim: o.sim, Height: o.height, Most: cockpit.Most, Page: o.page, Missing: o.missing, Features: featuresNow(o.craft, o.opt.mode("plane")), Plane: o.seatName(), Cabin: o.sim.Sim && !o.craft.other(), Nose: o.sim.Sim && !o.sim.Seat && !o.craft.other()}
 	s.Aligning = o.align != nil
+	s.Track = tracker.state(o.opt.track())
 	s.Notes = map[string]string{"head": o.headNote()}
 	form := shape(o.shown, o.opt.Desk)
 	for _, place := range allPlaces {
@@ -740,6 +746,15 @@ func (o *overlay) run() {
 			log.Printf("Strg+Alt+%c ist schon vergeben: %v", rune(key), err)
 		}
 	}
+	const again = controlAlt &^ 0x4000 // also while it is held down
+	for _, k := range []struct {
+		id, how, key uintptr
+		name         string
+	}{{keyTrack, controlAlt, 'H', "H"}, {keyCentre, controlAlt, 'M', "M"}, {keyHigher, again, 0x21, "Bild auf"}, {keyLower, again, 0x22, "Bild ab"}} {
+		if ok, _, err := registerHotKey.Call(0, k.id, k.how, k.key); ok == 0 {
+			log.Printf("Strg+Alt+%s ist schon vergeben: %v", k.name, err)
+		}
+	}
 	o.visible, o.rain = o.wanted()
 	o.freeZoom(o.opt.zooms())
 	o.arrange()
@@ -753,7 +768,10 @@ func (o *overlay) run() {
 		}
 	}
 	o.press["align"] = (*overlay).toggleAlign
+	o.press["centre"] = func(*overlay) { tracker.center() }
+	o.press["opentrack"] = func(*overlay) { go tracker.fetch() }
 	o.followHead()
+	o.followTrack()
 	frame := 66 * time.Millisecond
 	last, looked, seen := time.Now(), time.Now(), time.Time{}
 	for {
@@ -793,6 +811,15 @@ func (o *overlay) run() {
 						o.opt.set("head", cmp.Or(o.opt.Head, 2))
 					}
 					o.followHead()
+					o.followTrack()
+				case keyTrack:
+					o.changeTrack(func(t *track) { t.On = !t.On })
+				case keyCentre:
+					tracker.center()
+				case keyHigher:
+					o.changeTrack(func(t *track) { t.High++ })
+				case keyLower:
+					o.changeTrack(func(t *track) { t.High-- })
 				case keyAlign:
 					o.toggleAlign()
 				case keySliders:

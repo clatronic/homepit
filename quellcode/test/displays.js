@@ -61,7 +61,7 @@ function simBridge() {
     // PIN
     const pin = fs.readFileSync(path.join(shots, 'cfg/FlyPadRemote/pin.txt'), 'utf8');
     assert.match(pin, /^\d{6}$/);
-    assert.match(await (await fetch(`${base}/setup`)).text(), new RegExp(pin));
+    assert.match(await (await fetch(`${base}/setup/connect`)).text(), new RegExp(pin));
     await page.goto(base);
     await page.screenshot({ path: path.join(shots, 'pin.png') });
     await page.fill('#pin', pin === '000000' ? '111111' : '000000');

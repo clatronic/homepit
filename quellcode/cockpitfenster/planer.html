@@ -91,6 +91,10 @@ a.plain { display: inline-block; background: #2a3750; color: inherit; border: 1p
 'use strict';
 words(document.documentElement);
 if (window.parent !== window) window.parent.postMessage({ flypad: 'online' }, location.origin); // inside flyPad Remote
+if (window.parent !== window) { // the bar of HomePit leads to the other parts
+  window.parent.postMessage({ at: 'desk' }, location.origin);
+  addEventListener('message', (e) => { const to = e.data?.tab; if (e.origin === location.origin && to && (to !== 'desk' || e.data.again)) location.href = `./${to === 'look' ? '' : `?${to}`}${location.hash}`; });
+}
 const $ = (id) => document.getElementById(id);
 const num = (v, d = 0) => count(v, d);
 const rad = Math.PI / 180, tilt = (v) => Math.atan(v) / rad, sin = (v) => Math.sin(v * rad), cos = (v) => Math.cos(v * rad);

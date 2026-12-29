@@ -58,7 +58,7 @@ var features = []feature{
 			""}},
 	{Key: "chair", Group: "Blick", Name: "Von welchem Platz?", Always: true, Modes: []string{"Captain", "Mitte", "Copilot"}},
 	{Key: "wheel", Group: "Blick", Name: "Zoom mit dem Mausrad", Text: "Drehst du am Rad, siehst du mehr oder weniger von der Landschaft. Nur im normalen Zoom gehen die Bilder von Monitor zu Monitor nahtlos weiter.", Button: "Normaler Zoom"},
-	{Key: "menus", Group: "Fenster", Name: "Menüs freihalten", Text: "Bewegst du die Maus, treten die Rahmen auf diesem Monitor zurück, damit du die Menüs des Simulators siehst. Danach kommen sie von selbst wieder. Auch über anderen Programmen erscheinen sie nicht.",
+	{Key: "menus", Group: "Fenster", Name: "Menüs freihalten", Text: "Bewegst du die Maus, verschwinden die Rahmen kurz. So kommst du an die Menüs vom Simulator. Auch über anderen Programmen sind sie ausgeblendet.",
 		Modes: []string{"Solange ein Menü offen ist", "Nur bei Mausbewegung"}, Each: eachOff},
 	{Key: "light", Group: "Fenster", Name: "Licht im Cockpit", Text: "Wie hell die Rahmen sind.", Modes: []string{"Wie draußen", "Tag", "Dämmerung", "Nacht"}, Always: true, Each: eachOwn},
 	{Key: "head", Group: "Fenster", Name: "Kopfbewegung", Text: "Die Rahmen verschieben sich, wenn du dich bewegst. Eine Webcam sieht, wo dein Kopf ist, an diesem PC oder an einem Laptop.",

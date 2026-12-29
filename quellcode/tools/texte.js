@@ -44,11 +44,11 @@ const FROM_GO = [
   'Die PIN braucht genau sechs Ziffern.', 'Neue PIN gespeichert. Angemeldete Geräte bleiben angemeldet.', 'Alle Geräte sind abgemeldet. Sie brauchen beim nächsten Öffnen wieder die PIN.', 'Unbekannte Einstellung.', 'Windows erlaubt das nicht: {0}',
   'Diesen Blick gibt es nicht.', 'Dieses Wetter lässt sich nicht merken.', 'Gemerkt.', 'Entfernt.',
   // lineup.go, report.go, update.go
-  'Gib dem Aufbau zuerst einen Namen.', 'Der Name ist zu lang.', 'Mehr als acht Aufbauten gehen nicht. Lösche zuerst einen.', 'Diesen Aufbau gibt es nicht mehr.', 'Es gibt nichts mehr rückgängig zu machen.', 'Rückgängig gemacht.', 'Gelöscht.',
-  'Die neue Version ließ sich nicht prüfen. Es wurde nichts installiert.', 'HomePit {0} ist da. Möchtest du jetzt aktualisieren?', 'HomePit lädt die neue Version und startet dann neu. Deine Einstellungen bleiben.', 'Die neue Version ließ sich nicht laden. Versuche es später noch einmal.', 'Es gibt gerade keine neuere Version.',
+  'Gib zuerst einen Namen ein.', 'Der Name ist zu lang.', 'Mehr als acht gespeicherte Einstellungen gehen nicht. Lösche zuerst eine.', 'Diese Einstellung gibt es nicht mehr.', 'Es gibt nichts mehr rückgängig zu machen.', 'Rückgängig gemacht.', 'Gelöscht.',
+  'Die neue Version ließ sich nicht prüfen. Es wurde nichts installiert.', 'HomePit {0} ist da. Möchtest du jetzt aktualisieren?', 'Das geht nur am PC.', 'HomePit lädt die neue Version und startet dann neu. Deine Einstellungen bleiben.', 'Die neue Version ließ sich nicht laden. Versuche es später noch einmal.', 'Es gibt gerade keine neuere Version.',
   'Beende zuerst den Simulator. Dann aktualisiert HomePit sich in Ruhe.', 'Die neue Version wird schon geladen.', 'Das Fenster steht wieder in der Liste.',
   // bare.go
-  'Geht mit diesem A32NX nicht, alles andere läuft: {0}', 'Wird umgestellt, sobald der Simulator beendet ist', 'Eingerichtet', 'Eingerichtet. Du kannst den Simulator starten.', 'Aus, das Flugzeug ist im Original',
+  'Geht mit deiner Version des A32NX nicht. Alles andere läuft', 'Wird umgestellt, sobald der Simulator beendet ist', 'Eingerichtet', 'Eingerichtet. Du kannst den Simulator starten.', 'Aus, das Flugzeug ist im Original',
   'die Änderung ließe sich nicht zurücknehmen', 'es fehlen Dateien des Flugzeugmodells', 'seine Kameras lassen sich nicht ergänzen',
   // main.go
   'Der A32NX ist jetzt erweitert. Du kannst den Simulator starten.', 'Der FlyByWire A32NX wurde nicht gefunden. Trag unten unter „Mehr Einstellungen“ seinen Ordner ein.',
@@ -64,12 +64,12 @@ const FROM_GO = [
   'Das Programm ließ sich nicht starten.', 'Der Blick ist gerade ausgeschaltet', 'Dieser Teil von HomePit steuert, was deine Monitore zeigen, und zeichnet Fensterrahmen und Regen.', 'Jetzt starten',
   'HomePit läuft', 'HomePit öffnen', 'Einstellungen, Adresse und PIN', 'Gemerkte Fenster öffnen', 'Beenden',
   // wingman.go
-  'Wingman AI antwortet nicht. Starte es zuerst auf diesem PC und drück dann noch einmal.', 'Wingman AI hat gerade kein Profil geladen. Öffne dort zuerst dein Profil.', 'Wingman AI nimmt die Verbindung nicht an. Es braucht dafür Version 2.0 oder neuer.',
+  'Wingman AI antwortet nicht. Starte es zuerst am PC und drück dann noch einmal.', 'Wingman AI hat gerade kein Profil geladen. Öffne dort zuerst dein Profil.', 'Wingman AI nimmt die Verbindung nicht an. Es braucht dafür Version 2.0 oder neuer.',
   'Eingetragen, aber die Wingmen waren nicht lesbar: {0}', 'Eingetragen, aber kein Wingman ließ sich verbinden. Schalte HomePit bei deinem Wingman unter MCP selbst ein.', 'Verbunden mit {0} im Profil „{1}“. Sag zum Beispiel: Fahrwerk raus.',
   'Eingerichtet, zuletzt benutzt am {0} um {1} Uhr', 'Verbunden, zuletzt benutzt gerade eben', 'Verbunden, zuletzt benutzt um {0} Uhr',
   // installer.nsi, 0 is the version
   'HomePit {0} installieren', 'HomePit ist installiert', 'Dieses Programm bringt flyPad, Anzeigen und Schalter des FlyByWire A32NX in den Browser.',
-  'Beende vorher den Simulator. HomePit hieß bis Version 0.35 „flyPad Remote“ und ersetzt es. PIN, Einstellungen und angemeldete Geräte bleiben erhalten.', 'Fragt später die Windows-Firewall, erlaube private Netzwerke.', 'HomePit jetzt starten',
+  'Beende vorher den Simulator. HomePit hieß bis Version 0.35 „flyPad Remote“ und ersetzt es. PIN, Einstellungen und angemeldete Geräte bleiben erhalten.', 'Fragt später die Windows-Firewall, erlaube private Netzwerke.', 'HomePit jetzt starten', 'Verknüpfung auf dem Desktop anlegen',
   'Du findest HomePit als Symbol neben der Uhr, dort öffnest du auch die Einstellungen. Da stellst du auch ein, ob es mit Windows startet.', 'Die Datei UserCfg.opt ist schreibgeschützt. Entferne in ihren Eigenschaften den Haken bei „Schreibgeschützt“ und versuche es noch einmal.', 'Die Einstellungen sind gerade nicht lesbar. Starte HomePit neu.', 'Das MCDU kommt von SimBridge, und SimBridge läuft gerade nicht.', 'Starte es auf dem PC, zum Beispiel über den FlyByWire Installer. Diese Seite versucht es von selbst wieder.', 'Starte den Simulator erst, wenn HomePit läuft.',
   'Die Erweiterung ließ sich nicht aus dem A32NX entfernen. Läuft der Simulator noch? Dann tippe auf „Nein“, beende ihn und deinstalliere noch einmal. Siehst du ihn nicht mehr, starte den PC neu und deinstalliere dann. Trotzdem weitermachen?', 'Auch PIN, Einstellungen und gespeicherte Zugangsdaten löschen?',
 ];

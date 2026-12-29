@@ -119,14 +119,18 @@ func original(data []byte, xml bool) ([]byte, error) {
 	return leer.Original(data)
 }
 
-// showModel gives a changed model its original files back. For any other it is empty.
-func showModel(dir, pkg string) files {
+// showModel gives a changed model its original files back. For any other it is empty. An error means that a model we have
+// changed cannot be brought back now.
+func showModel(dir, pkg string) (files, error) {
+	_, err := os.Stat(kept(dir, pkg))
+	changed := err == nil
 	names, err := modelFiles(pkg)
 	if err != nil {
-		return nil
+		if _, gone := os.Stat(filepath.Join(pkg, filepath.FromSlash(modelFolder))); !changed || errors.Is(gone, os.ErrNotExist) {
+			return nil, nil
+		}
+		return nil, err
 	}
-	_, err = os.Stat(kept(dir, pkg))
-	changed := err == nil
 	out := files{}
 	for _, name := range names {
 		if !changed {
@@ -145,14 +149,14 @@ func showModel(dir, pkg string) files {
 		}
 	}
 	if !changed {
-		return nil
+		return nil, nil
 	}
-	return out
+	return out, nil
 }
 
 // extend brings the aircraft into the wanted state: our scripts, and the model that vanishes for the cameras on the seats
-// if first, the number of our first camera, comes with bare. If the model cannot be changed, the rest still works, and
-// failed says why.
+// if first, the number of our first camera, comes with bare. If the model cannot be changed or brought back, the rest still
+// works, and failed says why.
 func extend(really bool, dir, pkg string, scripts func(bare bool) map[string]string, bare bool, first int) (changed bool, failed, err error) {
 	if bare {
 		if first < 0 {
@@ -168,23 +172,27 @@ func extend(really bool, dir, pkg string, scripts func(bare bool) map[string]str
 		}
 	}
 	all := blocks(scripts(false))
-	maps.Copy(all, showModel(dir, pkg))
-	if changed, err = applyIf(really, pkg, all); err == nil && (really || !changed) {
+	back, stuck := showModel(dir, pkg)
+	if failed == nil {
+		failed = stuck
+	}
+	maps.Copy(all, back)
+	if changed, err = applyIf(really, pkg, all); err == nil && stuck == nil && (really || !changed) {
 		os.RemoveAll(kept(dir, pkg))
 		os.Remove(filepath.Dir(kept(dir, pkg))) // only if it is empty
 	}
 	return changed, failed, err
 }
 
-const seatFailed = "Geht mit diesem A32NX nicht, alles andere läuft"
+const seatFailed = "Geht mit deiner Version des A32NX nicht. Alles andere läuft"
 
 // seatState says on the settings page what became of the switch.
 func seatState(bare, waiting bool, failed error) string {
 	switch {
 	case waiting:
 		return "Wird umgestellt, sobald der Simulator beendet ist"
-	case bare && failed != nil:
-		return fmt.Sprintf("%s: %v", seatFailed, failed)
+	case failed != nil:
+		return seatFailed
 	case bare:
 		return "Eingerichtet"
 	}

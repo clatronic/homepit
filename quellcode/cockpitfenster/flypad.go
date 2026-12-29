@@ -87,6 +87,29 @@ func (f flypad) monitors(what any) (s flyState, err error) {
 	return s, nil
 }
 
+// menu has HomePit open its own menu on this monitor. An older HomePit does not know how.
+func (f flypad) menu(view string, on display) error {
+	key, err := os.ReadFile(filepath.Join(f.dir, "key.txt"))
+	if err != nil {
+		return errNoFlypad
+	}
+	body, _ := json.Marshal(map[string]any{"View": view, "On": on})
+	r, err := http.NewRequest(http.MethodPost, f.base+"/setup/menu", bytes.NewReader(body))
+	if err != nil {
+		return err
+	}
+	r.Header.Set("X-FlyPad-Key", strings.TrimSpace(string(key)))
+	got, err := (&http.Client{Timeout: 3 * time.Second, Transport: &http.Transport{DisableKeepAlives: true}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}).Do(r)
+	if err != nil {
+		return errNoFlypad
+	}
+	got.Body.Close()
+	if got.StatusCode != http.StatusOK {
+		return errors.New(got.Status)
+	}
+	return nil
+}
+
 func flyShape(aspect float64) string {
 	switch {
 	case aspect > 3:

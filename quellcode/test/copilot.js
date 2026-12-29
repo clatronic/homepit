@@ -213,8 +213,8 @@ const word = (x) => ((f32[0] = x), u32[0] + 3 * 2 ** 32);
     if (fs.existsSync(path.join(__dirname, '../web/voice/index.json'))) {
       for (const c of calls) assert(played.recorded.includes(c), `${c} comes from the recorded voice`);
       assert(played.finished > 5 && !played.failed, `recordings play to the end: ${JSON.stringify(played)}`);
-      await tap('Klang: klar');
-      await until('headset', async () => (await pad.textContent('#tools')).includes('Klang: wie im Headset'));
+      await tap('Stimmklang: klar');
+      await until('headset', async () => (await pad.textContent('#tools')).includes('Stimmklang: wie im Headset'));
     }
     await isNext('Fahrwerk einfahren');
     await shot('03-start');
@@ -355,7 +355,7 @@ const word = (x) => ((f32[0] = x), u32[0] + 3 * 2 ** 32);
     await isPhase('Cockpit vorbereiten');
 
     // German checklists, and the layout on a phone
-    await tap('Checklisten: englisch');
+    await tap('Checklisten-Sprache: Englisch');
     await pad.click('button:has-text("Triebwerke anlassen")');
     await page.setViewportSize({ width: 390, height: 844 });
     await sleep(400);

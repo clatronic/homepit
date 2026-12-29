@@ -40,6 +40,7 @@ The following content is NOT covered by GPL-3.0. Each part keeps its own licence
    https://ourairports.com/data/
 
 Not part of HomePit: the A32NX, its 3D model and its displays. HomePit reads them from the copy that you have installed.
+Nor is NPClient64.dll of opentrack, https://github.com/opentrack/opentrack: HomePit fetches it from there when you ask for it.
 
 
 HomePit uses these libraries. Their licences:

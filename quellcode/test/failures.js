@@ -157,7 +157,7 @@ function simulator() {
     await sleep(1500);
     assert((await active()).includes('Triebwerk 1 ausgefallen'));
     await shell.screenshot({ path: path.join(shots, 'aktiv.png') });
-    await page.tap('[aria-label="Neu starten: Triebwerk 1 ausgefallen"]');
+    await page.tap('[aria-label="Wieder anlassen: Triebwerk 1 ausgefallen"]');
     await page.waitForSelector('text=Triebwerk 1 startet neu');
     await page.waitForSelector('text=Triebwerk 1 startet neu', { state: 'detached', timeout: 15000 });
     assert.deepEqual(await sets(), [['K:TOGGLE_ENGINE1_FAILURE', 0], ['K:TURBINE_IGNITION_SWITCH_SET1', 2], ['K:TURBINE_IGNITION_SWITCH_SET2', 2], ['K:FUELSYSTEM_VALVE_CLOSE', 1], ['K:FUELSYSTEM_VALVE_OPEN', 1], ['K:TURBINE_IGNITION_SWITCH_SET1', 1], ['K:TURBINE_IGNITION_SWITCH_SET2', 1]]);
@@ -183,7 +183,7 @@ function simulator() {
     await page.waitForSelector('text=Triebwerk 1 ausgefallen');
     await sleep(600);
     assert.equal(await sim(() => window.__sim.vars['L:A32NX_ENGINE_STATE:1']), 4);
-    await page.tap('[aria-label="Neu starten: Triebwerk 1 ausgefallen"]');
+    await page.tap('[aria-label="Wieder anlassen: Triebwerk 1 ausgefallen"]');
     await page.waitForSelector('text=Triebwerk 1 von Hand starten');
     assert.equal(await sim(() => window.__sim.vars['ENG FAILED:1']), 0);
     assert.equal((await sets()).filter((x) => /TOGGLE/.test(x[0])).length, 2, 'the event only turns the failure around, so once each');

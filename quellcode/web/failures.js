@@ -125,7 +125,7 @@
     $('now').classList.toggle('waiting', !!ready && !state.active.length);
     if (ready) {
       $('now').querySelector('h2').textContent = state.active.length ? T`Gerade aktiv` : state.armed.length ? T`Vorgemerkt` : T`Wird behoben`;
-      for (const a of state.active) $('active').append(row(label(a), '', a.startsWith('engine') ? T`Neu starten` : T`Beheben`, () => command({ c: 'stop', actions: [a] })));
+      for (const a of state.active) $('active').append(row(label(a), '', a.startsWith('engine') ? T`Wieder anlassen` : T`Beheben`, () => command({ c: 'stop', actions: [a] })));
       for (const id of state.restarting) $('active').append(el('li', T`Triebwerk ${id} startet neu`));
       for (const id of state.byHand) {
         const text = el('span', T`Triebwerk ${id} von Hand starten`);
@@ -173,7 +173,9 @@
 
   function bottom() {
     const n = picked.size;
-    $('count').textContent = n === 0 ? T`Nichts ausgewählt` : n === 1 ? label([...picked][0]) : T`${n} Ausfälle ausgewählt`;
+    const broken = online && state ? state.active : [];
+    $('fix').hidden = n > 0 || !broken.length;
+    $('count').textContent = n === 0 ? (broken.length === 1 ? T`Gerade aktiv: ${label(broken[0])}` : broken.length ? T`${broken.length} Ausfälle gerade aktiv` : T`Nichts ausgewählt`) : n === 1 ? label([...picked][0]) : T`${n} Ausfälle ausgewählt`;
     $('go').disabled = n === 0;
     $('go').textContent = $('when').value === 'now' ? T`Auslösen` : T`Vormerken`;
   }
@@ -198,7 +200,7 @@
     picked.clear();
     render();
   };
-  $('reset').onclick = () => command({ c: 'reset' });
+  $('reset').onclick = $('fix').onclick = () => command({ c: 'reset' });
   $('search').oninput = () => render();
 
   function connect() {

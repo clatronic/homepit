@@ -35,11 +35,14 @@ fs.mkdirSync(shots, { recursive: true });
       await page.tap('button');
       await sleep(3000);
       await page.waitForSelector('.tiles button');
+      await page.tap('.link');
       assert.match(await page.textContent('#connect'), /nur am PC/);
-      assert.equal(await page.locator('[data-view=set]').count(), 0, 'settings and PIN are only on the PC');
+      await page.tap('.link');
+      assert.equal(await page.locator('.tiles [data-view=set]').count(), 1, 'the same menu as on the PC');
+      assert.match(await page.textContent('.link strong'), new RegExp(`^http://[\\d.]+:${port}$`));
       assert.equal(await page.locator('iframe').count(), 0, 'a phone opens nothing heavy by itself');
       await page.screenshot({ path: path.join(shots, `${name.replace(/\W/g, '')}-start.png`) });
-      for (const [label, url] of [['flyPad', 'frame.html'], ['PFD', 'd=PFD'], ['Overhead', 'overhead.html'], ['Ausfälle', 'failures.html'], ['Karte', 'map.html'], ['Flüge', 'flights.html'], ['Copilot', 'copilot.html']]) {
+      for (const [label, url] of [['flyPad', 'frame.html'], ['PFD', 'd=PFD'], ['Overhead', 'overhead.html'], ['Ausfälle', 'failures.html'], ['Karte', 'map.html'], ['Echte Flüge', 'flights.html'], ['Copilot', 'copilot.html']]) {
         loads = [];
         await open(page, label);
         await sleep(3500);

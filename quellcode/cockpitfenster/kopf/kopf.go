@@ -217,3 +217,9 @@ func (c *calm) next(v, dt, cut, react float64) float64 {
 	c.v += (v - c.v) * share(cut+react*math.Abs(c.speed))
 	return c.v
 }
+
+// Values are where the head is, as pack sends it: centimetres from the camera, x to the right in the picture, y down and z away,
+// then pitch, yaw and roll in radians.
+func (o Pose) Values() (x, y, z, pitch, yaw, roll float64) {
+	return o.at[0], o.at[1], o.at[2], o.pitch, o.yaw, o.roll
+}

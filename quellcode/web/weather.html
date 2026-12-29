@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wetter</title>
+<title>Wetter und Uhrzeit</title>
 <link rel="stylesheet" href="/_app/weather.css">
 </head>
 <body>
 <main>
 <section id="now" aria-label="Wetter am Flugzeug">
 <h2>Gerade am Flugzeug</h2>
-<dl><div><dt>Wind</dt><dd id="nowWind">–</dd></div><div><dt>Temperatur</dt><dd id="nowTemp">–</dd></div><div><dt>Luftdruck</dt><dd id="nowPress">–</dd></div><div><dt>Niederschlag</dt><dd id="nowRain">–</dd></div></dl>
+<dl><div><dt>Wind</dt><dd id="nowWind">–</dd></div><div><dt>Temperatur</dt><dd id="nowTemp">–</dd></div><div><dt>Luftdruck</dt><dd id="nowPress">–</dd></div><div><dt>Niederschlag</dt><dd id="nowRain">–</dd></div><div><dt>Uhrzeit</dt><dd id="nowTime">–</dd></div></dl>
+</section>
+<section id="time">
+<h2>Uhrzeit wählen</h2>
+<div id="hours"></div>
+<div class="clock"><button type="button" data-by="-60">−1 Stunde</button><button type="button" data-by="60">+1 Stunde</button><label><span>Genau</span><input id="exact" type="time" aria-label="Genaue Uhrzeit"></label><button type="button" id="setTime">Uhr stellen</button><button type="button" id="real">Echte Uhrzeit</button></div>
+<p id="timeNote" role="status">Es gilt die Ortszeit am Flugzeug. Ein Tipp stellt die Uhr sofort, das Datum bleibt.</p>
 </section>
 <p id="hint" role="status"></p>
 <section>
@@ -39,7 +45,7 @@
 <footer>
 <div id="summary"><strong id="title">Kein Wetter gewählt</strong><span id="detail">Tippe oben auf ein Wetter.</span></div>
 <button id="live" type="button">Live-Wetter</button>
-<button id="go" type="button" disabled>Einstellen</button>
+<button id="go" type="button" disabled>Wetter anwenden</button>
 </footer>
 <script src="/_app/sprache.js"></script>
 <script src="/_app/weather-data.js"></script>

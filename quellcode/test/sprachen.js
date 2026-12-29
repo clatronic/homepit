@@ -32,7 +32,8 @@ fs.writeFileSync(path.join(shots, 'cfg/FlyPadRemote/cockpitfenster.url'), 'http:
     const pc = await (await context({ width: 1366, height: 900 })).newPage();
     await pc.goto(`${base}/?k=${key}#home`);
     await pc.waitForSelector('.tiles button');
-    assert.match(await pc.textContent('#ready h2'), /Is everything ready/, 'a Windows in another language gets English');
+    await pc.waitForSelector('#ready:not([hidden]) .checks', { state: 'attached' });
+    assert.match(await pc.textContent('#ready'), /Is everything ready|All ready/, 'a Windows in another language gets English');
     for (const l of only) {
       const words = JSON.parse(fs.readFileSync(path.join(__dirname, `../sprache/${l}.json`)));
       const german = new Set(all.filter((k) => k !== 'Overhead' && words[k] !== k && /[a-zäöü]{3}/.test(k)));

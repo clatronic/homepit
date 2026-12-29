@@ -20,7 +20,8 @@ var (
 	keyState      = user32.NewProc("GetAsyncKeyState")
 	inFront       = user32.NewProc("GetForegroundWindow")
 	topWindow     = user32.NewProc("GetTopWindow")
-	postMessage   = user32.NewProc("PostMessageW")
+	setForeground = user32.NewProc("SetForegroundWindow")
+	allowFront    = user32.NewProc("AllowSetForegroundWindow")
 	ownPageNames  = []string{"HomePit Menu", "Cockpitfenster", "Monitore einrichten"}
 )
 
@@ -45,17 +46,40 @@ func ownPage(h uintptr) bool {
 	return false
 }
 
-// closePages closes the pages of a Cockpitfenster that has ended, for they no longer answer.
-func closePages() {
-	const next, closeIt = 2, 0x10
+// pages lists the browser's windows with one of our pages.
+func pages() map[uintptr]bool {
+	const next = 2
+	all := map[uintptr]bool{}
 	h, _, _ := topWindow.Call(0)
 	for n := 0; h != 0 && n < 2000; n++ {
-		after, _, _ := getWindow.Call(h, next)
 		if ok, _, _ := windowVisible.Call(h); ok != 0 && ownPage(h) {
-			postMessage.Call(h, closeIt, 0, 0)
+			all[h] = true
 		}
-		h = after
+		h, _, _ = getWindow.Call(h, next)
 	}
+	return all
+}
+
+// comeForward brings the page that opens next over the simulator. Windows lets only the program with the key do that, and
+// the browser is another one, so its window would stay behind and only blink in the taskbar.
+func comeForward(old map[uintptr]bool) {
+	const noSize, noMove, noActivate = 1, 2, 0x10
+	for end := time.Now().Add(12 * time.Second); time.Now().Before(end); time.Sleep(100 * time.Millisecond) {
+		for h := range pages() {
+			if old[h] {
+				continue
+			}
+			for _, after := range []uintptr{^uintptr(0), ^uintptr(1)} { // above all, then the first of the normal ones
+				setWindowPos.Call(h, after, 0, 0, 0, 0, noSize|noMove|noActivate)
+			}
+			setForeground.Call(h)
+			if now, _, _ := inFront.Call(); now != h {
+				log.Print("Menü: liegt vorn, aber ohne Tastatur")
+			}
+			return
+		}
+	}
+	log.Print("Menü: kein neues Fenster gefunden")
 }
 
 // raisePages keeps our own pages above the frames while there are any.

@@ -35,6 +35,7 @@ type state struct {
 	Pictures []string          `json:",omitempty"` // see previews
 	Places   []string          // that have a monitor
 	Cabin    bool              // there are cameras at the passengers' windows
+	Track    trackState        // instead of the one in options, see track_windows.go
 	Nose     bool              // the view outside stands in front of the nose, because flyPad Remote has none on the seat
 }
 
@@ -42,8 +43,9 @@ type state struct {
 type wish struct {
 	Choice   map[string]int
 	Level    map[string]float64
-	Own      map[string]own // for single monitors
-	Press    string         // the button of a feature
+	Own      map[string]own  // for single monitors
+	Press    string          // the button of a feature
+	Track    json.RawMessage // what changes in Headtracking, see track.go
 	Outside  *bool
 	Lang     string // see sprache.go
 	Cabin    string // the window to look out of, see cabinCameras
@@ -73,6 +75,10 @@ func control(run func(wish) state, setup setupper) (address string, err error) {
 	mux.HandleFunc("GET /"+key+"/kopfkamera", serveHeadCamera)
 	mux.HandleFunc("/"+key+"/look", setup.serveLook(host))
 	mux.HandleFunc("GET /"+key+"/bereit", setup.serveReady)
+	mux.HandleFunc("GET /"+key+"/kopf", func(w http.ResponseWriter, r *http.Request) { // several times a second
+		head, view := tracker.turned()
+		answer(w, struct{ Head, View float64 }{head, view})
+	})
 	mux.HandleFunc("/"+key+"/state", func(w http.ResponseWriter, r *http.Request) {
 		var v wish
 		if r.Method == http.MethodPost {

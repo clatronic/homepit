@@ -104,8 +104,7 @@ const killBrowsers = () => { try { execSync(`pkill -f -- '--user-data-dir=${dir}
     await page.fill('#pin', '12345'); await page.click('button:text-is("Ändern")');
     await until(() => page.textContent('#say').then((t) => /sechs Ziffern/.test(t)), 'a short PIN is refused');
     await page.fill('#pin', '246810'); await page.click('button:text-is("Ändern")');
-    await until(() => page.locator('.key b:has-text("246810")').count(), 'the new PIN is shown');
-    await page.click('.more summary');
+    await until(() => cfg('pin.txt').trim() === '246810', 'the new PIN is saved');
     await page.click('button:text-is("Alle abmelden")');
     await tablet.waitForSelector('#pin', { timeout: 15000 });
     await tablet.fill('#pin', '246810'); await tablet.click('button');
@@ -121,10 +120,14 @@ const killBrowsers = () => { try { execSync(`pkill -f -- '--user-data-dir=${dir}
     await until(() => page.locator('.win b:has-text("offen")').count().then((n) => n === 2), 'the windows report to the new start');
 
     // Folder, autostart and removing a window.
+    await page.click('.more summary');
     await page.fill('#folder', '/nowhere'); await page.click('button:text-is("Übernehmen")');
     await until(() => page.textContent('#say').then((t) => /kein FlyByWire/.test(t)), 'a wrong folder is refused');
     await page.fill('#folder', pkg); await page.click('button:text-is("Übernehmen")');
     await until(() => JSON.parse(cfg('settings.json')).Folder === path.resolve(pkg), 'the folder is saved');
+    await page.getByLabel('Verknüpfung auf dem Desktop').check();
+    await page.waitForTimeout(700);
+    assert(fs.existsSync(path.join(dir, 'cfg/FlyPadRemote/desktop')), 'desktop');
     await page.getByLabel('Mit Windows starten').check();
     await until(() => fs.existsSync(path.join(dir, 'cfg/FlyPadRemote/autostart')), 'autostart on');
     await page.locator('.win').first().getByText('Entfernen').click();

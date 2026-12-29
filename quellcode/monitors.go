@@ -396,6 +396,14 @@ func (s *server) swapSides() error {
 	})
 }
 
+// inside says whether a folder lies in another one. D:\MSFS2020 does not lie in D:\MSFS.
+func inside(folder, parent string) bool {
+	clean := func(p string) string {
+		return strings.TrimRight(strings.ToLower(filepath.ToSlash(filepath.Clean(p))), "/") + "/"
+	}
+	return strings.HasPrefix(clean(folder), clean(parent))
+}
+
 // simConfig finds the UserCfg.opt of the simulator whose aircraft we use.
 func simConfig(folder string) string {
 	found, newest := "", time.Time{}
@@ -407,7 +415,7 @@ func simConfig(folder string) string {
 		if s, err := os.Stat(file); err == nil && (found == "" || s.ModTime().After(newest)) { // the simulator that ran last
 			found, newest = file, s.ModTime()
 		}
-		if m := installPath.FindSubmatch(data); m != nil && folder != "" && strings.HasPrefix(strings.ToLower(filepath.Clean(folder)), strings.ToLower(filepath.Clean(string(m[1])))) {
+		if m := installPath.FindSubmatch(data); m != nil && folder != "" && inside(folder, string(m[1])) {
 			return file
 		}
 	}
@@ -501,8 +509,8 @@ func (s *server) setUp() (string, error) {
 		return "", errors.New("Die Einstellungen des Simulators wurden nicht gefunden. Starte ihn einmal, beende ihn wieder und tippe dann noch einmal auf „Eintragen“.")
 	}
 	if m.Done != nil && m.File != "" && m.File != file { // another simulator now, the first one gets its own windows back
-		if err := s.restore(m.File, m); err != nil {
-			log.Printf("Monitore, %s: %v", m.File, err)
+		if err := s.restore(m.File, m); err != nil && !errors.Is(err, errNoConfig) {
+			return "", err // what we know about its own windows must not get lost
 		}
 		m.Done, m.Old, m.OldMain = nil, "", [2]string{}
 	}

@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vorbereiten</title>
+<title>Gespeicherte Einstellungen</title>
 <link rel="stylesheet" href="/_app/start.css">
 </head>
 <body>
 <main>
-<h1>Cockpit vorbereiten</h1>
+<h1>Gespeicherte Einstellungen</h1>
 <div class="says"><p id="hint" role="status"></p><button type="button" id="undo" hidden>Rückgängig</button></div>
 <section class="hero">
-<button type="button" id="go" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="goText">Cockpit einrichten</span></button>
-<label class="switch"><span><b>Nach jedem neuen Flug von selbst</b><small>Blick und Wetter kommen, sobald du im Cockpit sitzt</small></span><input type="checkbox" role="switch" id="auto"></label>
+<button type="button" id="go" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="goText">Jetzt anwenden</span></button>
+<label class="switch"><span><b>Bei jedem neuen Flug automatisch anwenden</b><small>Blick und Wetter kommen, sobald du im Cockpit sitzt</small></span><input type="checkbox" role="switch" id="auto"></label>
 </section>
 <section id="lineups" hidden>
-<h2>Deine Aufbauten</h2>
+<h2>Welche möchtest du?</h2>
+<p class="soft">Ein Tipp stellt alles sofort ein.</p>
 <div class="lineups" id="list"></div>
 </section>
 <section>
@@ -23,10 +24,10 @@
 <div class="parts" id="parts"></div>
 </section>
 <section class="keep">
-<div><h2>So merken, wie es jetzt ist</h2><p id="nowText"></p></div>
-<form id="keep"><label for="name">Name des Aufbaus</label><input id="name" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Abends allein"><button id="save">Merken</button><p id="over"></p></form>
+<div><h2>Speichern, wie es jetzt ist</h2><p id="nowText"></p></div>
+<form id="keep"><label for="name">Name</label><input id="name" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Zum Beispiel: Abends allein"><button id="save">Speichern</button><p id="over" role="status"></p><button type="button" id="renew" hidden></button></form>
 </section>
-<p class="tip">Das gemerkte Wetter ersetzt das Wetter, das du auf der Weltkarte gewählt hast. Willst du das nicht, schalte es oben aus. Ein laufender Flug ändert sich nur, wenn du tippst. Wo deine Monitore stehen, gehört nicht zum Aufbau, das bleibt für alle gleich.</p>
+<p class="tip">Das gespeicherte Wetter ersetzt das Wetter, das du auf der Weltkarte gewählt hast. Willst du das nicht, schalte es oben aus. Ein laufender Flug ändert sich nur, wenn du tippst.</p>
 </main>
 <script src="/_app/sprache.js"></script>
 <script src="/_app/camera-data.js"></script>

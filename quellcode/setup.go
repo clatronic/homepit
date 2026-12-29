@@ -98,16 +98,25 @@ func (s *server) writeSecret(name, value string) error {
 }
 
 // do carries out one change from the settings page and answers with a sentence for the pilot.
-func (s *server) do(w http.ResponseWriter, r *http.Request) {
+// onlyHere is what another device may not do, although it knows the PIN: shut others out, or have files changed in any folder.
+var onlyHere = map[string]bool{"pin": true, "signout": true, "folder": true}
+
+func (s *server) do(w http.ResponseWriter, r *http.Request, here bool) {
 	r.Body = http.MaxBytesReader(w, r.Body, 8192)
 	on := r.FormValue("on") == "1"
 	id, _ := strconv.Atoi(r.FormValue("id"))
 	key, _ := s.secrets()
 	done := "Gespeichert."
 	var err error
+	if !here && onlyHere[r.FormValue("do")] {
+		http.Error(w, "Das geht nur am PC.", http.StatusForbidden)
+		return
+	}
 	switch r.FormValue("do") {
 	case "autostart":
 		err = setAutostart(on)
+	case "desktop":
+		err = setDesktop(on)
 	case "windows":
 		err = s.desk.change(func(c *settings) error { c.Manual = !on; return nil })
 	case "frames":
@@ -207,7 +216,12 @@ func (s *server) do(w http.ResponseWriter, r *http.Request) {
 		s.key = key
 		s.mu.Unlock()
 		http.SetCookie(w, accessCookie(key)) // this PC stays signed in
-		time.AfterFunc(500*time.Millisecond, s.hub.drop)
+		time.AfterFunc(500*time.Millisecond, func() {
+			s.hub.drop()
+			if s.coach != nil {
+				s.coach.drop()
+			}
+		})
 		for _, o := range s.rows() {
 			if o.Open {
 				go s.desk.reopen(o.ID, s.base(), key)

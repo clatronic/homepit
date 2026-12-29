@@ -56,11 +56,15 @@ func (d *desk) has(id int) bool {
 	return slices.ContainsFunc(d.get().Windows, func(w *window) bool { return w.ID == id })
 }
 
+// In the order and with the names of web/views.js, see TestViews.
 var views = []struct{ ID, Label string }{
 	{"home", "Übersicht"},
-	{"pad", "Tablet (flyPad)"}, {"all", "Alle vier Anzeigen"}, {"pfd", "Fluglage (PFD)"}, {"nd", "Navigation (ND)"}, {"ewd", "Triebwerke (E/WD)"}, {"sd", "Systeme (SD)"},
-	{"mcdu", "Bordcomputer (MCDU)"}, {"ovh", "Deckenpanel (Overhead)"}, {"isis", "Reserve (ISIS)"}, {"fcu", "Autopilot (FCU)"},
-	{"win", "Blick"}, {"wx", "Wetter"}, {"start", "Vorbereiten"}, {"map", "Karte"}, {"real", "Flüge"}, {"cop", "Copilot"}, {"coach", "Lehrer"}, {"fail", "Ausfälle"}, {"land", "Landung"}, {"set", "Einstellungen"},
+	{"cop", "Copilot"}, {"map", "Flugkarte"}, {"wx", "Wetter und Uhrzeit"}, {"real", "Echte Flüge"},
+	{"pad", "flyPad"}, {"mcdu", "Bordcomputer (MCDU)"}, {"ovh", "Deckenpanel (Overhead)"},
+	{"all", "Vier Hauptanzeigen"}, {"pfd", "Fluglage (PFD)"}, {"nd", "Navigation (ND)"}, {"ewd", "Triebwerke und Warnungen (E/WD)"}, {"sd", "Flugzeugsysteme (SD)"}, {"isis", "Reserve-Instrument (ISIS)"}, {"fcu", "Autopilot-Anzeige (FCU)"},
+	{"win", "Ansicht wählen"}, {"fx", "Fenster-Effekte"}, {"track", "Headtracking"},
+	{"coach", "Fluglehrer"}, {"fail", "Ausfälle üben"}, {"land", "Landung auswerten"},
+	{"start", "Gespeicherte Einstellungen"}, {"desk", "Monitore einrichten"}, {"set", "Einstellungen"},
 }
 
 var viewPattern = regexp.MustCompile(`^([a-z]+)(-fo)?(-pur)?$`)

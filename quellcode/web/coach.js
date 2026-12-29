@@ -433,7 +433,7 @@
   }
   function paintHead() {
     $('mode').textContent = ai ? T`Mit KI: ${ai}` : T`Ohne KI: häufige Fragen`;
-    $('voice').textContent = !synth ? T`Kann hier nicht sprechen` : !store.voice ? T`Stimme aus` : unlocked ? T`Stimme an` : T`Stimme einschalten`;
+    $('voice').textContent = !synth ? T`Kann hier nicht sprechen` : !store.voice ? T`Stimme: aus` : unlocked ? T`Stimme: an` : T`Stimme einschalten`;
     $('voice').className = synth && (!store.voice || !unlocked) ? 'off' : '';
     const key = `${ai}${ear}${local}${store.ear}`;
     if ($('settings').dataset.key !== key) {
@@ -472,11 +472,11 @@
       row.append(b);
       box.append(row, el('p', '', T`Kann der Browser Deutsch nicht selbst erkennen, schickt er die Aufnahme dafür an seinen Hersteller, also Google oder Microsoft. Das Mikrofon ist nur nach einem Tipp auf Fragen offen.`));
     } else if (ear) box.append(el('p', '', T`Der PC hört für dieses Gerät zu. Tippe auf Fragen und sprich in das Mikrofon am PC.`));
-    else box.append(el('p', '', T`Am einfachsten sprichst du über das Mikrofon deiner Bildschirmtastatur. Oder öffne am PC in Chrome oder Edge ${local ? T`diese Seite` : `http://localhost:${location.port || 8390}`}, dort Lehrer, Einstellungen, und schalte „PC hört für andere Geräte zu“ ein.`));
+    else box.append(el('p', '', T`Am einfachsten sprichst du über das Mikrofon deiner Bildschirmtastatur. Oder öffne am PC in Chrome oder Edge ${local ? T`diese Seite` : `http://localhost:${location.port || 8390}`}, dort „Üben“, „Fluglehrer“, „Einstellungen“, und schalte „PC hört für andere Geräte zu“ ein.`));
 
     box.append(el('h2', '', T`KI für freie Fragen`));
     if (!local || location.hostname !== 'localhost') {
-      box.append(el('p', '', ai ? T`Es antwortet ${ai}. Ändern kannst du das am PC: Klick auf das Symbol von HomePit neben der Uhr, dann „Üben“, „Lehrer“, „Einstellungen“.` : T`Ohne KI beantworte ich die häufigsten Fragen sofort und kostenlos. Eine KI für freie Fragen wählst du am PC: Klick auf das Symbol von HomePit neben der Uhr, dann „Üben“, „Lehrer“, „Einstellungen“.`));
+      box.append(el('p', '', ai ? T`Es antwortet ${ai}. Ändern kannst du das am PC: Klick auf das Symbol von HomePit neben der Uhr, dann „Üben“, „Fluglehrer“, „Einstellungen“.` : T`Ohne KI beantworte ich die häufigsten Fragen sofort und kostenlos. Eine KI für freie Fragen wählst du am PC: Klick auf das Symbol von HomePit neben der Uhr, dann „Üben“, „Fluglehrer“, „Einstellungen“.`));
       return;
     }
     const area = el('div');

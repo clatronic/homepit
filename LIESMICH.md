@@ -1,4 +1,4 @@
-# HomePit (Testversion 0.41)
+# HomePit (Testversion 0.46)
 
 Das Schweizer Taschenmesser für dein Heimcockpit. HomePit hieß bis Version 0.35 „flyPad Remote“. PIN, Einstellungen, Autostart und Fenster bleiben beim Update erhalten. Die Ordner auf dem PC heißen deshalb weiter `FlyPadRemote` und `flyPad Remote`.
 
@@ -9,7 +9,7 @@ Die Anzeigen sind mit der A32NX-Version 2020.15.0 (Stable für MSFS 2020) geprü
 ## Installieren
 
 1. Simulator beenden.
-2. `homepit-setup-0.41.exe` auf dem Simulator-PC starten. Administratorrechte braucht es nicht.
+2. `homepit-setup-0.46.exe` auf dem Simulator-PC starten. Administratorrechte braucht es nicht.
    Das Programm ist nicht signiert, deshalb warnt Windows. „Weitere Informationen“ und „Trotzdem ausführen“ wählen.
    Eine ältere Version wird dabei beendet und ersetzt. PIN und angemeldete Geräte bleiben erhalten. Den alten entpackten Ordner kannst du löschen.
 3. Fragt die Windows-Firewall, private Netzwerke erlauben.
@@ -17,7 +17,7 @@ Die Anzeigen sind mit der A32NX-Version 2020.15.0 (Stable für MSFS 2020) geprü
 5. Erst jetzt den Simulator starten und einen Flug mit dem A32NX laden. Läuft er noch, wartet HomePit mit dem Erweitern des A32NX, bis du ihn beendest, denn sonst kann er beim Laden abstürzen.
 6. Vollbild: im Browser des Geräts „Zum Home-Bildschirm“ wählen. „✕“ blendet die Leiste aus, „☰“ holt sie zurück.
 
-HomePit startet ab dann bei jeder Anmeldung an Windows und läuft im Hintergrund. Ein Klick auf das Symbol neben der Uhr öffnet die Übersicht, ein Rechtsklick auch Einstellungen, PIN und „Beenden“. Offene Seiten auf anderen Geräten verbinden sich nach einem Neustart des PCs von selbst wieder.
+HomePit startet ab dann bei jeder Anmeldung an Windows und läuft im Hintergrund. Ein Klick auf das Symbol neben der Uhr öffnet das Menü in einem eigenen Fenster, ein Rechtsklick auch Einstellungen, PIN und „Beenden“. Das Menü sieht am PC genauso aus wie auf Tablet und Handy. Ganz oben steht die Adresse mit IP und Port, unter der andere Geräte es öffnen. Offene Seiten auf anderen Geräten verbinden sich nach einem Neustart des PCs von selbst wieder.
 
 Tipp: Gib dem PC im Router eine feste IP-Adresse, dann bleibt die Adresse immer gleich.
 
@@ -28,7 +28,7 @@ Das Haus in der Leiste öffnet die Übersicht. Von dort kommst du zu allem.
 - „Ist alles bereit?“ zeigt mit Grün, Gelb und Rot, ob Simulator, Flugzeug, Monitore und Geräte bereit sind, und sagt dazu, was zu tun ist.
 - „Auf Tablet oder Handy öffnen“ zeigt Adresse, PIN und QR-Code. Die PIN steht nur auf dem PC selbst.
 - Ein Tipp auf den Stern einer Kachel macht sie zum Favoriten. Favoriten stehen ganz oben, jedes Gerät hat seine eigenen.
-- Unter „Dein Aufbau“ holst du einen gespeicherten Aufbau mit einem Tipp zurück.
+- Unter „Gespeicherte Einstellungen“ holst du alles, was du gespeichert hast, mit einem Tipp zurück.
 
 ## Sprache
 
@@ -42,7 +42,7 @@ Verschiebt Windows Fenster von selbst, weil ein Monitor aus ist, zählt das nich
 
 ## Einstellungen
 
-Mit Windows starten, Fenster beim Start öffnen, PIN ändern und alle Geräte abmelden. Selten Gebrauchtes wie der Ordner des A32NX steht unter „Mehr Einstellungen“.
+Mit Windows starten, Verknüpfung auf dem Desktop, Fenster beim Start öffnen, PIN ändern und alle Geräte abmelden. Selten Gebrauchtes wie der Ordner des A32NX steht unter „Mehr Einstellungen“.
 
 Lädt ein Gerät die Seite immer wieder neu, hilft „Problem melden“ auf der Einstellungsseite.
 
@@ -62,9 +62,9 @@ PFD, ND, E/WD, SD, ISIS und FCU laufen mit dem Original-Code aus deinem A32NX un
 
 Das MCDU kommt von SimBridge und ist bedienbar. SimBridge muss dafür auf dem PC laufen.
 
-Die Leiste hat fünf Gruppen: Anzeigen (Alle vier, Fluglage PFD, Navigation ND, Triebwerke E/WD, Systeme SD, Reserve ISIS, Autopilot FCU), Bedienen (Tablet flyPad, Bordcomputer MCDU, Deckenpanel Overhead), Draußen (Blick, Wetter), Flug (Vorbereiten, Karte, Flüge, Copilot) und Üben (Lehrer, Ausfälle, Landung). Eine Gruppe öffnet wieder die Ansicht, die du dort zuletzt hattest.
+Die Leiste hat neben der Übersicht sechs Bereiche: Flug (Copilot, Karte, Wetter, Echte Flüge), Bedienen (flyPad, Bordcomputer MCDU, Deckenpanel Overhead), Anzeigen (Alle vier, Fluglage PFD, Navigation ND, Triebwerke E/WD, Systeme SD, Reserve ISIS, Autopilot FCU), Blick (Ansicht, Effekte, Headtracking), Üben (Fluglehrer, Ausfälle, Landung) und Einrichten (Gespeichert, Monitore, Einstellungen). Beim ersten Tipp zeigt dir die Übersicht, was in einem Bereich steckt. Danach öffnet er wieder die Ansicht, die du dort zuletzt hattest.
 
-Verdeckte Ansichten machen Pause, damit der Simulator weniger zu tun hat. Nur flyPad, Copilot und Lehrer laufen im Hintergrund weiter.
+Verdeckte Ansichten machen Pause, damit der Simulator weniger zu tun hat. Nur flyPad, Copilot und Fluglehrer laufen im Hintergrund weiter.
 
 Solange der Simulator verbunden ist, bleibt das Display von Tablet und Handy an. Dafür muss die Seite einmal angetippt werden. Auf echten Geräten ist das noch nicht geprüft.
 
@@ -80,24 +80,32 @@ Außenlichter, Scheibenwischer, Kraftstoffpumpen und Dome-Licht sind noch nicht 
 
 ## Blick
 
-Unter „Draußen“, „Blick“ bestimmst du, was deine Monitore am PC zeigen. Die Seite sieht am Tablet genauso aus wie am PC, dort öffnet sie auch Strg+Alt+E.
+Unter „Blick“, „Ansicht“ bestimmst du, was deine Monitore am PC zeigen. Die Seite sieht am Tablet genauso aus wie am PC. Dort öffnet Strg+Alt+E das Menü mit dieser Seite, auch über dem Simulator.
 
 - Oben wählst du mit einem Tipp, was die Monitore zeigen: das Cockpit, nur die Landschaft oder die Landschaft mit Fensterrahmen.
 - Darunter wählst du deinen Platz: Captain, Mitte oder Copilot. Er gilt für alle Monitore.
 - „Aus einem Kabinenfenster schauen“ hat sechs Plätze. Der A32NX hat keine Kabine, deshalb gibt es dort keinen Fensterrahmen.
-- „Monitore“: Der Assistent fragt, welche Monitore wo stehen, und trägt Winkel und Zoom für den Simulator ein. Für Beamer gibt es vier Aufbauten mit Testbild, mit echten Beamern ist das noch ungeprüft. Eine gewölbte Leinwand oder überlappende Bilder brauchen ein zusätzliches Programm.
-- „Funktionen“: Rahmen, Regen, Wischer, Eis und mehr einzeln einstellen, auch für jeden Monitor getrennt.
-- „Hilfe“ erklärt die Tasten am PC und was zu tun ist, wenn etwas nicht passt.
+- „Monitore“ steht unter „Einrichten“: Der Assistent fragt, welche Monitore wo stehen, und trägt Winkel und Zoom für den Simulator ein. Für Beamer gibt es vier Aufbauten mit Testbild, mit echten Beamern ist das noch ungeprüft. Eine gewölbte Leinwand oder überlappende Bilder brauchen ein zusätzliches Programm.
+- „Effekte“: Rahmen, Regen, Wischer, Eis und mehr einzeln einstellen, auch für jeden Monitor getrennt.
+- Das Fragezeichen oben rechts erklärt jede Seite. Dort findest du auch alle Tasten am PC und was zu tun ist, wenn etwas nicht passt.
 
-Nach jedem neuen Flug tippst du den Blick einmal wieder an, oder du überlässt das dem Vorbereiten.
+Nach jedem neuen Flug tippst du den Blick einmal wieder an, oder du überlässt das den gespeicherten Einstellungen.
 
 HomePit ergänzt dafür 27 Kameras in der `cameras.cfg` des A32NX und trägt für die Monitore Renderfenster in die `UserCfg.opt` des Simulators ein. Von der `UserCfg.opt` kommt vorher eine Kopie nach `%APPDATA%\FlyPadRemote\sicherung`. Beim Deinstallieren kommt die `cameras.cfg` in den Originalzustand, und die Renderfenster kommen wieder weg. Solange mehrere Monitore ein Bild zeigen, steht der Cockpit-Zoom des Simulators auf 50 %, danach wieder auf deinem Wert.
 
 Die Rahmen berechnet das Programm auf deinem PC aus dem Flugzeug, das du installiert hast. Beim ersten Laden eines Flugzeugs dauert das ein bis zwei Minuten. Mit dem A32NX von FlyByWire und drei Monitoren sind Rahmen, Regen, Scheibenwischer, Eis, Nacht und „Menüs freihalten“ im echten Simulator geprüft. Kopfbewegung, andere Flugzeuge und mehr als drei Monitore sind dort noch ungeprüft.
 
-Bei „Funktionen“, „Kopfbewegung“ kann auch die Kamera eines Laptops im selben WLAN deinen Kopf verfolgen. Öffne HomePit dafür auf dem Laptop und lade dort das kleine Programm herunter.
+Bei „Effekte“, „Kopfbewegung“ kann auch die Kamera eines Laptops im selben WLAN deinen Kopf verfolgen. Öffne HomePit dafür auf dem Laptop und lade dort das kleine Programm herunter.
 
-Steht „Der Blick ist gerade ausgeschaltet“ auf der Seite, tippe auf „Jetzt starten“. Ob dieser Teil mit HomePit startet, stellst du in den Einstellungen unter „Mehr Einstellungen“ mit „Fensterrahmen mitstarten“ ein. Er heißt als Programm Cockpitfenster und steht unter GPL-3.0, der Quellcode liegt in „quellcode-0.41.zip“ im Ordner „quellcode/cockpitfenster“. Die Gesichtserkennung YuNet hat ihre eigene Lizenz, sie liegt als „LICENSE-YuNet.txt“ neben dem Programm.
+Steht „Der Blick ist gerade ausgeschaltet“ auf der Seite, tippe auf „Jetzt starten“. Ob dieser Teil mit HomePit startet, stellst du in den Einstellungen unter „Mehr Einstellungen“ mit „Fensterrahmen mitstarten“ ein. Er heißt als Programm Cockpitfenster und steht unter GPL-3.0, der Quellcode liegt in „quellcode-0.46.zip“ im Ordner „quellcode/cockpitfenster“. Die Gesichtserkennung YuNet hat ihre eigene Lizenz, sie liegt als „LICENSE-YuNet.txt“ neben dem Programm.
+
+## Headtracking
+
+Unter „Blick“, „Headtracking“: Dreh den Kopf, und der Blick im Cockpit vom Simulator dreht sich mit. Ein Handy mit der App oder eine Webcam sieht deinen Kopf. Schalte es am besten ein, bevor du den Simulator startest. Es ist für eine Person gedacht und wirkt nur im „Cockpit“, in der Landschaft macht es Pause.
+
+- „Mitte setzen“ (Strg+Alt+M) macht deinen Blick geradeaus zum Blick nach vorn.
+- Strg+Alt+H schaltet Headtracking ein und aus, Strg+Alt+Bild auf und Bild ab ändern die Sitzhöhe.
+- Beim ersten Mal tippst du auf „opentrack holen“. HomePit lädt dann eine kleine Datei des freien Programms opentrack von dessen Seite auf GitHub und prüft sie. Sie liegt mit ihrer Lizenz in `%APPDATA%\FlyPadRemote\trackir`. HomePit gehört weder zu opentrack noch zum Hersteller von TrackIR.
 
 ## Blick vom Pilotensitz
 
@@ -109,17 +117,17 @@ Der Simulator kann das Flugzeug von sich aus nicht ausblenden. HomePit ändert d
 
 Der Platz des Captains ist im echten Simulator mit drei Monitoren geprüft, Mitte und Copilot noch nicht.
 
-## Cockpit vorbereiten
+## Gespeicherte Einstellungen
 
-Stell einmal alles so ein, wie du es magst: Blick und Platz, Effekte auf den Scheiben, Wetter, Fenster am PC und die Seiten auf Tablets und Handys. Dann gehst du auf „Flug“, „Vorbereiten“, gibst dem Aufbau einen Namen und tippst auf „Merken“. Ab da stellt ein Tipp alles wieder her. Bis zu acht Aufbauten passen hinein, zum Beispiel „Abends allein“ und „Mit Copilot“. „Rückgängig“ nimmt den letzten Schritt zurück. Wo deine Monitore stehen, gehört nicht zu einem Aufbau.
+Stell einmal alles so ein, wie du es magst: Blick und Platz, Effekte auf den Scheiben, Wetter, Fenster am PC und die Seiten auf Tablets und Handys. Dann gehst du auf „Einrichten“, „Gespeichert“, gibst einen Namen ein und tippst auf „Speichern“. Ab da stellt ein Tipp alles wieder her. Bis zu acht passen hinein, zum Beispiel „Abends allein“ und „Mit Copilot“. „Rückgängig“ nimmt den letzten Schritt zurück. Wo deine Monitore stehen, wird dabei nicht gespeichert.
 
-- „Nach jedem neuen Flug von selbst“: Blick und Wetter kommen, sobald du nach „Bereit zum Fliegen“ im Cockpit sitzt. Ein laufender Flug ändert sich nie von selbst.
-- Das gemerkte Wetter ersetzt dann das Wetter von der Weltkarte. Jeder Teil lässt sich einzeln ausschalten.
+- „Bei jedem neuen Flug automatisch anwenden“: Blick und Wetter kommen, sobald du nach „Bereit zum Fliegen“ im Cockpit sitzt. Ein laufender Flug ändert sich nie von selbst.
+- Das gespeicherte Wetter ersetzt dann das Wetter von der Weltkarte. Jeder Teil lässt sich einzeln ausschalten.
 - Der Wind richtet sich nach der Bahn im FMS. Steht dort noch keine, nimmt er die Flugzeugnase. Tippe dann später noch einmal.
 - Monitore: Fehlen die eingerichteten Fenster in den Einstellungen des Simulators, trägt der Knopf sie wieder ein. Das geht nur, solange der Simulator nicht läuft.
-- Fenster am PC: Der Knopf öffnet gemerkte Fenster von HomePit, die gerade zu sind.
+- Fenster am PC: Der Knopf öffnet gespeicherte Fenster von HomePit, die gerade zu sind.
 
-Das Vorbereiten ist bisher nur mit einem nachgestellten Simulator geprüft.
+Das ist bisher nur mit einem nachgestellten Simulator geprüft.
 
 ## Karte
 
@@ -133,7 +141,7 @@ Frequenzen und Funkfeuer stammen von OurAirports und können vom Simulator abwei
 
 ## Flüge
 
-Unter „Flüge“ suchst du echte A320-Flüge an einem Flughafen, siehst die geflogene Strecke und öffnest den Flug fertig ausgefüllt in SimBrief. Danach holst du die Route mit „INIT REQUEST“ ins MCDU.
+Unter „Flug“, „Echte Flüge“ suchst du echte A320-Flüge an einem Flughafen, siehst die geflogene Strecke und öffnest den Flug fertig ausgefüllt in SimBrief. Danach holst du die Route mit „INIT REQUEST“ ins MCDU.
 
 Der PC braucht dafür Internet. Vergangene Tage kommen von OpenSky, dafür brauchst du dort ein kostenloses Konto. Für Flüge von heute brauchst du einen kostenlosen Schlüssel von AeroDataBox. Zugangsdaten speichert das Programm auf dem PC. Trag sie am besten direkt am PC ein, denn im Heimnetz werden sie unverschlüsselt übertragen.
 
@@ -178,11 +186,11 @@ Die Schnittstelle nimmt nur Programme auf diesem PC an. Webseiten und andere Ger
 Geprüft ist das mit dem Original-Client von Wingman AI und einem nachgestellten Simulator, noch nicht im echten Flug.
 
 
-## Lehrer
+## Fluglehrer
 
 Der Fluglehrer beantwortet Fragen zum Flug, gesprochen oder getippt, zum Beispiel „Warum sinkt er nicht?“. Er liest nur mit und betätigt nichts.
 
-Ohne KI antwortet er sofort und kostenlos nach festen Regeln aus den Flugdaten. Für freie Fragen wählst du eine KI, am PC: Klick auf das Symbol von HomePit neben der Uhr, dann „Üben“, „Lehrer“, „Einstellungen“.
+Ohne KI antwortet er sofort und kostenlos nach festen Regeln aus den Flugdaten. Für freie Fragen wählst du eine KI, am PC: Klick auf das Symbol von HomePit neben der Uhr, dann „Üben“, „Fluglehrer“, „Einstellungen“.
 
 - Ollama: läuft auf diesem PC oder einem anderen Rechner im Netzwerk. Adresse eintragen, „Verbinden“, Modell wählen. Auf einem anderen Rechner muss Ollama für das Netzwerk freigegeben sein.
 - Eigene KI: jeder Dienst mit der Schnittstelle von OpenAI, zum Beispiel LM Studio, mit frei wählbarer Adresse.
@@ -190,14 +198,14 @@ Ohne KI antwortet er sofort und kostenlos nach festen Regeln aus den Flugdaten. 
 
 Deine Frage und die Flugdaten gehen an die KI, die du wählst. Schlüssel bleiben auf dem PC. „Ohne KI“ schaltet sie ab, dort löschst du auch alle Schlüssel.
 
-Zuhören darf der Browser nur am PC. Handy und Tablet können das Mikrofon des PCs mitbenutzen, das schaltest du in den Einstellungen des Lehrers ein.
+Zuhören darf der Browser nur am PC. Handy und Tablet können das Mikrofon des PCs mitbenutzen, das schaltest du in den Einstellungen des Fluglehrers ein.
 
 ## Landung auswerten
 
 Unter „Üben“, „Landung“ steht nach jeder Landung, wie sie war. Du musst nichts einschalten: HomePit schreibt ab 3.000 Fuß über dem Boden mit, auch wenn keine Seite offen ist. Die Auswertung erscheint, sobald du auf 40 Knoten ausgerollt bist.
 
 - Aufsetzen in Fuß pro Minute und g, Hüpfer, Aufsetzpunkt und Abstand zur Mittellinie.
-- Bis zu vier Hinweise vom Fluglehrer, ganz ohne KI. Auf der Seite „Lehrer“ kannst du auch fragen: „Wie war meine Landung?“
+- Bis zu vier Hinweise vom Fluglehrer, ganz ohne KI. Auf der Seite „Fluglehrer“ kannst du auch fragen: „Wie war meine Landung?“
 - Kurven für Höhe, Abfangen, Mittellinie und Tempo. Fahr mit dem Finger darüber, dann siehst du die Werte.
 - Die letzten 100 Landungen bleiben gespeichert, nur auf deinem PC (Ordner „landings“ bei den Einstellungen).
 - „Hart“ heißt ab 540 Fuß pro Minute oder 2,6 g. Ab da schreibt der echte Airbus einen Bericht für die Wartung. Die anderen Stufen sind eine eigene Einteilung.
@@ -207,7 +215,7 @@ Die Auswertung ist bisher nur mit nachgestellten Landungen geprüft.
 
 ## Wetter
 
-Unter „Draußen“, „Wetter“ stehen zehn Wetterlagen, jede in den Stärken leicht, normal und kräftig. Tippe eine an, prüfe unten die Zahlen und tippe auf „Einstellen“. Die Windrichtung bezieht sich auf die Start- oder Landebahn aus dem MCDU, ohne Flugplan auf die Flugzeugnase.
+Unter „Flug“, „Wetter“ stehen zehn Wetterlagen, jede in den Stärken leicht, normal und kräftig. Tippe eine an, prüfe unten die Zahlen und tippe auf „Wetter anwenden“. Die Windrichtung bezieht sich auf die Start- oder Landebahn aus dem MCDU, ohne Flugplan auf die Flugzeugnase.
 
 - Im Flug ändert sich der Wind über eine Minute, damit das Flugzeug ruhig bleibt. Wolken und Regen wechseln sofort.
 - Der Luftdruck bleibt, wie er ist. Der Höhenmesser stimmt also weiter.
@@ -215,7 +223,9 @@ Unter „Draußen“, „Wetter“ stehen zehn Wetterlagen, jede in den Stärken
 - Gespeicherte Wettervorlagen im Simulator werden nicht verändert.
 - Nach dem Update den Simulator einmal neu starten.
 
-Die Wetterbefehle sind bisher nur mit einem nachgestellten Simulator geprüft.
+Oben auf der Seite stellst du die Uhrzeit im Simulator: Morgen, Mittag, Abend, Dämmerung oder Nacht mit einem Tipp, stundenweise oder genau. Es gilt die Ortszeit am Flugzeug, das Datum bleibt. „Echte Uhrzeit“ stellt die Uhr auf jetzt.
+
+Regen, Schnee, Wind und Temperatur sind im echten Simulator geprüft, Nebel und die Uhrzeit noch nicht.
 
 ## Ausfälle
 
@@ -242,13 +252,13 @@ Seiten und Checklisten-Haken sind auf Tablet und Cockpit getrennt. Einstellungen
 
 ## Sicherheit
 
-Nur wer PIN oder QR-Code hat, bekommt Zugang. Damit kann man alles bedienen: Schalter, Ausfälle, Wetter, Monitore am PC und die KI des Lehrers. Gib beides nicht weiter. In den Einstellungen meldet „Alle abmelden“ alle Geräte wieder ab. Ändere dann auch die PIN, sonst kommt ein Gast mit der alten wieder hinein. Nach fünf falschen PINs ist die Eingabe eine Minute gesperrt. Die Ports 80 und 8390 nicht ins Internet freigeben.
+Nur wer PIN oder QR-Code hat, bekommt Zugang. Damit kann man alles bedienen: Schalter, Ausfälle, Wetter, Monitore am PC, die KI des Fluglehrers und die meisten Einstellungen. PIN ändern, Geräte abmelden, den Ordner des Flugzeugs wählen und die KI einrichten geht nur am PC selbst. Gib beides nicht weiter. In den Einstellungen meldet „Alle abmelden“ alle Geräte wieder ab. Ändere dann auch die PIN, sonst kommt ein Gast mit der alten wieder hinein. Nach fünf falschen PINs ist die Eingabe eine Minute gesperrt. Die Ports 80 und 8390 nicht ins Internet freigeben.
 
 Die Beschriftung des Overheads (`quellcode/web/overhead-*.svg`) ist aus dem Cockpit des FlyByWire A32NX nachgezeichnet: CC BY-NC 4.0, github.com/flybywiresim/aircraft. Nicht kommerziell nutzen.
 
 Die Bilder `web/view-*.webp` sind aus dem Cockpit des FlyByWire A32NX gerechnet: CC BY-NC 4.0, github.com/flybywiresim/aircraft. Nicht kommerziell nutzen.
 
-Kartendaten: Natural Earth (gemeinfrei). Flughäfen, Frequenzen und Funkfeuer: OurAirports (gemeinfrei). Die Abfrage der Rollkarten ist selbst geschrieben, Vorbild waren node-simconnect (LGPL-3.0) und Little Navmap/atools (GPL-3.0). Flugzeugtypen: Datenbank von Mictronics. Lizenz des Programms: GPL-3.0. Kein offizielles Produkt von FlyByWire Simulations. Der Quellcode liegt als `quellcode-0.41.zip` neben der Installationsdatei. Das Symbol neben der Uhr nutzt fyne.io/systray (Apache-2.0). Damit das Display anbleibt, nutzt HomePit NoSleep.js, Copyright (c) Rich Tibbett (MIT-Lizenz).
+Kartendaten: Natural Earth (gemeinfrei). Flughäfen, Frequenzen und Funkfeuer: OurAirports (gemeinfrei). Die Abfrage der Rollkarten ist selbst geschrieben, Vorbild waren node-simconnect (LGPL-3.0) und Little Navmap/atools (GPL-3.0). Flugzeugtypen: Datenbank von Mictronics. Lizenz des Programms: GPL-3.0. Kein offizielles Produkt von FlyByWire Simulations. Der Quellcode liegt als `quellcode-0.46.zip` neben der Installationsdatei. Das Symbol neben der Uhr nutzt fyne.io/systray (Apache-2.0). Damit das Display anbleibt, nutzt HomePit NoSleep.js, Copyright (c) Rich Tibbett (MIT-Lizenz).
 
 Das Vorschaubild der Landschaft stammt aus dem Simulator: Microsoft Flight Simulator © Microsoft Corporation. HomePit ist nach Microsofts „Game Content Usage Rules“ entstanden und wird von Microsoft weder unterstützt noch ist es mit Microsoft verbunden.
 

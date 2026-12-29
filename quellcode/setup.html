@@ -11,7 +11,6 @@
 html { scrollbar-color: #46567a transparent; }
 body { font: 16px/1.5 system-ui, sans-serif; background: #171e2b; color: #fff; max-width: 1080px; margin: 0 auto; padding: 32px 24px 96px; }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 24px; }
-.mark { width: 56px; height: 56px; border-radius: 13px; flex: none; }
 h1 { font-size: 26px; line-height: 1.2; margin: 0; }
 h1 small { display: block; font-size: 14px; font-weight: 400; color: #a9b6cc; }
 h2 { font-size: 20px; line-height: 1.3; margin: 0 0 4px; }
@@ -43,8 +42,7 @@ label { cursor: pointer; }
 input, select, button { font: inherit; color: inherit; min-height: 42px; border-radius: 8px; border: 1px solid #3b4a66; background: #10151f; padding: 7px 14px; }
 input[type=text] { width: 100%; min-width: 0; }
 button { background: #2a3750; font-weight: 600; cursor: pointer; white-space: nowrap; }
-a.button { display: inline-flex; align-items: center; min-height: 42px; border-radius: 8px; border: 1px solid #3b4a66; background: #2a3750; color: inherit; padding: 7px 14px; font-weight: 600; text-decoration: none; }
-button:hover, a.button:hover { background: #35466a; }
+button:hover { background: #35466a; }
 button.main { background: #7fd5ff; border-color: #7fd5ff; color: #06202e; }
 button.main:hover { background: #b9e8ff; }
 :focus-visible { outline: 2px solid #7fd5ff; outline-offset: 2px; }
@@ -94,10 +92,9 @@ dialog > div { display: flex; flex-wrap: wrap; gap: 10px; }
 #say:empty { display: none; }
 </style>
 </head>
-<body>
+<body data-open="{{.Open}}">
 <header>
-<svg class="mark" viewBox="62 62 388 388" aria-hidden="true">{{.Mark}}</svg>
-<h1>HomePit <small>Das Schweizer Taschenmesser für dein Heimcockpit<br>Version {{.Version}}</small></h1>
+<h1>Einstellungen <small>Gelten für den PC, auf dem HomePit läuft.<br>{{say .Lang "Version {0}" .Version}}</small></h1>
 <div id="state" data-live="status">
 {{if .Sim}}<span class="pill on">Simulator verbunden</span>{{else}}<span class="pill">Warte auf den Simulator</span>{{end}}
 <span class="pill count">{{if not .Devices}}Noch kein Gerät verbunden{{else if eq .Devices 1}}1 Gerät verbunden{{else}}{{say .Lang "{0} Geräte verbunden" (print .Devices)}}{{end}}</span>
@@ -108,74 +105,73 @@ dialog > div { display: flex; flex-wrap: wrap; gap: 10px; }
 <main>
 <div>
 <section>
-<h2>Auf Tablet oder Handy öffnen</h2>
-<p class="soft">Verbinde das Gerät mit demselben WLAN wie diesen PC. Öffne dort den Browser und tippe die Adresse oben in die Adresszeile. Die PIN brauchst du je Gerät nur einmal.</p>
-<div data-live="address">
-{{range $i, $a := .Addresses}}{{if eq $i 0}}
-<p class="key"><span>Adresse im Browser</span><b>{{$a.URL}}</b></p>
-<p class="key pin"><span>PIN</span><b>{{$.PIN}}</b></p>
-<div class="scan"><img src="{{$a.QR}}" alt="QR-Code"><p>Oder ohne Tippen: Scanne den QR-Code mit der Kamera.</p></div>
-{{if $.Name}}<p class="soft">Statt der Zahlen geht oft auch: <code>{{$.Name}}</code><br>Manche Android-Geräte finden den Namen nicht.</p>{{end}}
-{{else}}<details class="soft"><summary>Falls die Adresse nicht geht: <code>{{$a.URL}}</code></summary><img src="{{$a.QR}}" alt="QR-Code"></details>{{end}}
-{{else}}<p>Keine Netzwerkadresse gefunden. Ist der PC mit deinem Netzwerk verbunden?</p>
-<p class="key pin"><span>PIN</span><b>{{$.PIN}}</b></p>{{end}}
-</div>
-<p class="soft" style="margin:0">Wer PIN oder QR-Code hat, kann alles bedienen: Schalter, Ausfälle, Wetter, Monitore am PC und die KI des Lehrers. Gib sie nicht weiter.</p>
-</section>
-<section>
-<h2>Problem melden</h2>
-<p class="soft">HomePit schreibt alles Technische in eine Datei: Versionen, Einstellungen, Monitore und die letzten Meldungen. Namen, Adressen, PIN und Schlüssel lässt es weg. Verschickt wird nichts, du siehst erst alles und entscheidest dann selbst.</p>
-<button type="button" id="report">Ansehen, was drinsteht</button>
-</section>
-</div>
-<div>
-<section>
-<h2>Fenster auf diesem PC</h2>
+<h2>Fenster am PC</h2>
 <p class="soft">Zieh ein Fenster auf seinen Monitor. Platz, Größe und Vollbild (F11) bleiben gemerkt.</p>
 <form class="add" data-do="add">
 <select name="view" aria-label="Ansicht">{{range .Views}}<option value="{{.ID}}">{{.Label}}</option>{{end}}</select>
 <button class="main">Fenster hinzufügen</button></form>
 <div data-live="windows">
+{{if and .Windows (not .Manual)}}<p class="soft" style="margin:12px 0 0">Diese Fenster gehen bei jedem Start von HomePit mit auf. „Entfernen“ beendet das.</p>{{end}}
 {{range .Windows}}<div class="win"><div><b>{{.Label}}{{if .Open}}<span class="on">offen</span>{{else}}<span>geschlossen</span>{{end}}</b>
 <button data-do="open" data-id="{{.ID}}" aria-label="{{say $.Lang "{0} öffnen" .Label}}">Öffnen</button>
 <button data-do="remove" data-id="{{.ID}}" aria-label="{{say $.Lang "{0} entfernen" .Label}}">Entfernen</button></div>
 <div><label><input type="checkbox" data-do="full" data-id="{{.ID}}" {{if .Full}}checked{{end}}>Vollbild</label>
 <label><input type="checkbox" data-do="bar" data-id="{{.ID}}" {{if .Bar}}checked{{end}}>Leiste</label></div></div>
 {{end}}</div>
+<div data-live="winstart" style="margin-top:14px">
+{{if .Windows}}<label class="row"><span>Fenster beim Start öffnen<small>Alle Fenster, die hier stehen, gehen mit HomePit auf</small></span><input type="checkbox" data-do="windows" {{if not .Manual}}checked{{end}}></label>{{else}}<p class="soft" style="margin:0">Noch kein Fenster angelegt. Wähle oben eine Ansicht.</p>{{end}}
+</div>
 </section>
 <section>
+<h2>Tablet und Handy</h2>
+<p class="soft">Adresse, PIN und QR-Code stehen am PC auf der Übersicht.</p>
+<div class="row"><span>Gerät verbinden<small>Zeigt dir die Schritte</small></span><button type="button" data-show="connect">Zeigen</button></div>
+<div data-live="address">{{if or .Short .Name (gt (len .Addresses) 1)}}<details class="soft"><summary>Falls die Adresse nicht geht</summary>
+{{range $i, $a := .Addresses}}{{if $i}}<p>Versuche diese: <code>{{$a.URL}}</code></p>{{if $a.QR}}<img src="{{$a.QR}}" alt="QR-Code">{{end}}{{end}}{{end}}
+{{if .Short}}<p>Kürzer geht auch: <code>{{.Short}}</code></p>{{end}}
+{{if .Name}}<p>Statt der Zahlen geht oft auch: <code>{{.Name}}</code><br>Manche Android-Geräte finden den Namen nicht.</p>{{end}}
+</details>{{end}}</div>
+{{if .Here}}<div class="row"><span>Geräte abmelden<small>Jedes Gerät braucht danach wieder die PIN</small></span><button data-do="signout" data-ask="Alle Geräte abmelden? Jedes braucht danach wieder die PIN.">Alle abmelden</button></div>
+<form class="field" data-do="pin"><label for="pin">Neue PIN</label><div><input id="pin" type="text" name="pin" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="6 Ziffern"><button>Ändern</button></div></form>{{end}}
+</section>
+</div>
+<div>
+<section>
 <h2>Stimme und Sprachbefehle</h2>
-<p class="soft">Die Ansagen kommen von diesem PC. Wingman AI hört dir zu und bedient den A320.</p>
+<p class="soft">Die Ansagen kommen aus den Lautsprechern vom PC. Wingman AI ist ein eigenes Programm, mit dem du den A320 per Sprache bedienst. Hast du es nicht, brauchst du dafür nichts zu tun.</p>
 <div data-live="voice">
 <label class="row"><span>Ansagen im Flug<small>„V one“, „Rotate“, „Positive climb“, ganz ohne Browser</small></span><input type="checkbox" data-do="callouts" {{if not .Silent}}checked{{end}}></label>
 <label class="row"><span>Klang wie im Headset<small>Der Copilot klingt wie über die Bordsprechanlage, hier und auf der Copilot-Seite</small></span><input type="checkbox" data-do="headset" {{if .Headset}}checked{{end}}></label>
 <div class="row"><span>Probe hören<small>Lautstärke wie bei Windows eingestellt</small></span><button data-do="hear">Abspielen</button></div>
 <div class="row"><span>Wingman AI{{if .Assistant}}<small class="on" data-said>{{.Assistant}}</small>{{else}}<small>Wingman AI starten, dann hier verbinden</small>{{end}}</span><button data-do="wingman" data-wait="Verbinde mit Wingman AI. Das dauert bis zu einer halben Minute.">{{if .Assistant}}Neu verbinden{{else}}Verbinden{{end}}</button></div>
 </div>
-<details class="soft" style="margin:12px 0 0"><summary>Selbst eintragen, falls der Knopf nicht geht</summary>
+<details class="soft" style="margin:12px 0 0"><summary>Wingman AI von Hand verbinden, falls der Knopf nicht geht</summary>
 <p style="margin:10px 0 0">In Wingman AI einen neuen MCP-Server anlegen, Typ HTTP, mit dieser Adresse, und ihn bei deinem Wingman einschalten:</p>
 <p style="margin:6px 0 0"><code>http://localhost:{{.Port}}/mcp</code></p></details>
 </section>
 <section>
-<h2 style="margin-bottom:12px">Einstellungen</h2>
-<label class="row"><span>Sprache<small>Gilt für alle Geräte</small></span><select id="lang">{{range .Langs}}<option value="{{index . 0}}"{{if eq (index . 0) $.Lang}} selected{{end}}>{{index . 1}}</option>{{end}}</select></label>
+<h2 style="margin-bottom:12px">Programm</h2>
 <div data-live="switches">
 <label class="row"><span>Mit Windows starten<small>Läuft im Hintergrund, Symbol neben der Uhr</small></span><input type="checkbox" data-do="autostart" {{if .Autostart}}checked{{end}}></label>
-<label class="row" style="padding-bottom:13px"><span>Fenster beim Start öffnen<small>Alle Fenster aus der Liste oben</small></span><input type="checkbox" data-do="windows" {{if not .Manual}}checked{{end}}></label>
-</div>
-<div class="row"><span>Blick und Monitore<small>Was du draußen siehst, wie viele Monitore es sind und wo sie stehen</small></span><a class="button" href="{{.View}}" target="_blank" rel="noopener">Öffnen</a></div>
-<div class="row"><span>Fluglehrer<small>Mikrofon und KI-Anbieter, nur hier am PC</small></span><a class="button" href="{{.Coach}}" target="_blank" rel="noopener">Öffnen</a></div>
-<form class="field" data-do="pin"><label for="pin">Neue PIN</label><div><input id="pin" type="text" name="pin" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="6 Ziffern"><button>Ändern</button></div></form>
+{{if .CanDesktop}}<label class="row"><span>Verknüpfung auf dem Desktop<small>Ein Doppelklick darauf öffnet dieses Menü</small></span><input type="checkbox" data-do="desktop" {{if .Desktop}}checked{{end}}></label>
+{{end}}</div>
 <details class="more"><summary>Mehr Einstellungen</summary>
 <div data-live="rare">
 {{if .CanFrame}}<label class="row" style="padding-bottom:13px"><span>Fensterrahmen mitstarten<small>Die Seite „Blick“ und alles, was HomePit über den Simulator zeichnet: Rahmen, Regen, Wischer</small></span><input type="checkbox" data-do="frames" {{if .Frames}}checked{{end}}></label>{{end}}
 <label class="row" style="padding-bottom:13px"><span>Blick vom Pilotensitz<small>Bei „Nur die Landschaft“ verschwindet das Flugzeug, und du schaust genau vom Platz des Piloten. Umstellen geht nur bei beendetem Simulator.</small>{{if .Seat}}<small class="{{.SeatClass}}" data-said>{{.Seat}}</small>{{end}}</span><input type="checkbox" data-do="bare" {{if .Bare}}checked{{end}}></label>
 {{if .CanUpdate}}<label class="row" style="padding-bottom:13px"><span>Nach neuen Versionen sehen<small>Beim Start und einmal am Tag. HomePit fragt dich dann, installiert wird nur, wenn du es willst.</small></span><input type="checkbox" data-do="updates" {{if .Updates}}checked{{end}}></label>{{end}}
 </div>
-<form class="field" data-do="folder"><label for="folder">Ordner des A32NX</label><div><input id="folder" type="text" name="folder" value="{{.Folder}}" autocomplete="off" spellcheck="false"><button>Übernehmen</button></div><small>Leer lassen heißt: selbst suchen. Der Community-Ordner reicht auch.</small></form>
-<div class="row"><span>Geräte abmelden<small>Jedes Gerät braucht danach wieder die PIN</small></span><button data-do="signout" data-ask="Alle Geräte abmelden? Jedes braucht danach wieder die PIN.">Alle abmelden</button></div>
+{{if .Here}}<form class="field" data-do="folder"><label for="folder">Wo liegt der A32NX?</label><div><input id="folder" type="text" name="folder" value="{{.Folder}}" autocomplete="off" spellcheck="false"><button>Übernehmen</button></div><small>Lass das Feld leer, dann sucht HomePit selbst. Der Community-Ordner reicht auch.</small></form>{{end}}
 </details>
 </section>
+{{if .Here}}<section>
+<h2>Problem melden</h2>
+<p class="soft">HomePit schreibt alles Technische in eine Datei: Versionen, Einstellungen, Monitore und die letzten Meldungen. Namen, Adressen, PIN und Schlüssel lässt es weg. Verschickt wird nichts, du siehst erst alles und entscheidest dann selbst.</p>
+<button type="button" id="report">Bericht erstellen und ansehen</button>
+</section>{{else}}<section>
+<h2>Nur am PC</h2>
+<p class="soft" style="margin:0">Neue PIN, Geräte abmelden, Ordner des Flugzeugs, KI für den Fluglehrer und „Problem melden“ gehen aus Sicherheitsgründen nur am PC selbst.</p>
+</section>{{end}}
 </div>
 </main>
 <dialog id="paper"><h2>Problem melden</h2><p class="soft">Lies ruhig nach, was drinsteht. Speichere die Datei und schick sie der Person, die dir hilft. Schreib dazu, was du gemacht hast und was dann passiert ist.</p><pre tabindex="0"></pre><div><button type="button" class="main" data-paper="save">Datei speichern</button><button type="button" data-paper="copy">Text kopieren</button><button type="button" data-paper="close">Schließen</button></div></dialog>
@@ -200,7 +196,7 @@ async function refresh() {
   try {
     html = await (await fetch('/setup')).text();
   } catch {
-    tell(T`HomePit läuft nicht mehr. Starte es über das Startmenü.`, true);
+    tell(T`HomePit läuft nicht mehr. Starte es am PC über das Startmenü.`, true);
     return;
   }
   const next = new DOMParser().parseFromString(html, 'text/html');
@@ -249,7 +245,7 @@ async function waitForNew() {
 }
 
 const paper = document.getElementById('paper');
-document.getElementById('report').onclick = async () => {
+if (document.getElementById('report')) document.getElementById('report').onclick = async () => {
   const text = await fetch('/setup/report').then((r) => (r.ok ? r.text() : '')).catch(() => '');
   if (!text) { tell(T`HomePit antwortet nicht.`, true); return; }
   paper.querySelector('pre').textContent = text;
@@ -278,10 +274,11 @@ addEventListener('submit', (e) => {
   act({ do: e.target.dataset.do, ...Object.fromEntries(new FormData(e.target)) }).then(() => { if (e.target.dataset.do === 'pin') e.target.reset(); });
 });
 addEventListener('change', (e) => {
-  if (e.target.id === 'lang') act({ do: 'lang', value: e.target.value }).then(() => top.location.reload());
   if (e.target.type === 'checkbox') act({ do: e.target.dataset.do, id: e.target.dataset.id || '', on: e.target.checked ? 1 : 0 });
 });
 addEventListener('click', (e) => {
+  const to = e.target.closest('[data-show]')?.dataset.show;
+  if (to) { if (parent !== window) parent.postMessage({ show: to }, location.origin); else location.href = `${document.body.dataset.open}#${to}`; return; }
   const b = e.target.closest('button[data-do]');
   if (b && b.dataset.wait) tell(b.dataset.wait, false, 660000);
   if (b && (!b.dataset.ask || confirm(b.dataset.ask))) act({ do: b.dataset.do, id: b.dataset.id || '' });

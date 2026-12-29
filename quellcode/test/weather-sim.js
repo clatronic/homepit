@@ -7,7 +7,7 @@ const readline = require('readline');
 const modes = process.argv.slice(3);
 const us = modes.includes('us');
 const log = (...a) => console.log(JSON.stringify(a));
-const vars = { 'PLANE HEADING DEGREES TRUE': 73, MAGVAR: 3, 'GROUND ALTITUDE': 580, 'SIM ON GROUND': modes.includes('air') ? 0 : 1, 'AMBIENT WIND VELOCITY': 40, 'AMBIENT WIND DIRECTION': 350, 'AMBIENT TEMPERATURE': 9, 'SEA LEVEL PRESSURE': 1004, 'AMBIENT PRECIP STATE': 2,
+const vars = { 'E:ZULU TIME': 45000, 'E:LOCAL TIME': 48600, 'E:ZULU DAY OF YEAR': 172, 'PLANE LATITUDE': 50.03, 'PLANE LONGITUDE': 8.57, 'PLANE HEADING DEGREES TRUE': 73, MAGVAR: 3, 'GROUND ALTITUDE': 580, 'SIM ON GROUND': modes.includes('air') ? 0 : 1, 'AMBIENT WIND VELOCITY': 40, 'AMBIENT WIND DIRECTION': 350, 'AMBIENT TEMPERATURE': 9, 'SEA LEVEL PRESSURE': 1004, 'AMBIENT PRECIP STATE': 2,
   'CAMERA STATE': 2, 'CAMERA VIEW TYPE AND INDEX:0': 1, 'CAMERA VIEW TYPE AND INDEX:1': 0, GAMESTATE: null, ROUTE: null };
 const dv = (value, unit, clamp_min, clamp_max) => ({ __Type: 'RangeDataValue', value, unit, clamp_min, clamp_max });
 const length = (m, max = 18288) => (us ? dv(m * 3.28084, 'ft', 0, max * 3.28084) : dv(m, 'm', 0, max));

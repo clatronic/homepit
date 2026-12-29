@@ -172,7 +172,7 @@ if (process.env.PRINT) console.log(`\n${COACH.facts(descent, { tod: 12, log: ['v
       page.on('pageerror', (e) => errors.push(e.stack));
       page.on('response', (r) => r.status() >= 500 && errors.push(`${r.status()} ${r.url()}`));
       await page.goto(`http://localhost:${port}/?k=${key}#coach`);
-      const frame = await (await page.waitForSelector('iframe[title=Lehrer]')).contentFrame();
+      const frame = await (await page.waitForSelector('iframe[title=Fluglehrer]')).contentFrame();
       await frame.waitForSelector('#log .empty, #log article');
       const until = async (what, test) => {
         const end = Date.now() + 7000;

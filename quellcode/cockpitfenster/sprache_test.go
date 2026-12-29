@@ -47,7 +47,7 @@ func goTexts() (out []string) {
 	out = append(out, "Die Kopfkamera läuft schon. Du findest sie unten rechts neben der Uhr.", "Die Kopfkamera kann nicht starten: {0}", "Kamerabild und Einstellungen", "Beenden")
 	out = append(out, "kein Community-Ordner gefunden", "kein freier Blick nach draußen gefunden", flugzeug.ErrLocked.Error(), flugzeug.ErrGone.Error())
 	out = append(out, menuSettings, menuScreens, menuAlign, menuView, menuFrames, menuRain, menuEnd)
-	for _, name := range []string{"desk.go", "beamer.go", "flypad.go", "look.go", "head_windows.go", "kopf/funk.go", "kopf/kamera_windows.go"} {
+	for _, name := range []string{"desk.go", "beamer.go", "flypad.go", "look.go", "head_windows.go", "fetch.go", "kopf/funk.go", "kopf/kamera_windows.go"} {
 		data, _ := os.ReadFile(name)
 		for _, m := range germanText.FindAllStringSubmatch(string(data), -1) {
 			t := m[1]

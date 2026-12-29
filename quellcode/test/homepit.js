@@ -74,8 +74,11 @@ const base = `http://localhost:${port}`;
     await check(pc, 'Sim', 'Nicht gestartet');
     await check(pc, 'Monitors', 'Eingerichtet');
     await check(pc, 'Devices', 'Noch keins');
-    assert(await pc.evaluate(() => document.getElementById('connect').open));
+    await pc.click('[data-check=Devices]'); // the steps for another device, a second tap on the address closes them
+    await pc.waitForSelector('#connect .pin');
     await pc.screenshot({ path: path.join(shots, 'pc-kalt.png') });
+    await pc.click('.link');
+    assert.equal(await pc.locator('#connect').count(), 0);
     fs.writeFileSync(running, '');
     await check(pc, 'Sim', 'Läuft');
     await check(pc, 'Plane', 'Lade einen Flug');
@@ -88,7 +91,7 @@ const base = `http://localhost:${port}`;
     // favourites: first what is used most, then what is pinned. Each device has its own.
     const tab = await device({ width: 820, height: 1180 }, 'home');
     const phone = await device({ width: 390, height: 844 }, 'home');
-    assert.match(await tab.textContent('#stars'), /Noch leer/);
+    assert.equal(await tab.textContent('#stars'), '', 'no empty shelf');
     await phone.screenshot({ path: path.join(shots, 'handy.png') });
     for (const v of ['map', 'pfd', 'map']) { await tab.evaluate((x) => show(x), v); await tab.evaluate(() => show('home')); }
     assert.deepEqual(await tab.$$eval('#stars [data-view]', (l) => l.map((e) => e.dataset.view)), ['map']);
@@ -106,7 +109,7 @@ const base = `http://localhost:${port}`;
     await open(phone, 'Copilot');
     await sleep(500);
     const post = (p, body) => p.evaluate((b) => fetch('/start', { method: 'POST', body: JSON.stringify(b) }).then((r) => r.json()), body);
-    await open(pc, 'Vorbereiten');
+    await open(pc, 'Gespeichert');
     let prep = await (await pc.waitForSelector('iframe[data-view=start]')).contentFrame();
     await prep.waitForFunction(() => document.getElementById('nowText').textContent.includes('Handy: Copilot'));
     assert.match(await prep.textContent('#nowText'), /Tablet: Fluglage/);
@@ -132,7 +135,7 @@ const base = `http://localhost:${port}`;
     assert.equal(look.Choice.view, 1);
     await tab.waitForFunction(() => location.hash === '#pfd');
     // with nothing to do for the simulator the big button must not wait for it
-    await prep.waitForFunction(() => document.getElementById('goText').textContent === 'Cockpit einrichten');
+    await prep.waitForFunction(() => document.getElementById('goText').textContent.endsWith('anwenden'));
     await phone.waitForFunction(() => location.hash === '#cop');
     await pc.screenshot({ path: path.join(shots, 'pc.png') });
     // the device that asks goes last
@@ -148,7 +151,7 @@ const base = `http://localhost:${port}`;
     [monitors, todo] = ['undone', 'Schieb das Hauptfenster auf Monitor 2.'];
     await pc.waitForFunction(() => /Noch nicht ganz.*Schieb das Hauptfenster auf Monitor 2\./s.test(document.getElementById('ready').textContent), null, { timeout: 20000 });
     todo = '';
-    await pc.waitForFunction(() => document.getElementById('ready').textContent.includes('Richte sie auf der Seite „Blick“'), null, { timeout: 20000 });
+    await pc.waitForFunction(() => document.getElementById('ready').textContent.includes('führt dich ein Assistent durch'), null, { timeout: 20000 });
     monitors = 'ok';
 
     // another language reaches the tablet that is open, once and not over and over
@@ -156,10 +159,10 @@ const base = `http://localhost:${port}`;
     let loads = 0;
     const count = () => { loads++; };
     tab.on('domcontentloaded', count);
-    for (const [v, word] of [['fr', 'Favoris'], ['de', 'Favoriten'], ['fr', 'Favoris'], ['de', 'Favoriten']]) {
+    for (const [v, word] of [['fr', 'Aperçu'], ['de', 'Übersicht'], ['fr', 'Aperçu'], ['de', 'Übersicht']]) {
       await language(v);
-      await tab.waitForFunction((w) => document.body.textContent.includes(w) && document.documentElement.lang !== '', word);
-      await pc.waitForFunction((w) => document.body.textContent.includes(w), word);
+      await tab.waitForFunction((w) => document.body?.textContent.includes(w) && document.documentElement.lang !== '', word);
+      await pc.waitForFunction((w) => document.body?.textContent.includes(w), word);
     }
     await sleep(3000);
     tab.off('domcontentloaded', count);
@@ -174,7 +177,7 @@ const base = `http://localhost:${port}`;
     await sleep(500);
 
     // undo: the last tap, and a deleted setup
-    await open(pc, 'Vorbereiten');
+    await open(pc, 'Gespeichert');
     prep = await (await pc.waitForSelector('iframe[data-view=start]')).contentFrame();
     await prep.waitForFunction(() => document.querySelector('#list [aria-pressed=true]')?.textContent === 'Abends allein');
     await prep.click('#undo');
@@ -240,11 +243,13 @@ const base = `http://localhost:${port}`;
     assert.match(out, /Installiere homepit-setup-99.0.exe/);
     await set.goto(`${base}/?k=${key}#home`);
     await set.waitForSelector('#home .update');
-    assert.equal(await phone.locator('#home .update').count(), 0, 'other devices cannot do anything about it');
+    assert.equal(await phone.locator('#home .update').count(), 1, 'every device tells about it');
     assert.deepEqual(errors, []);
 
     // a new PIN shows by itself, and a device that is signed out gets to the page for the PIN
     await pc.evaluate(() => fetch('/setup/do', { method: 'POST', body: new URLSearchParams({ do: 'pin', pin: '654 321' }) }));
+    await pc.evaluate(() => show('home'));
+    await pc.click('.link');
     await pc.waitForFunction(() => document.getElementById('connect').textContent.replace(/\s/g, '').includes('654321'));
     await p2.evaluate(() => show('home'));
     await pc.evaluate(() => fetch('/setup/do', { method: 'POST', body: new URLSearchParams({ do: 'signout' }) }));
