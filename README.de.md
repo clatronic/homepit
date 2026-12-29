@@ -34,11 +34,20 @@ Der Simulator weiß nicht, wie deine Monitore stehen. Deshalb passen die Bilder 
 
 <img src="bilder/einrichten-de.png" alt="Assistent: Monitore zuordnen, messen und Werte eintragen" width="560">
 
-1. Beende den Simulator. Öffne „Draußen“, dann „Blick“, oder drück am PC Strg+Alt+E.
-2. Tippe auf „Monitore“ und „Monitore einrichten“. Sag dem Assistenten, welcher Monitor wo steht, und trag die gemessenen Werte ein. Ein Bild zeigt dir, was du messen musst.
+1. Beende den Simulator. Öffne „Einrichten“, dann „Monitore“. Das Menü öffnet am PC auch Strg+Alt+E.
+2. Tippe auf „Monitore einrichten“. Sag dem Assistenten, welcher Monitor wo steht, und trag die gemessenen Werte ein. Ein Bild zeigt dir, was du messen musst.
 3. Starte den Simulator und wähle unter „Blick“, was die Monitore zeigen und auf welchem Platz du sitzt.
 
 Beim ersten Mal berechnet HomePit die Fensterrahmen aus deinem installierten Flugzeug. Das dauert ein bis zwei Minuten. Gefällt dir etwas nicht, holt „Einrichtung rückgängig machen“ deine alten Einstellungen zurück.
+
+### Mit dem Kopf umsehen
+
+Neu ist **Headtracking**: Dreh den Kopf, und der Blick im Cockpit vom Simulator dreht sich mit. Es ist für eine Person gedacht und wirkt in der Ansicht „Cockpit“, in der Landschaft macht es Pause.
+
+- **Webcam:** Eine normale Webcam am Simulator-PC sieht deinen Kopf. Im echten Simulator ist das noch nicht geprüft, [schreib mir](../../issues) also gern, wie es bei dir läuft.
+- **Handy:** Die App dafür ist noch in Arbeit und noch nicht erhältlich.
+
+Schalte es unter „Blick“, „Headtracking“ ein, am besten vor dem Start des Simulators. Beim ersten Mal tippst du dort auf „opentrack holen“. HomePit lädt dann eine kleine Datei des freien Programms [opentrack](https://github.com/opentrack/opentrack) von dessen Seite und prüft sie.
 
 ## Das Cockpit auf dem Tablet
 
@@ -52,9 +61,9 @@ Beim ersten Mal berechnet HomePit die Fensterrahmen aus deinem installierten Flu
 |---|---|
 | ![Vier Cockpit-Anzeigen](bilder/all-de.png) **Anzeigen auf dem Tablet:** PFD, ND, E/WD, SD, ISIS und FCU, dazu flyPad und MCDU zum Bedienen | ![Deckenpanel](bilder/ovh-de.png) **Deckenpanel zum Antippen:** vergrößert sich von selbst, wenn eine Taste zu klein für den Finger ist |
 | ![Auswahl des Blicks nach draußen](bilder/blick-de.jpg) **Blick nach draußen:** stellst du für alle Monitore auch vom Tablet um, mit Fensterrahmen, Regentropfen, Scheibenwischern und Eis | ![Copilot mit Checkliste](bilder/cop-de.png) **Copilot:** sagt den nächsten Schritt an, erklärt ihn und liest die Checklisten vor |
-| ![Live-Karte](bilder/map-de.png) **Live-Karte:** Route aus dem Bordcomputer, Flughäfen, Frequenzen und Rollkarten | ![Wetterauswahl](bilder/wx-de.png) **Wetter:** zehn Wetterlagen mit einem Tipp, Wind passend zur Bahn |
+| ![Live-Karte](bilder/map-de.png) **Live-Karte:** Route aus dem Bordcomputer, Flughäfen, Frequenzen und Rollkarten | ![Wetterauswahl](bilder/wx-de.png) **Wetter und Uhrzeit:** zehn Wetterlagen mit einem Tipp, Wind passend zur Bahn, dazu Morgen, Mittag, Abend oder Nacht |
 
-Außerdem: Ausfälle üben, Landungen auswerten, ein Fluglehrer für Fragen, echte Flüge nachfliegen, Ansagen wie „V one“ und „Rotate“ vom PC und Sprachsteuerung über Wingman AI. HomePit spricht neun Sprachen, Copilot und Fluglehrer sprechen Deutsch und Englisch.
+Außerdem: alle Einstellungen speichern und mit einem Tipp zurückholen, Ausfälle üben, Landungen auswerten, ein Fluglehrer für Fragen, echte Flüge nachfliegen, Ansagen wie „V one“ und „Rotate“ vom PC und Sprachsteuerung über Wingman AI. HomePit spricht neun Sprachen, Copilot und Fluglehrer sprechen Deutsch und Englisch.
 
 ## Was brauchst du?
 
@@ -69,7 +78,7 @@ Außerdem: Ausfälle üben, Landungen auswerten, ein Fluglehrer für Fragen, ech
 2. Lade [homepit-setup.exe](https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe) herunter (23 MB) und starte die Datei. Administratorrechte brauchst du nicht.
 3. **Windows warnt dich vermutlich** mit „Der Computer wurde durch Windows geschützt“. Das liegt daran, dass HomePit nicht signiert ist, denn ein Zertifikat kostet jedes Jahr Geld. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Lade HomePit nur von dieser Seite. Die Prüfsumme steht neben der Datei auf der [Seite der neuesten Version](https://github.com/clatronic/homepit/releases/latest).
 4. Fragt die Windows-Firewall, erlaube **private Netzwerke**. Sonst kommt dein Tablet nicht heran.
-5. Im Browser öffnet sich die Übersicht. „Auf Tablet oder Handy öffnen“ zeigt dir einen QR-Code und eine PIN. Scanne den Code oder tippe Adresse und PIN am Tablet ein.
+5. Im Browser öffnet sich die Übersicht. Tippe oben auf „Tablet oder Handy verbinden“, dann siehst du einen QR-Code und eine PIN. Scanne den Code oder tippe Adresse und PIN am Tablet ein.
 6. Starte den Simulator und lade einen Flug mit dem A32NX.
 
 Oben in der Übersicht zeigt „Ist alles bereit?“ in Grün, Gelb und Rot, ob noch etwas fehlt, und was du tun kannst.
@@ -80,14 +89,9 @@ HomePit sieht beim Start und dann einmal am Tag bei GitHub nach, ob es eine neue
 
 ## Starten und öffnen
 
-**HomePit läuft im Hintergrund.** Es startet mit Windows und liegt als Symbol unten rechts neben der Uhr. Siehst du es nicht, klicke dort auf den kleinen Pfeil „^“. Hast du es beendet, startest du es über das Windows-Startmenü mit „HomePit“ wieder. Der Autostart lässt sich in den Einstellungen abschalten.
+**HomePit läuft im Hintergrund.** Es startet mit Windows und liegt als Symbol unten rechts neben der Uhr. Siehst du es nicht, klicke dort auf den kleinen Pfeil „^“. Hast du es beendet, startest du es über das Windows-Startmenü mit „HomePit“ wieder. Der Autostart lässt sich in den Einstellungen abschalten, dort legst du auch eine Verknüpfung auf dem Desktop an.
 
-Es gibt zwei Symbole. Fahr mit der Maus darüber, dann siehst du, welches es ist:
-
-| Symbol | Klick | Rechtsklick |
-|---|---|---|
-| „HomePit läuft“ | öffnet die Übersicht | „Einstellungen, Adresse und PIN“, gemerkte Fenster, Beenden |
-| „HomePit“ | öffnet das Menü für die Monitore | Monitore einrichten, Rahmen, Regentropfen, Beenden |
+Ein Klick auf das Symbol öffnet das Menü, ein Rechtsklick auch „Einstellungen, Adresse und PIN“, gemerkte Fenster und „Beenden“. Das Menü sieht am PC genauso aus wie auf Tablet und Handy. Ganz oben steht die Adresse, unter der andere Geräte es öffnen.
 
 ### Am Simulator-PC
 
@@ -97,22 +101,25 @@ Läuft HomePit, gehen auch mitten im Flug diese Tasten:
 
 | Tasten | Was passiert |
 |---|---|
-| Strg+Alt+E | Menü für die Monitore öffnen |
+| Strg+Alt+E | Menü über dem Simulator öffnen |
 | Strg+Alt+A | zum normalen Cockpit und zurück |
 | Strg+Alt+F | Rahmen und Effekte ein oder aus |
 | Strg+Alt+J | Rahmen mit der Maus ausrichten |
 | Strg+Alt+R | Regentropfen ein oder aus |
-| Strg+Alt+K | Kopfbewegung ein oder aus |
+| Strg+Alt+H | Headtracking ein oder aus |
+| Strg+Alt+M | Headtracking: Blick geradeaus neu setzen |
+| Strg+Alt+Bild auf, Bild ab | Headtracking: höher oder tiefer sitzen |
+| Strg+Alt+K | Fensterrahmen folgen dem Kopf, ein oder aus |
 
 ### Auf Tablet, Handy oder einem anderen PC
 
 1. Verbinde das Gerät mit demselben WLAN wie den Simulator-PC.
-2. Klicke am Simulator-PC mit rechts auf das Symbol „HomePit läuft“ und wähle „Einstellungen, Adresse und PIN“.
+2. Klicke am Simulator-PC mit rechts auf das Symbol von HomePit und wähle „Einstellungen, Adresse und PIN“.
 3. Scanne den QR-Code. Oder tippe im Browser des Geräts die Adresse ein, die dort steht, und danach die PIN.
 
 Die Adresse besteht aus der IP-Adresse deines PCs und dem Port 8390, zum Beispiel `http://192.168.178.20:8390`. Deine Zahlen sind andere. Oft zeigt HomePit die Adresse ohne `:8390`, dann geht beides. `localhost` funktioniert auf anderen Geräten nicht, denn dort würde das Gerät sich selbst suchen.
 
-Die PIN brauchst du je Gerät nur einmal. Tipp: Gib dem PC im Router eine feste IP-Adresse, dann bleibt die Adresse immer gleich.
+Die meisten Einstellungen kannst du auch dort ändern. PIN, Geräte abmelden und die KI für den Fluglehrer gehen nur am PC. Die PIN brauchst du je Gerät nur einmal. Tipp: Gib dem PC im Router eine feste IP-Adresse, dann bleibt die Adresse immer gleich.
 
 ## Wenn etwas nicht klappt
 
@@ -138,10 +145,10 @@ Beim Entfernen über „Installierte Apps“ in Windows stellt HomePit alles wie
 
 ## Sicherheit und Datenschutz
 
-- Ins Internet geht HomePit nur für Funktionen, die es brauchen: das flyPad, die Flugsuche und den Fluglehrer, wenn du dort eine KI wählst. Deine Fragen und die Flugdaten gehen dann an diesen Anbieter.
+- Ins Internet geht HomePit nur für Funktionen, die es brauchen: die Suche nach neuen Versionen, das flyPad, die Flugsuche, die Datei von opentrack und den Fluglehrer, wenn du dort eine KI wählst. Deine Fragen und die Flugdaten gehen dann an diesen Anbieter.
 - Sprichst du mit dem Fluglehrer und kann dein Browser die Sprache nicht selbst erkennen, schickt er die Aufnahme an seinen Hersteller, also Google oder Microsoft.
 - Wer PIN oder QR-Code hat, kann alles bedienen. Gib beides nicht weiter, und gib die Ports 80 und 8390 nie im Router frei.
-- Das Bild der Kamera für die Kopfbewegung wird weder gespeichert noch verschickt.
+- Das Bild der Kamera für Headtracking und Kopfbewegung wird weder gespeichert noch verschickt.
 
 ## Selbst bauen
 
@@ -162,6 +169,7 @@ HomePit gäbe es ohne die Arbeit anderer nicht. Danke an alle, die dahinterstehe
 | [OpenSky Network](https://opensky-network.org) | die Flugsuche |
 | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | die künstliche Stimme des Copiloten |
 | [YuNet](https://github.com/ShiqiYu/libfacedetection) von Shiqi Yu | die Erkennung der Kopfbewegung |
+| [opentrack](https://github.com/opentrack/opentrack) | die Datei, die Headtracking mit dem Simulator verbindet. Sie liegt HomePit nicht bei, du holst sie mit einem Knopf |
 | [NoSleep.js](https://github.com/richtr/NoSleep.js) von Rich Tibbett | dass der Bildschirm am Tablet anbleibt |
 
 Danke auch an alle, die an Go und den eingebauten Bibliotheken arbeiten. Sie stehen mit ihren Lizenzen in [LIZENZEN-DRITTER.txt](LIZENZEN-DRITTER.txt). Keines dieser Projekte hat HomePit geprüft oder steht offiziell dahinter.

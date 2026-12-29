@@ -34,11 +34,20 @@ The simulator does not know how your monitors stand, so the pictures often do no
 
 <img src="bilder/einrichten-en.png" alt="Assistant: assign the monitors, measure and enter the values" width="560">
 
-1. Close the simulator. Open “Outside”, then “View”, or press Ctrl+Alt+E on the PC.
-2. Tap “Monitors” and “Set up monitors”. Tell the assistant which monitor is where and enter what you measured. A picture shows you what to measure.
+1. Close the simulator. Open “Set up”, then “Monitors”. On the PC, Ctrl+Alt+E also opens the menu.
+2. Tap “Set up monitors”. Tell the assistant which monitor is where and enter what you measured. A picture shows you what to measure.
 3. Start the simulator and choose under “View” what the monitors show and which seat you are in.
 
 The first time, HomePit calculates the window frames from the aircraft you have installed. This takes one to two minutes. If you do not like the result, “Undo the setup” brings back your old settings.
+
+### Look around with your head
+
+New: **head tracking**. Turn your head, and the view in the simulator's cockpit turns with it. It is meant for one person and works in the “Cockpit” view. With the scenery it pauses.
+
+- **Webcam:** A normal webcam on the simulator PC sees your head. This has not been tested in the real simulator yet, so please [tell me](../../issues) how it goes.
+- **Phone:** The app for it is still in the works and not available yet.
+
+Switch it on under “View”, “Headtracking”, ideally before you start the simulator. The first time, tap “Get opentrack” there. HomePit then downloads a small file of the free program [opentrack](https://github.com/opentrack/opentrack) from its page and checks it.
 
 ## The cockpit on your tablet
 
@@ -52,9 +61,9 @@ The first time, HomePit calculates the window frames from the aircraft you have 
 |---|---|
 | ![Four cockpit displays](bilder/all-en.png) **Displays on your tablet:** PFD, ND, E/WD, SD, ISIS and FCU, plus a working flyPad and MCDU | ![Overhead panel](bilder/ovh-en.png) **Touch overhead panel:** zooms in by itself when a button is too small for your finger |
 | ![Choosing the view outside](bilder/blick-en.jpg) **View outside:** change it for all monitors from the tablet too, with window frames, raindrops, wipers and ice | ![Copilot with checklist](bilder/cop-en.png) **Copilot:** calls out the next step, explains it and reads the checklists |
-| ![Live map](bilder/map-en.png) **Live map:** route from the flight computer, airports, frequencies and taxi charts | ![Choosing the weather](bilder/wx-en.png) **Weather:** ten kinds of weather at a tap, with wind to match the runway |
+| ![Live map](bilder/map-en.png) **Live map:** route from the flight computer, airports, frequencies and taxi charts | ![Choosing the weather](bilder/wx-en.png) **Weather and time of day:** ten kinds of weather at a tap, with wind to match the runway, plus morning, noon, evening or night |
 
-Also included: practising failures, landing analysis, a flight instructor for questions, flying real flights, callouts such as “V one” and “Rotate” from the PC, and voice control through Wingman AI. HomePit comes in nine languages. The copilot and the instructor speak English and German.
+Also included: saving all your settings and bringing them back with one tap, practising failures, landing analysis, a flight instructor for questions, flying real flights, callouts such as “V one” and “Rotate” from the PC, and voice control through Wingman AI. HomePit comes in nine languages. The copilot and the instructor speak English and German.
 
 ## What do you need?
 
@@ -69,7 +78,7 @@ Also included: practising failures, landing analysis, a flight instructor for qu
 2. Download [homepit-setup.exe](https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe) (23 MB) and run it. You do not need administrator rights.
 3. **Windows will probably warn you** with “Windows protected your PC”. The reason is that HomePit is not signed, because a certificate costs money every year. Click “More info”, then “Run anyway”. Only download HomePit from this page. The checksum is next to the file on the [release page](https://github.com/clatronic/homepit/releases/latest).
 4. If the Windows firewall asks, allow **private networks**. Otherwise your tablet cannot connect.
-5. The overview opens in your browser. “Open on a tablet or phone” shows a QR code and a PIN. Scan the code, or type the address and PIN on your tablet.
+5. The overview opens in your browser. Tap “Connect a tablet or phone” at the top to see a QR code and a PIN. Scan the code, or type the address and PIN on your tablet.
 6. Start the simulator and load a flight with the A32NX.
 
 At the top of the overview, “Is everything ready?” shows in green, yellow and red whether something is missing, and what to do about it.
@@ -80,14 +89,9 @@ When HomePit starts, and then once a day, it asks GitHub whether there is a new 
 
 ## Start and open HomePit
 
-**HomePit runs in the background.** It starts with Windows and sits as an icon at the bottom right, next to the clock. If you do not see it, click the small arrow “^” there. If you have quit it, start it again with “HomePit” in the Windows start menu. You can turn off the automatic start in the settings.
+**HomePit runs in the background.** It starts with Windows and sits as an icon at the bottom right, next to the clock. If you do not see it, click the small arrow “^” there. If you have quit it, start it again with “HomePit” in the Windows start menu. You can turn off the automatic start in the settings, where you can also add a desktop shortcut.
 
-There are two icons. Point at them with the mouse to see which is which:
-
-| Icon | Click | Right-click |
-|---|---|---|
-| “HomePit is running” | opens the overview | “Settings, address and PIN”, remembered windows, quit |
-| “HomePit” | opens the menu for the monitors | set up monitors, frames, raindrops, quit |
+Click the icon to open the menu. A right-click also offers “Settings, address and PIN”, remembered windows and quit. The menu looks the same on the PC as on a tablet or phone. The address for other devices is at the very top.
 
 ### On the simulator PC
 
@@ -97,22 +101,25 @@ While HomePit is running, these keys work even in the middle of a flight:
 
 | Keys | What happens |
 |---|---|
-| Ctrl+Alt+E | open the menu for the monitors |
+| Ctrl+Alt+E | open the menu on top of the simulator |
 | Ctrl+Alt+A | to the normal cockpit and back |
 | Ctrl+Alt+F | frames and effects on or off |
 | Ctrl+Alt+J | align the frames with the mouse |
 | Ctrl+Alt+R | raindrops on or off |
-| Ctrl+Alt+K | head movement on or off |
+| Ctrl+Alt+H | head tracking on or off |
+| Ctrl+Alt+M | head tracking: set straight ahead again |
+| Ctrl+Alt+Page Up, Page Down | head tracking: sit higher or lower |
+| Ctrl+Alt+K | window frames follow your head, on or off |
 
 ### On a tablet, phone or another PC
 
 1. Connect the device to the same Wi-Fi as the simulator PC.
-2. On the simulator PC, right-click the “HomePit is running” icon and choose “Settings, address and PIN”.
+2. On the simulator PC, right-click the HomePit icon and choose “Settings, address and PIN”.
 3. Scan the QR code. Or type the address shown there into the browser of the device, and then the PIN.
 
 The address is the IP address of your PC plus port 8390, for example `http://192.168.178.20:8390`. Your numbers will be different. HomePit often shows the address without `:8390`, then both work. `localhost` does not work on other devices, because the device would look for itself there.
 
-Each device needs the PIN only once. Tip: give the PC a fixed IP address in your router, then the address always stays the same.
+You can change most settings there too. The PIN, signing devices out and the AI for the instructor are only on the PC. Each device needs the PIN only once. Tip: give the PC a fixed IP address in your router, then the address always stays the same.
 
 ## If something does not work
 
@@ -138,10 +145,10 @@ When you remove HomePit under “Installed apps” in Windows, it puts everythin
 
 ## Security and privacy
 
-- HomePit only uses the internet for features that need it: the flyPad, the flight search, and the instructor if you choose an AI there. Your questions and the flight data then go to that provider.
+- HomePit only uses the internet for features that need it: the check for new versions, the flyPad, the flight search, the file from opentrack, and the instructor if you choose an AI there. Your questions and the flight data then go to that provider.
 - If you talk to the instructor and your browser cannot recognise speech by itself, it sends the recording to its maker, Google or Microsoft.
 - Anyone with the PIN or QR code can control everything. Do not pass them on, and never open ports 80 and 8390 in your router.
-- The camera picture used for head movement is neither stored nor sent anywhere.
+- The camera picture used for head tracking and head movement is neither stored nor sent anywhere.
 
 ## Build it yourself
 
@@ -162,6 +169,7 @@ HomePit would not exist without the work of others. Thank you to everyone behind
 | [OpenSky Network](https://opensky-network.org) | the flight search |
 | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | the artificial voice of the copilot |
 | [YuNet](https://github.com/ShiqiYu/libfacedetection) by Shiqi Yu | the detection of head movement |
+| [opentrack](https://github.com/opentrack/opentrack) | the file that connects head tracking with the simulator. HomePit does not include it, you fetch it with a button |
 | [NoSleep.js](https://github.com/richtr/NoSleep.js) by Rich Tibbett | keeping the tablet screen on |
 
 Thanks also to everyone working on Go and the libraries inside HomePit. They are listed with their licences in [LIZENZEN-DRITTER.txt](LIZENZEN-DRITTER.txt). None of these projects has reviewed or officially endorses HomePit.
