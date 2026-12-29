@@ -1,4 +1,4 @@
-# HomePit 0.41
+# HomePit 0.46
 
 **[homepit-setup.exe herunterladen / download](https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe)**
 
@@ -8,5 +8,5 @@
 
 | Datei / file | SHA-256 |
 |---|---|
-| `homepit-setup.exe` | `e98fd0d926117efb96aee2c49b1836c4ec01b8f7eb164fbb1bc18472cc895221` |
-| `quellcode-0.41.zip` (Quellcode / source code) | `eb92f93fb1bdc686f1f4de4e3dffb97d07970a13556630aac6aa0e3cd7c0e4bc` |
+| `homepit-setup.exe` | `a72f78c32df06a5039e09b7e7450817cf32fe0028ba8e2312ae0d542be605678` |
+| `quellcode-0.46.zip` (Quellcode / source code) | `0377be970965415adf3f71657bcedd3ace0fdd331f49f7c2312c8a023822a6fa` |
