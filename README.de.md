@@ -17,13 +17,13 @@ HomePit macht zwei Dinge:
 
 ## Deine Monitore werden zu Cockpitfenstern
 
-![Drei Monitore, die nur die Landschaft zeigen](bilder/monitore.jpg)
+<img src="bilder/umschalten-de.gif" alt="Animation: Drei Monitore mit 27, 34 und 24 Zoll wechseln zwischen Cockpit, Landschaft und Landschaft mit Fensterrahmen" width="820">
 
-<sub>Drei Monitore nebeneinander im echten Simulator, eingestellt auf „Nur die Landschaft“. Helligkeit angepasst.</sub>
+<sub>Drei Monitore in drei verschiedenen Größen, Bilder aus dem echten Simulator.</sub>
 
 Der Simulator weiß nicht, wie deine Monitore stehen. Deshalb passen die Bilder oft nicht zusammen. HomePit stellt das für deinen Aufbau ein:
 
-- **Verschiedene Größen:** Jeder Monitor darf eine eigene Größe und Auflösung haben, zum Beispiel 34 Zoll in der Mitte und zwei kleinere an den Seiten.
+- **Verschiedene Größen:** Deine Monitore müssen nicht gleich sein. Jeder darf eine eigene Größe und Auflösung haben, wie die drei auf dem Bild oben.
 - **Richtige Winkel:** Aus Größe, Abstand und Lücke rechnet HomePit aus, wie weit die Seiten zu dir gedreht stehen und was sie zeigen müssen.
 - **Dein Bild:** nur die Landschaft für ein Cockpit mit echten Fensterrahmen, die Landschaft mit den Rahmen deines Flugzeugs oder das ganze Cockpit mit Instrumenten.
 - **Dein Platz:** Captain, Mitte oder Copilot.
@@ -46,12 +46,24 @@ Ein Tipp stellt alle Monitore um, vom PC oder vom Tablet aus. Fensterrahmen, Reg
 
 <img src="bilder/blick-de.gif" alt="Animation: Ansicht, Platz und Effekte wählen" width="820">
 
+So sieht Regen mit Scheibenwischer auf dem Monitor aus:
+
+<img src="bilder/regen-de.gif" alt="Animation: Regentropfen auf der Scheibe, der Scheibenwischer läuft" width="720">
+
+<sub>Aus dem echten Simulator, aufgehellt.</sub>
+
 ### Mit dem Kopf umsehen
 
 Neu ist **Headtracking**: Dreh den Kopf, und der Blick im Cockpit vom Simulator dreht sich mit. Es ist für eine Person gedacht und wirkt in der Ansicht „Cockpit“, in der Landschaft macht es Pause.
 
 - **Webcam:** Eine normale Webcam am Simulator-PC sieht deinen Kopf. Im echten Simulator ist das noch nicht geprüft, [schreib mir](../../issues) also gern, wie es bei dir läuft.
 - **Handy-App:** Die App gibt es noch nicht zum Laden. Wenn genug Leute sie wollen, veröffentliche ich sie. Du hättest sie gern? [Schreib es mir hier](https://github.com/clatronic/homepit/issues/1). Bis dahin geht Headtracking mit der Webcam.
+
+<img src="bilder/kopfblick-de.gif" alt="Animation: Der Kopf dreht sich ein Stück, der Blick im Cockpit dreht sich weiter mit" width="660">
+
+<sub>Das Bild im Monitor kommt aus dem echten Simulator, der Kopf ist gezeichnet und die Bewegung vorgegeben.</sub>
+
+Ein Monitor genügt. Der Blick dreht sich weiter als dein Kopf, so behältst du den Monitor im Auge.
 
 Schalte es unter „Blick“, „Headtracking“ ein, am besten vor dem Start des Simulators. Beim ersten Mal tippst du dort auf „opentrack holen“. HomePit lädt dann eine kleine Datei des freien Programms [opentrack](https://github.com/opentrack/opentrack) von dessen Seite und prüft sie.
 

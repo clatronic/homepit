@@ -17,13 +17,13 @@ HomePit does two things:
 
 ## Your monitors become cockpit windows
 
-![Three monitors showing only the scenery](bilder/monitore.jpg)
+<img src="bilder/umschalten-en.gif" alt="Animation: three monitors with 27, 34 and 24 inches switch between cockpit, scenery and scenery with window frames" width="820">
 
-<sub>Three monitors side by side in the real simulator, set to “Scenery only”. Brightness adjusted.</sub>
+<sub>Three monitors in three different sizes, pictures from the real simulator.</sub>
 
 The simulator does not know how your monitors stand, so the pictures often do not fit together. HomePit sets this up for your desk:
 
-- **Different sizes:** every monitor can have its own size and resolution, for example 34 inches in the middle and two smaller ones at the sides.
+- **Different sizes:** your monitors do not have to match. Each one can have its own size and resolution, like the three in the picture above.
 - **Correct angles:** from size, distance and gap, HomePit works out how far the sides are turned towards you and what they have to show.
 - **Your picture:** only the scenery for a cockpit with real window frames, the scenery with the frames of your aircraft, or the whole cockpit with instruments.
 - **Your seat:** captain, middle or copilot.
@@ -46,12 +46,24 @@ One tap changes all monitors, from the PC or the tablet. Window frames, raindrop
 
 <img src="bilder/blick-en.gif" alt="Animation: choose view, seat and effects" width="820">
 
+This is how rain with the wiper looks on the monitor:
+
+<img src="bilder/regen-en.gif" alt="Animation: raindrops on the glass, the wiper is running" width="720">
+
+<sub>From the real simulator, brightened.</sub>
+
 ### Look around with your head
 
 New: **head tracking**. Turn your head, and the view in the simulator's cockpit turns with it. It is meant for one person and works in the “Cockpit” view. With the scenery it pauses.
 
 - **Webcam:** A normal webcam on the simulator PC sees your head. This has not been tested in the real simulator yet, so please [tell me](../../issues) how it goes.
 - **Phone app:** The app is not available for download yet. I will publish it if enough people want it. Would you like to have it? [Tell me here](https://github.com/clatronic/homepit/issues/1). Until then, head tracking works with a webcam.
+
+<img src="bilder/kopfblick-en.gif" alt="Animation: the head turns a little, the view in the cockpit turns further" width="660">
+
+<sub>The picture on the monitor comes from the real simulator, the head is drawn and its movement is scripted.</sub>
+
+One monitor is enough. The view turns further than your head, so you keep the monitor in sight.
 
 Switch it on under “View”, “Headtracking”, ideally before you start the simulator. The first time, tap “Get opentrack” there. HomePit then downloads a small file of the free program [opentrack](https://github.com/opentrack/opentrack) from its page and checks it.
 
