@@ -45,7 +45,7 @@ The first time, HomePit calculates the window frames from the aircraft you have 
 New: **head tracking**. Turn your head, and the view in the simulator's cockpit turns with it. It is meant for one person and works in the “Cockpit” view. With the scenery it pauses.
 
 - **Webcam:** A normal webcam on the simulator PC sees your head. This has not been tested in the real simulator yet, so please [tell me](../../issues) how it goes.
-- **Phone:** The app for it is still in the works and not available yet.
+- **Phone app:** The app is not available for download yet. I will publish it if enough people want it. Would you like to have it? [Tell me here](https://github.com/clatronic/homepit/issues/1). Until then, head tracking works with a webcam.
 
 Switch it on under “View”, “Headtracking”, ideally before you start the simulator. The first time, tap “Get opentrack” there. HomePit then downloads a small file of the free program [opentrack](https://github.com/opentrack/opentrack) from its page and checks it.
 

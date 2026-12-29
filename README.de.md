@@ -45,7 +45,7 @@ Beim ersten Mal berechnet HomePit die Fensterrahmen aus deinem installierten Flu
 Neu ist **Headtracking**: Dreh den Kopf, und der Blick im Cockpit vom Simulator dreht sich mit. Es ist für eine Person gedacht und wirkt in der Ansicht „Cockpit“, in der Landschaft macht es Pause.
 
 - **Webcam:** Eine normale Webcam am Simulator-PC sieht deinen Kopf. Im echten Simulator ist das noch nicht geprüft, [schreib mir](../../issues) also gern, wie es bei dir läuft.
-- **Handy:** Die App dafür ist noch in Arbeit und noch nicht erhältlich.
+- **Handy-App:** Die App gibt es noch nicht zum Laden. Wenn genug Leute sie wollen, veröffentliche ich sie. Du hättest sie gern? [Schreib es mir hier](https://github.com/clatronic/homepit/issues/1). Bis dahin geht Headtracking mit der Webcam.
 
 Schalte es unter „Blick“, „Headtracking“ ein, am besten vor dem Start des Simulators. Beim ersten Mal tippst du dort auf „opentrack holen“. HomePit lädt dann eine kleine Datei des freien Programms [opentrack](https://github.com/opentrack/opentrack) von dessen Seite und prüft sie.
 
