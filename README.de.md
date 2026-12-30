@@ -11,6 +11,10 @@ HomePit macht zwei Dinge:
 - **Es passt den Simulator an deine Monitore an.** Du sagst, wie groß sie sind und wo sie stehen. HomePit rechnet Winkel und Zoom aus, und jeder Monitor wird zu einem Fenster deines Cockpits.
 - **Es bringt das Cockpit auf Tablet, Handy oder einen zweiten PC.** Sie öffnen HomePit im Browser, dort wird nichts installiert.
 
+**Der Rundgang als Video:** alle Funktionen in knapp fünf Minuten, ohne Ton.
+
+https://github.com/user-attachments/assets/a040e0ed-fe59-49ab-b4de-41398dba8581
+
 > **Privates Projekt.** HomePit ist ein Hobbyprojekt in der Freizeit, keine Firma steckt dahinter und es wird nichts verkauft. Es gibt keinen Anspruch auf Hilfe oder Updates, und du nutzt es auf eigene Gefahr.
 
 > **Testversion, hilf mit.** Noch nicht alles ist im echten Simulator getestet. Probier HomePit gern aus und [schreib mir](../../issues), was klappt und was nicht.
