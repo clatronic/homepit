@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomePit: free home cockpit software for MSFS 2020 and the A32NX</title>
+<meta name="description" content="Turn your monitors into cockpit windows and control the FlyByWire A32NX from your tablet. Free test version for Windows and Microsoft Flight Simulator 2020.">
+<meta name="author" content="clatronic">
+<meta name="theme-color" content="#091728">
+<!-- Adresse: Anfang -->
+<link rel="canonical" href="https://clatronic.github.io/homepit/en.html">
+<link rel="alternate" hreflang="de" href="https://clatronic.github.io/homepit/">
+<link rel="alternate" hreflang="en" href="https://clatronic.github.io/homepit/en.html">
+<link rel="alternate" hreflang="x-default" href="https://clatronic.github.io/homepit/en.html">
+<meta property="og:url" content="https://clatronic.github.io/homepit/en.html">
+<meta property="og:image" content="https://clatronic.github.io/homepit/bilder/titel-en.jpg">
+<meta name="twitter:image" content="https://clatronic.github.io/homepit/bilder/titel-en.jpg">
+<!-- Adresse: Ende -->
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="schrift/inter.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="HomePit">
+<meta property="og:title" content="HomePit – The Swiss Army knife for your home cockpit">
+<meta property="og:description" content="Turn your monitors into cockpit windows and control the FlyByWire A32NX from your tablet. Free test version for Windows and Microsoft Flight Simulator 2020.">
+<meta property="og:image:alt" content="HomePit showing the overhead panel on a tablet and the runway across three monitors">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="960">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HomePit – The Swiss Army knife for your home cockpit">
+<meta name="twitter:description" content="Turn your monitors into cockpit windows and control the FlyByWire A32NX from your tablet. Free test version for Windows and Microsoft Flight Simulator 2020.">
+<meta name="twitter:image:alt" content="HomePit showing the overhead panel on a tablet and the runway across three monitors">
+<script>try{const t=localStorage.getItem("ansicht");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="stil.css">
+<script defer src="seite.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HomePit", "description": "Turn your monitors into cockpit windows and control the FlyByWire A32NX from your tablet. Free test version for Windows and Microsoft Flight Simulator 2020.", "applicationCategory": "GameApplication", "operatingSystem": "Windows", "downloadUrl": "https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe", "license": "https://github.com/clatronic/homepit/blob/main/LICENSE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "clatronic", "url": "https://github.com/clatronic"}}</script>
+</head>
+<body id="home">
+<a href="#main" class="skip">Skip to content</a>
+
+<header><div class="wrap bar">
+<a class="wordmark" href="#home"><img src="zeichen.svg" alt="" width="40" height="40">HomePit</a>
+<nav id="navigation" aria-label="Main menu"><a href="#features">Features</a><a href="#requirements">Requirements</a><a href="#installation">Installation</a><a href="#help">Help</a></nav>
+<div class="tools">
+<div class="langs" role="group" aria-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg><a lang="de" hreflang="de" href="index.html" aria-label="Deutsch">DE</a><span>/</span><a lang="en" hreflang="en" href="en.html" aria-label="English" aria-current="page">EN</a></div>
+<a class="git" href="https://github.com/clatronic/homepit">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M14 4h6v6m0-6L10 14m9-1v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg></a>
+<button class="thema" type="button" data-hell="Light view" data-dunkel="Dark view" aria-label="Light view" title="Light view"><svg class="sonne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="mond" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg></button>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+</div></div></header>
+<main id="main">
+<div class="stage"><div class="sky" aria-hidden="true"><img src="bilder/homepit.svg" alt=""></div><div class="hero wrap"><div class="intro">
+<p class="eyebrow"><i></i>For Microsoft Flight Simulator 2020</p>
+<h1>HomePit</h1>
+<p class="tagline">The Swiss Army knife<br>for your home cockpit</p>
+<p class="lead">Turn your monitors into cockpit windows and control the FlyByWire A32NX right from your tablet.</p>
+<div class="actions"><a class="button primary" href="https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Download<span class="free"> for free</span></span></a>
+<button class="button outline" data-demo="film" data-description="From the overhead panel to the map and copilot. The bright dot shows where to tap on the tablet." data-title="Quick tour" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Quick tour</button></div>
+<p class="status"><span class="mobile-free">Free <b>·</b></span>Windows <b>·</b> Test version <b>·</b> Private hobby project</p>
+</div>
+<div class="compass" aria-hidden="true"><span>330</span><span>345</span><span>N</span><span>015</span><span>030</span></div>
+</div>
+</div><section class="wrap features" id="features">
+<div class="feature-top">
+<h2>HomePit in action</h2>
+<div class="tabs" aria-label="Features">
+<button type="button" id="tab-0" aria-controls="view-0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM12 17v4m-5 0h10"/></svg>Monitors</button>
+<button type="button" id="tab-1" aria-controls="view-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM11 18.5h2"/></svg>Tablet</button>
+<button type="button" id="tab-2" aria-controls="view-2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM16 19a3 3 0 1 1 6 0 3 3 0 1 1-6 0ZM8 5h9a3.5 3.5 0 1 1 0 7H7a3.5 3.5 0 1 0 0 7h9"/></svg>Flight</button>
+<button type="button" id="tab-3" aria-controls="view-3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M1 9l11-6 11 6-11 6zM5 12v5q7 6 14 0v-5M22 10v6"/></svg>Practice</button>
+<button type="button" id="tab-4" aria-controls="view-4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M1 12Q12 -4 23 12Q12 28 1 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z"/></svg>Head tracking</button></div>
+</div>
+<article id="view-0" class="panel" aria-labelledby="tab-0">
+<div><h3>Turn your monitors into cockpit windows</h3>
+<p>Tell HomePit how big your screens are and where they sit. It works out the angle and zoom for each one, so the scenery lines up even when the screens are different sizes.</p>
+<div class="list">
+<button class="clip" data-demo="umschalten" data-description="Three monitors show the cockpit, the scenery on its own and the scenery with window frames. The images are from the simulator." data-title="Compare views" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Compare views</button>
+<button class="clip" data-demo="monitore" data-description="Close the simulator. Choose “Set up”, then “Monitors”. The assistant shows you which distances to measure." data-title="Set up monitors" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Set up monitors</button>
+<button class="clip" data-demo="blick" data-description="Switch between the captain’s seat, the middle and the copilot’s seat. Choose frames and effects for each screen separately." data-title="Choose your seat and view" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Choose your seat and view</button>
+<button class="clip" data-demo="regen" data-description="Raindrops and a moving wiper on the windscreen. The footage from the simulator has been brightened." data-title="Rain and wipers" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Rain and wipers</button></div></div>
+<button class="poster" data-demo="umschalten" data-description="Three monitors show the cockpit, the scenery on its own and the scenery with window frames. The images are from the simulator." data-title="Compare views" type="button"><img loading="lazy" src="bilder/umschalten-en.webp" alt="Three different-sized monitors showing the runway"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Play demo</span></button>
+</article>
+<article id="view-1" class="panel" aria-labelledby="tab-1">
+<div><h3>Cockpit controls at your fingertips</h3>
+<p>Open HomePit in a browser on your tablet, phone or a second PC. There’s nothing to install on that device. Read your instruments or operate the switches above your seat.</p>
+<div class="list">
+<button class="clip" data-demo="deckenpanel" data-description="If a switch is too small to tap, the first tap zooms in. Tap again to operate it." data-title="Use the overhead panel" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Use the overhead panel</button>
+<button class="clip" data-demo="anzeigen" data-description="See attitude, navigation, engines and systems together or open one display at a time." data-title="Read the instruments" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Read the instruments</button>
+<button class="clip" data-demo="speichern" data-description="Save your view, weather and windows. Restore them with a tap, or automatically at the start of each new flight." data-title="Save your settings" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Save your settings</button></div></div>
+<button class="poster" data-demo="deckenpanel" data-description="If a switch is too small to tap, the first tap zooms in. Tap again to operate it." data-title="Use the overhead panel" type="button"><img loading="lazy" src="bilder/deckenpanel-en.webp" alt="The switches above the pilots’ seats on a tablet"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Play demo</span></button>
+</article>
+<article id="view-2" class="panel" aria-labelledby="tab-2">
+<div><h3>Follow your route on the map</h3>
+<p>See your position and the route ahead. Tap an airport for runways and radio frequencies. Zoom in to see the taxiways on the ground.</p>
+<div class="list">
+<button class="clip" data-demo="karte" data-description="The map shows the route from your flight computer. You can use it without an internet connection." data-title="Explore the live map" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Explore the live map</button>
+<button class="clip" data-demo="wetter" data-description="Pick one of ten weather presets and the time of day. Set the wind direction relative to the runway." data-title="Change the weather and time" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Change the weather and time</button>
+<button class="clip" data-demo="echtefluege" data-description="You need a free OpenSky account for past flights and an AeroDataBox key for today’s flights. This demo uses sample data." data-title="Recreate real flights" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Recreate real flights</button>
+<button class="clip" data-demo="copilot" data-description="The copilot reads the checklist aloud and explains the next step. You operate the switches yourself." data-title="Fly with the copilot" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Fly with the copilot</button></div></div>
+<button class="poster" data-demo="karte" data-description="The map shows the route from your flight computer. You can use it without an internet connection." data-title="Explore the live map" type="button"><img loading="lazy" src="bilder/karte-en.webp" alt="Aircraft on a green route with airports and waypoints"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Play demo</span></button>
+</article>
+<article id="view-3" class="panel" aria-labelledby="tab-3">
+<div><h3>How was your landing?</h3>
+<p>Check how gently you touched down and how close you came to the centreline. The instructor offers tips for your next attempt. This feature has only been tested with simulated landings.</p>
+<div class="list">
+<button class="clip" data-demo="landung" data-description="Review your altitude, speed and distance from the centreline on approach. Your last 100 landings stay on your PC." data-title="Review a landing" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Review a landing</button>
+<button class="clip" data-demo="ausfaelle" data-description="Practise responding to an engine fire or bird strike. Trigger it now or schedule it for later." data-title="Practise failures" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Practise failures</button>
+<button class="clip" data-demo="fluglehrer" data-description="The instructor reads your instruments and answers questions about your flight. The preset questions work without AI." data-title="Ask the instructor" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Ask the instructor</button></div></div>
+<button class="poster" data-demo="landung" data-description="Review your altitude, speed and distance from the centreline on approach. Your last 100 landings stay on your PC." data-title="Review a landing" type="button"><img loading="lazy" src="bilder/landung-en.webp" alt="Landing report showing the touchdown point and distance from the centreline"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Play demo</span></button>
+</article>
+<article id="view-4" class="panel" aria-labelledby="tab-4">
+<div><h3>Look around as you turn your head</h3>
+<p>A webcam on your PC picks up your head movements. The cockpit view turns a little further than you do, so you can keep the screen in sight. One monitor is enough. This hasn’t been tested in the simulator yet.</p>
+<div class="list">
+<button class="clip" data-demo="kopfblick" data-description="The monitor image comes from the simulator. The head is drawn and the movement is scripted." data-title="See the view move" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>See the view move</button>
+<button class="clip" data-demo="headtracking" data-description="Before the flight, open “Headtracking” under “View”. The first time, tap “Get opentrack”. The demo uses simulated data." data-title="Enable head tracking" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Enable head tracking</button></div></div>
+<button class="poster" data-demo="kopfblick" data-description="The monitor image comes from the simulator. The head is drawn and the movement is scripted." data-title="See the view move" type="button"><img loading="lazy" src="bilder/kopfblick-en.webp" alt="Illustration of the pilot’s head in front of the screen showing the viewing direction"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Play demo</span></button>
+</article>
+</section>
+<section class="band" id="requirements"><div class="wrap split">
+<div><p class="eyebrow"><i></i>Requirements</p><h2>What you need</h2>
+<p>HomePit is a free Windows program by clatronic. This is a test version. Some features have yet to be tested in the simulator.</p>
+<a class="button primary" href="https://github.com/clatronic/homepit/releases/latest/download/homepit-setup.exe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Download<span class="free"> for free</span></span></a>
+<a class="warning" href="#warning"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 8v5m0 3v.2M10.5 4a1.7 1.7 0 0 1 3 0l8 14q1 2-1.5 2H4q-2.5 0-1.5-2Z"/></svg>About the Windows warning</a></div>
+<ul>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg><div><h3>Windows PC</h3>
+<p>You need Microsoft Flight Simulator 2020. The 2024 edition is not supported yet.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg><div><h3><a href="https://flybywiresim.com">FlyByWire A32NX</a></h3>
+<p>HomePit is made for this free aircraft. Install it on the simulator PC. Only the outside view can also be set up for other aircraft. That hasn’t been tested in the simulator yet.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg><div><h3>Tablet or phone (optional)</h3>
+<p>All you need is a current browser and the same Wi-Fi as the PC. To use the flight computer (MCDU), you also need FlyByWire SimBridge on the PC.</p></div></li>
+</ul></div></section>
+<section class="wrap split" id="installation"><div>
+<p class="eyebrow"><i></i>Installation</p><h2>Getting started</h2><img class="approach nacht" alt="" width="480" height="320" src="bilder/anflug.svg"><img class="approach hell" alt="" width="480" height="320" src="bilder/anflug-hell.svg"></div>
+<ol>
+<li><h3>Close the simulator</h3>
+<p>Download HomePit on your Windows PC and open <strong>homepit-setup.exe</strong>. You don’t need administrator rights.</p></li>
+<li id="warning"><h3>Check the Windows warning</h3>
+<p>HomePit isn’t digitally signed, so Windows may show a warning. Use the checksum on the <a href="https://github.com/clatronic/homepit/releases/latest">GitHub release page</a> to check that the file hasn’t been altered. If you trust the file, select “More info” and “Run anyway”.</p></li>
+<li><h3>Connect your devices</h3>
+<p>If Windows Firewall asks, allow private networks. The overview opens in your browser. Select “Connect a tablet or phone”. Scan the QR code or enter the address and PIN on the device.<button class="clip" data-demo="verbinden" data-description="Scan your own QR code on the PC and enter the PIN. The details in the demo are examples." data-title="Connect a tablet or phone" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Connect a tablet or phone</button></p></li>
+<li><h3>Load your first flight</h3>
+<p>If you use several screens, first open “Set up” and choose “Monitors”. Then start the simulator and load a flight with the A32NX. Check “Is everything ready?” to see if anything is missing.</p></li>
+</ol>
+</section>
+<section class="wrap split" id="help"><div><p class="eyebrow"><i></i>Help</p><h2>Common questions</h2>
+<p>Need more detail? Read the <a href="https://github.com/clatronic/homepit/blob/main/LIESMICH.md">manual (in German)</a> or report an <a href="https://github.com/clatronic/homepit/issues">issue on GitHub</a>. Posts there are public.</p></div>
+<div>
+<details><summary>How do I reopen HomePit?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16M12 4v16"/></svg></summary><p>HomePit starts with Windows. Click its icon by the clock. In flight, press <kbd>Ctrl + Alt + E</kbd> to open the menu. If you quit HomePit, you can reopen it from the Windows Start menu.</p>
+</details><details>
+<summary>Why can’t my tablet find my PC?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16M12 4v16"/></svg></summary><p>Connect both devices to the same Wi-Fi and avoid guest networks. Allow HomePit on private networks in Windows Firewall. Right-click the HomePit icon to find “Settings, address and PIN”.</p>
+</details><details>
+<summary>What if data or displays are missing?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16M12 4v16"/></svg></summary><p>Close the simulator, wait two minutes, then restart it with the A32NX. Give HomePit the same time after an aircraft update. If the flight computer stays blank, start SimBridge on the PC.</p>
+</details><details>
+<summary>What does HomePit change on my PC?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16M12 4v16"/></svg></summary><p>HomePit extends A32NX files and adjusts the aircraft model for the outside view. It only changes simulator display settings when you set up monitors, after making a backup. To remove HomePit, close the simulator and uninstall HomePit under “Installed apps” in Windows. This restores the original files.</p>
+</details><details>
+<summary>How do updates work?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16M12 4v16"/></svg></summary><p>HomePit checks GitHub for updates at startup and once a day after that. It only installs with your permission while the simulator is closed. You can turn the checks off in settings.</p>
+</details><details>
+<summary>How do I protect access and my data?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16M12 4v16"/></svg></summary><p>Keep the PIN and QR code private. Anyone with them can operate the cockpit. Never open ports 80 or 8390 on your router. Webcam images are neither stored nor sent anywhere.</p>
+<p>This website uses no cookies and loads nothing from third parties. The program uses the internet for features including updates, flight search, flyPad and opentrack. If you choose an AI instructor, that provider receives your questions and flight data. Your browser may send voice recordings to Google or Microsoft for speech recognition.</p>
+</details></div></section>
+</main>
+<footer><div class="wrap"><div class="foothead"><a class="wordmark" href="#home"><img src="zeichen.svg" alt="" width="40" height="40">HomePit</a><div><a href="https://github.com/clatronic/homepit">Source code</a><a href="https://github.com/clatronic/homepit/issues">Report a problem</a><a href="#home">Back to top</a></div></div>
+<p>A private hobby project by clatronic. Use HomePit at your own risk. There is no guarantee of support or updates. HomePit is not an official product of FlyByWire Simulations, Microsoft, Asobo Studio or Airbus. For simulation only, not for real flying.</p>
+<h3>Rights and licences</h3>
+<p>HomePit source code is licensed under the <a href="https://github.com/clatronic/homepit/blob/main/LICENSE">GPL-3.0</a>. The traced overhead panel lettering and four modified cockpit images are from the A32NX by <a href="https://github.com/flybywiresim/aircraft">FlyByWire Simulations</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>). HomePit may not be used commercially in this form.</p>
+<p lang="en">Microsoft Flight Simulator © Microsoft Corporation. HomePit was created under Microsoft's "<a href="https://www.xbox.com/en-US/developers/rules">Game Content Usage Rules</a>" using assets from Microsoft Flight Simulator, and it is not endorsed by or affiliated with Microsoft.</p>
+<p>Aircraft data from <a href="https://github.com/Mictronics/aircraft-database">Mictronics</a> (<a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>), map data from Natural Earth and OurAirports. <a href="https://github.com/clatronic/homepit/blob/main/LIZENZEN-DRITTER.txt">Full notices and third-party licences</a></p></div></footer>
+<dialog aria-labelledby="demo-title"><div class="dialogbar"><h2 id="demo-title"></h2>
+<button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div><div class="screen"></div>
+<div class="caption">
+<button class="toggle" type="button"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 5h14v14H5Z"/></svg>Stop</span><span hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 4.7q0-1.6 1.5-.8L20 11.1q1.4.9 0 1.8L8.5 20q-1.5.8-1.5-.8z"/></svg>Play</span></button><div><p id="demo-text"></p><small>Actual HomePit interface with a simulated flight</small></div></div></dialog>
+</body></html>
